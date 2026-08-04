@@ -6,7 +6,6 @@ import {
   GraduationCap,
   BarChart2,
   ArrowRight,
-  ExternalLink,
   Sparkles,
   Megaphone,
   Share2,
@@ -270,17 +269,6 @@ function ServiceSectionItem({
             <p className="text-sm text-slate-600 leading-relaxed font-medium">
               {service.description}
             </p>
-            <div>
-              <a
-                href={`https://${service.link}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-200 hover:border-slate-300 rounded-[10px] text-[11px] font-semibold text-slate-700 bg-white transition-all duration-300 shadow-sm group"
-              >
-                <span>{service.link}</span>
-                <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-slate-600 transition-colors" />
-              </a>
-            </div>
           </div>
         </div>
         {/* Right Content Grid */}
@@ -406,13 +394,15 @@ export default function ServicesPage({
     },
   };
 
+  const isEn = (language || '').toLowerCase().startsWith('en');
+
   const t = {
     id: {
       backBtn: "Kembali ke Beranda",
-      badge: settings['services_hero_badge_id'] ?? "INDIEKRAF MEDIA & KREATIF | LAYANAN",
-      title: settings['services_hero_title_id'] ?? "Layanan Terbaik untuk",
-      titleHighlight: settings['services_hero_titleHighlight_id'] ?? "Pertumbuhan Bisnis Anda",
-      subtitle: settings['services_hero_subtitle_id'] ?? "Kami mengintegrasikan riset data, pengembangan SDM unggul, agensi kreatif modern, dan penerbitan media tepercaya untuk menghadirkan solusi transformasi bisnis yang berkelanjutan.",
+      badge: settings['services_hero_badge_id'] ?? settings['services_hero_badge'] ?? "INDIEKRAF MEDIA & KREATIF | LAYANAN",
+      title: settings['services_hero_title_id'] ?? settings['services_hero_title'] ?? "Layanan Terbaik untuk",
+      titleHighlight: settings['services_hero_titleHighlight_id'] ?? settings['services_hero_titleHighlight'] ?? "Pertumbuhan Bisnis Anda",
+      subtitle: settings['services_hero_subtitle_id'] ?? settings['services_hero_subtitle'] ?? "Kami mengintegrasikan riset data, pengembangan SDM unggul, agensi kreatif modern, dan penerbitan media tepercaya untuk menghadirkan solusi transformasi bisnis yang berkelanjutan.",
       contactBtn: "HUBUNGI TERKAIT INI",
       footerPartner: "Kemitraan Indiekraf",
       footerPartnerDesc: "MALANG, JAWA TIMUR - EST. 2018",
@@ -429,6 +419,8 @@ export default function ServicesPage({
     },
   };
 
+  const currentT = isEn ? t.en : t.id;
+
   const getDynamicButtons = () => {
     const defaults = [
       { title: "Indiekraf Media", icon: "Newspaper", color: "purple", target: "media" },
@@ -439,7 +431,12 @@ export default function ServicesPage({
     if (settings['services_hero_buttons']) {
       try {
         const parsed = JSON.parse(settings['services_hero_buttons']);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) {
+          return parsed.map((btn: any) => ({
+            ...btn,
+            title: isEn ? (btn.title_en || btn.title) : (btn.title_id || btn.title)
+          }));
+        }
       } catch (e) {}
     }
     return defaults;
@@ -702,32 +699,154 @@ export default function ServicesPage({
   ];
 
   const getDynamicServices = () => {
+    const defaultIdPillars: Record<string, any> = {
+      media: {
+        title: 'Indiekraf Media',
+        tagline: 'PUBLISHING UNTUK KREDIBILITAS BRAND',
+        subtitle: 'LAYANAN INDIEKRAF',
+        description: 'Portal media ekonomi dan industri kreatif terkemuka di Indonesia dengan jangkauan pembaca yang luas dan tertarget. Bantu brand Anda tampil di media kredibel.',
+        cards: [
+          { title: 'Advertisement', description: 'Pemasangan banner strategis dan penempatan konten promosi di situs web utama Indiekraf.' },
+          { title: 'Media Placement', description: 'Publikasi artikel review, profil bisnis, dan press release terintegrasi di platform media kami.' },
+          { title: 'Press Release', description: 'Distribusi berita resmi perkembangan perusahaan, peluncuran produk baru, dan rilis pers ke publik.' }
+        ]
+      },
+      studio: {
+        title: 'Indiekraf Studio',
+        tagline: 'CREATIVE AGENCY BERBASIS PROJECT',
+        subtitle: 'LAYANAN INDIEKRAF',
+        description: 'Layanan kreatif lengkap berorientasi hasil untuk menyukseskan transformasi digital bisnis Anda, mulai dari pembentukan brand hingga pengembangan teknologi canggih.',
+        cards: [
+          { title: 'Digital Marketing', list: ['Social Media Management', 'Content Creation & SEO', 'E-Commerce Handling'] },
+          { title: 'Branding & Graphic Design', list: ['Brand Identity', 'Key Visual Design', 'Packaging & Label'] },
+          { title: 'UI/UX Design', list: ['Website & Mobile App Design', 'Dashboard Design', 'UX Audit & Testing'] },
+          { title: 'Web Development', list: ['Company Profile', 'E-Commerce Website', 'Custom Web Application'] },
+          { title: 'Apps Development', list: ['Android Native', 'iOS Native', 'Hybrid Mobile Apps'] }
+        ]
+      },
+      academy: {
+        title: 'Indiekraf Academy',
+        tagline: 'AKADEMI KREATIF UNTUK SDM UNGGUL',
+        subtitle: 'LAYANAN INDIEKRAF',
+        description: 'Laboratorium akademik nonformal untuk mencetak talenta unggul industri kreatif Indonesia melalui kurikulum adaptif berbasis kebutuhan industri nyata.',
+        cards: [
+          { title: 'Program Activation', description: 'Penyelenggaraan event kreatif, bazaar, kompetisi, festival, & pameran berskala regional dan nasional.' },
+          { title: 'In House Training', description: 'Penyusunan kurikulum pelatihan dan pembinaan customized sesuai target transformasi kompetensi internal perusahaan.' },
+          { title: 'Praktisi Mengajar', description: 'Sesi kuliah tamu, pendampingan, mentorship, & kelas pemateri ahli dari ekosistem kreatif langsung ke institusi.' },
+          { title: 'Creative Tour', description: 'Kunjungan edukatif terarah langsung ke sentra industri, studio agensi kreatif, dan digital hub penunjang riset mandiri.' },
+          { title: 'Internship Program', description: 'Fasilitasi program magang industri intensif bersertifikat untuk siswa, mahasiswa, dan guru pembimbing vokasi.' },
+          { title: 'Sertifikasi BNSP', description: 'Workshop persiapan, pembekalan materi kompetensi profesi, dan fasilitasi uji kompetensi bersertifikat BNSP.' }
+        ]
+      },
+      insight: {
+        title: 'Indiekraf Insight Center',
+        tagline: 'RISET INDUSTRI KREATIF BERBASIS DATA',
+        subtitle: 'LAYANAN INDIEKRAF',
+        description: 'Pusat riset dan olah data terpadu yang menghasilkan pemetaan strategi bisnis, studi kelayakan, analisis tren, dan rekomendasi kebijakan publik berbasis bukti.',
+        cards: [
+          { title: 'Riset Produk & Digital', description: 'Analisis segmentasi pasar mendalam, pemetaan riset pengguna sasaran, uji kelayakan bisnis, & blueprint produk digital.' },
+          { title: 'Kebijakan Publik', description: 'Penyusunan naskah akademik kebijakan, pemetaan kajian dampak industri, dan perumusan riset berbasis data untuk pemerintah.' },
+          { title: 'Pengembangan Komunitas', description: 'Pemetaan jejaring struktural, pengorganisasian kolaborasi komunitas lokal, & perumusan framework pertumbuhan sektor.' },
+          { title: 'Kota Kreatif', description: 'Konsultasi roadmap kota kreatif daerah, analisis indeks pengembangan lokal, serta pendampingan proses sertifikasi wilayah.' }
+        ]
+      }
+    };
+
+    const defaultEnPillars: Record<string, any> = {
+      media: {
+        title: 'Indiekraf Media',
+        tagline: 'PUBLISHING FOR BRAND CREDIBILITY',
+        subtitle: 'INDIEKRAF SERVICES',
+        description: 'Leading creative economy & industry media portal in Indonesia with a wide and targeted readership. Help your brand gain high-level credibility and visibility.',
+        cards: [
+          { title: 'Advertisement', description: 'Strategic banner placements and promotional contents on the main Indiekraf website.' },
+          { title: 'Media Placement', description: 'Publication of review articles, business profiles, and press releases integrated on our media platform.' },
+          { title: 'Press Release', description: 'Distribution of official company updates, new product launches, and press releases to the public.' }
+        ]
+      },
+      studio: {
+        title: 'Indiekraf Studio',
+        tagline: 'PROJECT-BASED CREATIVE AGENCY',
+        subtitle: 'INDIEKRAF SERVICES',
+        description: 'Full creative result-oriented solutions designed to guide your business digital transformation journey, from brand strategy development to cutting-edge tech integration.',
+        cards: [
+          { title: 'Digital Marketing', list: ['Social Media Management', 'Content Creation & SEO', 'E-Commerce Handling'] },
+          { title: 'Branding & Graphic Design', list: ['Brand Identity', 'Key Visual Design', 'Packaging & Label'] },
+          { title: 'UI/UX Design', list: ['Website & Mobile App Design', 'Dashboard Design', 'UX Audit & Testing'] },
+          { title: 'Web Development', list: ['Company Profile', 'E-Commerce Website', 'Custom Web Application'] },
+          { title: 'Apps Development', list: ['Android Native', 'iOS Native', 'Hybrid Mobile Apps'] }
+        ]
+      },
+      academy: {
+        title: 'Indiekraf Academy',
+        tagline: 'CREATIVE ACADEMY FOR EXCELLENT TALENT',
+        subtitle: 'INDIEKRAF SERVICES',
+        description: 'Nonformal academic laboratory designed to foster outstanding creative industry talents in Indonesia through industry-aligned, adaptive curriculums.',
+        cards: [
+          { title: 'Program Activation', description: 'Collaborative creative workshops and community activations.' },
+          { title: 'In-house Training', description: 'Customized corporate training programs for team capability enhancement.' },
+          { title: 'Practitioner Teaching', description: 'Industry expert sharing sessions and hands-on masterclasses.' },
+          { title: 'Creative Tour', description: 'Industrial visits and ecosystem field exposure programs.' },
+          { title: 'BNSP Certification', description: 'Official national competency certification for creative professionals.' }
+        ]
+      },
+      insight: {
+        title: 'Indiekraf Insight Center',
+        tagline: 'DATA-DRIVEN CREATIVE INDUSTRY RESEARCH',
+        subtitle: 'INDIEKRAF SERVICES',
+        description: 'A strategic market intelligence center providing primary creative sector insights, enabling accurate digital transformation strategies and policy formations.',
+        cards: [
+          { title: 'Product & Digital Research', description: 'Comprehensive market segmentation analysis, target user research mapping, feasibility analysis, & digital product blueprinting.' },
+          { title: 'Public Policy', description: 'Academic policy writing, mapping industry impact assessments, and formulating data-driven research for governments or key agencies.' },
+          { title: 'Community Development', description: 'Mapping structural networks, organizing local community collaborations, & formulating frameworks for sustainable sector growth.' },
+          { title: 'Creative City', description: 'Consulting roadmaps for local creative cities, analyzing local development indices, and assisting in regional certification processes.' }
+        ]
+      }
+    };
+
     if (settings['services_pillars_list']) {
       try {
         const parsed = JSON.parse(settings['services_pillars_list']);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.map((p: any) => ({
-            id: p.id || 'media',
-            ref: getRefForTarget(p.id),
-            title: p.title || '',
-            tagline: (language === 'id' ? p.tagline_id : (p.tagline_en || p.tagline_id)) || p.img_tag_id || p.img_tag_en || p.title || 'LAYANAN INDIEKRAF',
-            subtitle: (language === 'id' ? p.subtitle_id : (p.subtitle_en || p.subtitle_id)) || p.img_tag_id || p.img_tag_en || p.title || 'LAYANAN INDIEKRAF',
-            icon: renderIcon(p.icon || 'Layers', 'w-5 h-5'),
-            color: p.color || 'blue',
-            description: language === 'id' ? p.description_id : (p.description_en || p.description_id),
-            link: p.link || 'www.indiekraf.com',
-            accentColor: `bg-${p.color}-50 text-${p.color}-600`,
-            borderHover: `hover:border-${p.color}-600/30`,
-            shadowHover: `hover:shadow-${p.color}-500/5`,
-            textAccent: `group-hover:text-${p.color}-600`,
-            image_url: p.image_url || '/gambar.jpg',
-            cards: Array.isArray(p.cards) ? p.cards.map((c: any) => ({
-              title: language === 'id' ? c.title : (c.title_en || c.title),
-              title_en: c.title_en || c.title,
-              description: language === 'id' ? c.description_id : (c.description_en || c.description_id),
-              list: Array.isArray(c.list) ? c.list : undefined
-            })) : []
-          }));
+          return parsed.map((p: any) => {
+            const pillarId = p.id || 'media';
+            const fallbackId = defaultIdPillars[pillarId] || defaultIdPillars['media'];
+            const fallbackEn = defaultEnPillars[pillarId] || defaultEnPillars['media'];
+
+            const descId = (p.description_id && p.description_id.trim() !== '') ? p.description_id : ((p.description && p.description.trim() !== '') ? p.description : fallbackId.description);
+            const descEn = (p.description_en && p.description_en.trim() !== '') ? p.description_en : (fallbackEn.description || descId);
+
+            return {
+              id: pillarId,
+              ref: getRefForTarget(pillarId),
+              title: isEn ? (p.title_en || fallbackEn.title || p.title) : (p.title_id || p.title || fallbackId.title),
+              tagline: isEn ? (p.tagline_en || fallbackEn.tagline || p.img_tag_en || 'INDIEKRAF SERVICES') : (p.tagline_id || p.tagline || fallbackId.tagline),
+              subtitle: isEn ? (p.subtitle_en || fallbackEn.subtitle || p.img_tag_en || 'INDIEKRAF SERVICES') : (p.subtitle_id || p.subtitle || fallbackId.subtitle),
+              icon: renderIcon(p.icon || 'Layers', 'w-5 h-5'),
+              color: p.color || 'blue',
+              description: isEn ? descEn : descId,
+              link: p.link || 'www.indiekraf.com',
+              accentColor: `bg-${p.color}-50 text-${p.color}-600`,
+              borderHover: `hover:border-${p.color}-600/30`,
+              shadowHover: `hover:shadow-${p.color}-500/5`,
+              textAccent: `group-hover:text-${p.color}-600`,
+              image_url: p.image_url || '/gambar.jpg',
+              cards: Array.isArray(p.cards) ? p.cards.map((c: any, cIdx: number) => {
+                const cardFbId = (fallbackId.cards && fallbackId.cards[cIdx]) || {};
+                const cardFbEn = (fallbackEn.cards && fallbackEn.cards[cIdx]) || {};
+
+                const cardDescId = (c.description_id && c.description_id.trim() !== '') ? c.description_id : ((c.description && c.description.trim() !== '') ? c.description : '');
+                const cardDescEn = (c.description_en && c.description_en.trim() !== '') ? c.description_en : ((c.description && c.description.trim() !== '') ? c.description : '');
+
+                return {
+                  title: isEn ? (c.title_en || cardFbEn.title || c.title) : (c.title_id || c.title || cardFbId.title),
+                  title_en: c.title_en || cardFbEn.title || c.title,
+                  description: isEn ? cardDescEn : cardDescId,
+                  list: Array.isArray(c.list) ? c.list : (isEn ? cardFbEn.list : (cardFbId.list || undefined))
+                };
+              }) : (isEn ? fallbackEn.cards : fallbackId.cards)
+            };
+          });
         }
       } catch (e) {}
     }
@@ -816,7 +935,7 @@ export default function ServicesPage({
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-[10px] text-[10px] font-bold tracking-widest bg-blue-50 text-[#0A2472] border border-blue-100 mb-8"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#0A2472] animate-pulse" />
-            <span>{t[language as keyof typeof t].badge}</span>
+            <span>{currentT.badge}</span>
           </motion.div>
 
           {/* Main Title */}
@@ -824,8 +943,8 @@ export default function ServicesPage({
             variants={cardEntrance}
             className="text-4xl md:text-5xl lg:text-6xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-[1.1] mb-6"
           >
-            {t[language as keyof typeof t].title}<br />
-            <span className="text-[#1e3a8a]">{t[language as keyof typeof t].titleHighlight}</span>
+            {currentT.title}<br />
+            <span className="text-[#1e3a8a]">{currentT.titleHighlight}</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -833,7 +952,7 @@ export default function ServicesPage({
             variants={cardEntrance}
             className="text-sm md:text-base text-slate-500 max-w-3xl mx-auto leading-relaxed font-medium"
           >
-            {t[language as keyof typeof t].subtitle}
+            {currentT.subtitle}
           </motion.p>
           
 

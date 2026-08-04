@@ -17,14 +17,83 @@ const XIcon = ({ className = "w-5 h-5 mr-2" }: { className?: string }) => (
 export default function CTA({ isCombined = false }: CTAProps) {
   const { style, accent } = useTheme();
   const { t, language, settings } = useLanguage();
-  const email = settings?.['cta_email'] || 'fikar@indiekraf.com';
+  const isEn = (language || '').toLowerCase().startsWith('en');
+
+  const rawEmailText = isEn 
+    ? (settings['cta_email_en'] || settings['cta_email_id'] || settings['cta_email'] || 'fikar@indiekraf.com') 
+    : (settings['cta_email_id'] || settings['cta_email_en'] || settings['cta_email'] || 'fikar@indiekraf.com');
+
+  const customCtaUrl = settings['cta_email_url'] || '';
+
+  // Extract destination email address from settings
+  let targetEmail = 'fikar@indiekraf.com';
+  if (customCtaUrl.trim() !== '') {
+    if (customCtaUrl.startsWith('mailto:')) {
+      targetEmail = customCtaUrl.replace('mailto:', '').trim();
+    } else if (customCtaUrl.includes('@') && !customCtaUrl.startsWith('http')) {
+      targetEmail = customCtaUrl.trim();
+    } else if (rawEmailText && rawEmailText.includes('@')) {
+      targetEmail = rawEmailText.trim();
+    }
+  } else if (rawEmailText && rawEmailText.includes('@')) {
+    targetEmail = rawEmailText.trim();
+  }
+
   const whatsappUrl = settings?.['cta_whatsapp_url'] || 'https://api.whatsapp.com/send/?phone=6282337576338&text&type=phone_number&app_absent=0';
   
-  const ctaBadge = language === 'id' ? (settings['cta_badge_id'] || t('cta.work')) : (settings['cta_badge_en'] || t('cta.work'));
-  const ctaTitle = language === 'id' ? (settings['cta_title_id'] || t('cta.title')) : (settings['cta_title_en'] || t('cta.title'));
-  const ctaSub = language === 'id' ? (settings['cta_subtitle_id'] || t('cta.subtitle')) : (settings['cta_subtitle_en'] || t('cta.subtitle'));
-  const ctaEmail = language === 'id' ? (settings['cta_email_id'] || email) : (settings['cta_email_en'] || email);
-  const ctaWa = language === 'id' ? (settings['cta_wa_id'] || t('cta.whatsapp')) : (settings['cta_wa_en'] || t('cta.whatsapp'));
+  const ctaBadge = isEn 
+    ? (settings['cta_badge_en'] || "Let's work together") 
+    : (settings['cta_badge_id'] || settings['cta_badge'] || t('cta.work'));
+  const ctaTitle = isEn 
+    ? (settings['cta_title_en'] || "Ready to Build Something Great?") 
+    : (settings['cta_title_id'] || settings['cta_title'] || t('cta.title'));
+  const ctaSub = isEn 
+    ? (settings['cta_subtitle_en'] || "Contact Indiekraf Team for Service Consultation, Proposal Requests, and Cost Estimates.") 
+    : (settings['cta_subtitle_id'] || settings['cta_subtitle'] || t('cta.subtitle'));
+  const ctaEmail = rawEmailText;
+  const ctaWa = isEn 
+    ? (settings['cta_whatsapp_en'] || settings['cta_wa_en'] || "Chat via WhatsApp") 
+    : (settings['cta_whatsapp_id'] || settings['cta_wa_id'] || t('cta.whatsapp'));
+
+  const emailSubject = isEn
+    ? '[Konsultasi Jasa / Project Request] - [Tuliskan Nama Anda / Perusahaan]'
+    : '[Konsultasi Jasa / Project Request] - [Tuliskan Nama Anda / Perusahaan]';
+
+  const emailBody = isEn
+    ? `Halo Tim Indiekraf,
+
+Saya ingin berkonsultasi mengenai kebutuhan / jasa berikut:
+
+Tuliskan kebutuhanmu / jasa yang diinginkan:
+(Contoh: Pembuatan Website / Digital Marketing / Branding / Sertifikasi BNSP / dll)
+
+Detail Singkat Project:
+- Nama Anda / Instansi: [Tuliskan nama / instansi di sini]
+- Deskripsi Kebutuhan: [Tuliskan rincian kebutuhanmu di sini]
+- Target Waktu / Catatan: [Tuliskan tenggat waktu jika ada]
+
+Mohon informasi lebih lanjut terkait estimasi biaya dan konsultasi tahap berikutnya.
+
+Terima kasih.`
+    : `Halo Tim Indiekraf,
+
+Saya ingin berkonsultasi mengenai kebutuhan / jasa berikut:
+
+Tuliskan kebutuhanmu / jasa yang diinginkan:
+(Contoh: Pembuatan Website / Digital Marketing / Branding / Sertifikasi BNSP / dll)
+
+Detail Singkat Project:
+- Nama Anda / Instansi: [Tuliskan nama / instansi di sini]
+- Deskripsi Kebutuhan: [Tuliskan rincian kebutuhanmu di sini]
+- Target Waktu / Catatan: [Tuliskan tenggat waktu jika ada]
+
+Mohon informasi lebih lanjut terkait estimasi biaya dan konsultasi tahap berikutnya.
+
+Terima kasih.`;
+
+  const gmailUrl = (customCtaUrl && customCtaUrl.trim() !== '' && customCtaUrl.startsWith('http') && !customCtaUrl.includes('mail.google.com'))
+    ? customCtaUrl
+    : `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 
   const getIcon = (name: string | undefined, defaultIcon: React.ReactNode) => {
     switch(name) {
@@ -175,7 +244,7 @@ export default function CTA({ isCombined = false }: CTAProps) {
             >
               {/* Email Link Button */}
               <a
-                href={settings['cta_email_url'] || `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`}
+                href={gmailUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-slate-50 font-bold rounded-[20px] shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 cursor-pointer px-6 py-3.5 text-sm ${textAccents[accent]}`}
@@ -193,7 +262,7 @@ export default function CTA({ isCombined = false }: CTAProps) {
                 className="w-full sm:w-auto inline-flex items-center justify-center bg-white/12 hover:bg-white/22 border border-white/35 hover:border-white/50 text-white font-semibold rounded-[20px] shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 cursor-pointer px-6 py-3.5 text-sm backdrop-blur-sm"
                 id="cta-whatsapp-btn"
               >
-                {getIcon(settings['cta_wa_icon'], <MessageCircle className="w-5 h-5 mr-2" />)}
+                {getIcon(settings['cta_whatsapp_icon'] || settings['cta_wa_icon'], <MessageCircle className="w-5 h-5 mr-2" />)}
                 <span>{ctaWa}</span>
               </a>
             </motion.div>

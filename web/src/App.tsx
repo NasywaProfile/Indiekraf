@@ -94,7 +94,7 @@ function AppContent() {
   const { t } = useLanguage();
 
   const handleScrollTo = (rawId: string) => {
-    const id = rawId.replace('#', '');
+    const id = (rawId || '').replace('#', '').trim().toLowerCase();
     if (id === 'portfolio') {
       setCurrentPage('portfolio');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -106,31 +106,31 @@ function AppContent() {
       return;
     }
 
-    if (id === 'pricing') {
+    if (id === 'pricing' || id === 'pricelist') {
       setCurrentPage('pricing');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
-    if (id === 'services') {
+    if (id === 'services' || id === 'service' || id === 'layanan') {
       setCurrentPage('services');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
-    if (id === 'about') {
+    if (id === 'about' || id === 'tentang') {
       setCurrentPage('about');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
-    if (id === 'home') {
+    if (id === 'home' || id === 'beranda') {
       setCurrentPage('home');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
-    if (id === 'contact') {
+    if (id === 'contact' || id === 'hubungi') {
       setCurrentPage('contact');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;

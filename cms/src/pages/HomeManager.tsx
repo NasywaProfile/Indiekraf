@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Save, Sparkles, Info, BarChart2, Award, Layers, Tag, CheckCircle2, AlertCircle, Plus, Edit2, Trash2, ArrowUp, ArrowDown, RotateCcw, Upload, X, Loader2, Newspaper, GraduationCap, Globe, ShieldCheck } from 'lucide-react';
+import { Save, Sparkles, Info, BarChart2, Award, Layers, Tag, CheckCircle2, AlertCircle, Plus, Edit2, Trash2, ArrowUp, ArrowDown, RotateCcw, Upload, X, Loader2, Newspaper, GraduationCap, Globe, ShieldCheck, Check, Pencil } from 'lucide-react';
 import ServicesManager from './ServicesManager';
 import PricingManager from './PricingManager';
 import { useToast } from '../context/ToastContext';
@@ -143,6 +143,125 @@ const defaultAboutPills: AboutPillItem[] = [
 
 const defaultAboutPhotos: string[] = ['/gambar.jpg'];
 
+const defaultHomePricingPlans = [
+  {
+    id: 'plan-1',
+    name: 'Indiekraf Media Placement',
+    name_en: 'Indiekraf Media Placement',
+    subtitle: 'Untuk Bisnis Rintisan & Brand',
+    subtitle_en: 'For Startups & Brands',
+    price: 'Rp 2,5 Juta',
+    price_en: 'IDR 2.5 Million',
+    unit: '/ project',
+    unit_en: '/ project',
+    badge: 'STARTER',
+    badge_en: 'STARTER',
+    is_best_value: false,
+    bullets: [
+      'Liputan Media & Press Release',
+      'Publikasi Sosial Media Indiekraf',
+      'Penulisan Artikel Promosi',
+      'Laporan Performa Publikasi'
+    ],
+    bullets_en: [
+      'Media Coverage & Press Release',
+      'Indiekraf Social Media Publication',
+      'Promotional Article Writing',
+      'Publication Performance Report'
+    ],
+    btn_text_id: 'Pilih Paket',
+    btn_text_en: 'Choose Package',
+    link: 'contact'
+  },
+  {
+    id: 'plan-2',
+    name: 'Indiekraf Creative Studio',
+    name_en: 'Indiekraf Creative Studio',
+    subtitle: 'Solusi Agensi Kreatif Terpadu',
+    subtitle_en: 'Integrated Creative Agency Solution',
+    price: 'Rp 7,5 Juta',
+    price_en: 'IDR 7.5 Million',
+    unit: '/ bulan',
+    unit_en: '/ month',
+    badge: 'BEST VALUE',
+    badge_en: 'BEST VALUE',
+    is_best_value: true,
+    bullets: [
+      'Desain Identitas Brand & UI/UX',
+      'Pengembangan Website & App',
+      'Konten Digital & Copywriting',
+      'Dedicated Creative Specialist'
+    ],
+    bullets_en: [
+      'Brand Identity & UI/UX Design',
+      'Website & App Development',
+      'Digital Content & Copywriting',
+      'Dedicated Creative Specialist'
+    ],
+    btn_text_id: 'Pilih Paket Popular',
+    btn_text_en: 'Choose Popular Package',
+    link: 'contact'
+  },
+  {
+    id: 'plan-3',
+    name: 'Indiekraf Academy',
+    name_en: 'Indiekraf Academy',
+    subtitle: 'In-House Training & Class',
+    subtitle_en: 'In-House Training & Class',
+    price: 'Rp 5,0 Juta',
+    price_en: 'IDR 5.0 Million',
+    unit: '/ batch',
+    unit_en: '/ batch',
+    badge: 'PRO',
+    badge_en: 'PRO',
+    is_best_value: false,
+    bullets: [
+      'Workshop Terstruktur 3-5 Hari',
+      'Pemateri Praktisi Profesional',
+      'Sertifikat Workshop & Modul',
+      'Pendampingan & Evaluasi'
+    ],
+    bullets_en: [
+      'Structured 3-5 Days Workshop',
+      'Professional Practitioner Speakers',
+      'Workshop Certificate & Module',
+      'Mentorship & Evaluation'
+    ],
+    btn_text_id: 'Pilih Paket',
+    btn_text_en: 'Choose Package',
+    link: 'contact'
+  },
+  {
+    id: 'plan-4',
+    name: 'Indiekraf Insight Center',
+    name_en: 'Indiekraf Insight Center',
+    subtitle: 'Data & Market Intelligence',
+    subtitle_en: 'Data & Market Intelligence',
+    price: 'Rp 12,5 Juta',
+    price_en: 'IDR 12.5 Million',
+    unit: '/ riset',
+    unit_en: '/ research',
+    badge: 'ENTERPRISE',
+    badge_en: 'ENTERPRISE',
+    is_best_value: false,
+    bullets: [
+      'Riset Pasar & Ekonomi Kreatif',
+      'Analisis Data Primar & Sekunder',
+      'Laporan Komprehensif & Strategy',
+      'Konsultasi Eksklusif Analis'
+    ],
+    bullets_en: [
+      'Market & Creative Economy Research',
+      'Primary & Secondary Data Analysis',
+      'Comprehensive Report & Strategy',
+      'Exclusive Analyst Consultation'
+    ],
+    btn_text_id: 'Hubungi Kami',
+    btn_text_en: 'Contact Us',
+    link: 'contact'
+  }
+];
+
 export default function HomeManager() {
   const { toast, confirmDialog } = useToast();
   const [activeTab, setActiveTab] = useState<HomeTab>('hero');
@@ -191,6 +310,27 @@ export default function HomeManager() {
   const [formStatNumber, setFormStatNumber] = useState('');
   const [formStatLabelId, setFormStatLabelId] = useState('');
   const [formStatLabelEn, setFormStatLabelEn] = useState('');
+
+  // Modal & Form States for 4 Kartu Paket Harga Beranda
+  const [homePricingList, setHomePricingList] = useState<any[]>(() => defaultHomePricingPlans);
+  const [isHomePricingModalOpen, setIsHomePricingModalOpen] = useState(false);
+  const [editingHomePricingIndex, setEditingHomePricingIndex] = useState<number | null>(null);
+  const [formHomePricingName, setFormHomePricingName] = useState('');
+  const [formHomePricingNameEn, setFormHomePricingNameEn] = useState('');
+  const [formHomePricingSubtitle, setFormHomePricingSubtitle] = useState('');
+  const [formHomePricingSubtitleEn, setFormHomePricingSubtitleEn] = useState('');
+  const [formHomePricingPrice, setFormHomePricingPrice] = useState('');
+  const [formHomePricingPriceEn, setFormHomePricingPriceEn] = useState('');
+  const [formHomePricingUnit, setFormHomePricingUnit] = useState('');
+  const [formHomePricingUnitEn, setFormHomePricingUnitEn] = useState('');
+  const [formHomePricingBadge, setFormHomePricingBadge] = useState('');
+  const [formHomePricingBadgeEn, setFormHomePricingBadgeEn] = useState('');
+  const [formHomePricingIsBestValue, setFormHomePricingIsBestValue] = useState(false);
+  const [formHomePricingBullets, setFormHomePricingBullets] = useState<string[]>(['']);
+  const [formHomePricingBulletsEn, setFormHomePricingBulletsEn] = useState<string[]>(['']);
+  const [formHomePricingBtnText, setFormHomePricingBtnText] = useState('');
+  const [formHomePricingBtnTextEn, setFormHomePricingBtnTextEn] = useState('');
+  const [formHomePricingLink, setFormHomePricingLink] = useState('contact');
 
   // Modal & Form States for 6 Poin Keunggulan Why Us
   const [isWhyModalOpen, setIsWhyModalOpen] = useState(false);
@@ -262,9 +402,23 @@ export default function HomeManager() {
           setStatsList([
             { id: 'visitor', iconName: data['stat_visitor_icon'] ?? 'Users', value: data['stat_visitors'] ?? '75.000+', labelId: data['stats.visitors_id'] ?? data['stats.visitors'] ?? 'Pengunjung Bulanan', labelEn: data['stats.visitors_en'] ?? 'Monthly Visitors' },
             { id: 'follower', iconName: data['stat_follower_icon'] ?? 'TrendingUp', value: data['stat_followers'] ?? '120.000+', labelId: data['stats.followers_id'] ?? data['stats.followers'] ?? 'Pengikut Media Sosial', labelEn: data['stats.followers_en'] ?? 'Social Media Followers' },
-            { id: 'channel', iconName: data['stat_channel_icon'] ?? data['stat_channels_icon'] ?? 'Globe', value: data['stat_channels'] ?? '10+', labelId: data['stats.channel_id'] ?? data['stats.channel'] ?? 'Saluran Media Sosial', labelEn: data['stats.channel_en'] ?? 'Social Media Channels' },
             { id: 'reach', iconName: data['stat_reach_icon'] ?? 'Eye', value: data['stat_reach'] ?? '2.5M+', labelId: data['stats.reach_id'] ?? data['stats.reach'] ?? 'Jangkauan & Kunjungan Bulanan', labelEn: data['stats.reach_en'] ?? 'Monthly Reach & Visits' },
           ]);
+        }
+
+        if (data.home_pricing_plans) {
+          try {
+            const parsed = JSON.parse(data.home_pricing_plans);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              setHomePricingList(parsed);
+            } else {
+              setHomePricingList(defaultHomePricingPlans);
+            }
+          } catch (e) {
+            setHomePricingList(defaultHomePricingPlans);
+          }
+        } else {
+          setHomePricingList(defaultHomePricingPlans);
         }
 
         setIsLoading(false);
@@ -292,6 +446,7 @@ export default function HomeManager() {
         about_photos_list: JSON.stringify(aboutPhotos),
         about_image: aboutPhotos[0] || '/gambar.jpg',
         stats_list_data: JSON.stringify(statsList),
+        home_pricing_plans: JSON.stringify(homePricingList),
       };
       const res = await fetch('/api/settings', {
         method: 'PUT',
@@ -638,11 +793,11 @@ export default function HomeManager() {
   };
 
   const handleOpenEditAboutPillModal = (index: number) => {
-    const item = aboutPills[index];
+    const item: any = aboutPills[index];
     setEditingAboutPillIndex(index);
     setFormAboutPillId(item.id || '');
-    setFormAboutPillLabelId(item.labelId || '');
-    setFormAboutPillLabelEn(item.labelEn || '');
+    setFormAboutPillLabelId(item.labelId || item.label_id || '');
+    setFormAboutPillLabelEn(item.labelEn || item.label_en || '');
     setFormAboutPillIconName(item.iconName || 'Target');
     setIsAboutPillModalOpen(true);
   };
@@ -654,26 +809,32 @@ export default function HomeManager() {
       return;
     }
     const cleanId = formAboutPillId.trim() || formAboutPillLabelId.trim().toLowerCase().replace(/[^a-z0-9]/g, '-');
+    let updated: any[];
     if (editingAboutPillIndex === null) {
-      const newItem: AboutPillItem = {
+      const newItem = {
         id: cleanId,
         labelId: formAboutPillLabelId.trim(),
+        label_id: formAboutPillLabelId.trim(),
         labelEn: formAboutPillLabelEn.trim(),
+        label_en: formAboutPillLabelEn.trim(),
         iconName: formAboutPillIconName,
         order: aboutPills.length + 1
       };
-      setAboutPills([...aboutPills, newItem]);
+      updated = [...aboutPills, newItem];
     } else {
-      const updated = [...aboutPills];
+      updated = [...aboutPills];
       updated[editingAboutPillIndex] = {
         ...updated[editingAboutPillIndex],
         id: cleanId,
         labelId: formAboutPillLabelId.trim(),
+        label_id: formAboutPillLabelId.trim(),
         labelEn: formAboutPillLabelEn.trim(),
+        label_en: formAboutPillLabelEn.trim(),
         iconName: formAboutPillIconName
       };
-      setAboutPills(updated);
     }
+    setAboutPills(updated);
+    handleChange('about_pills_list', JSON.stringify(updated));
     setIsAboutPillModalOpen(false);
   };
 
@@ -794,6 +955,161 @@ export default function HomeManager() {
           { id: 'reach', iconName: 'Eye', value: '2.5M+', labelId: 'Jangkauan & Kunjungan Bulanan', labelEn: 'Monthly Reach & Visits' },
         ]);
         toast.info('Kartu statistik dikembalikan ke setelan bawaan.');
+      }
+    });
+  };
+
+  // ─── CRUD ACTIONS: 4 KARTU PAKET HARGA BERANDA (POPUP MODAL) ───────────────
+  const addHomePricingBullet = (isEn: boolean) => {
+    if (isEn) {
+      setFormHomePricingBulletsEn(prev => [...prev, '']);
+    } else {
+      setFormHomePricingBullets(prev => [...prev, '']);
+    }
+  };
+
+  const updateHomePricingBullet = (index: number, val: string, isEn: boolean) => {
+    if (isEn) {
+      setFormHomePricingBulletsEn(prev => {
+        const copy = [...prev];
+        copy[index] = val;
+        return copy;
+      });
+    } else {
+      setFormHomePricingBullets(prev => {
+        const copy = [...prev];
+        copy[index] = val;
+        return copy;
+      });
+    }
+  };
+
+  const removeHomePricingBullet = (index: number, isEn: boolean) => {
+    if (isEn) {
+      setFormHomePricingBulletsEn(prev => prev.filter((_, i) => i !== index));
+    } else {
+      setFormHomePricingBullets(prev => prev.filter((_, i) => i !== index));
+    }
+  };
+
+  const handleOpenAddHomePricingModal = () => {
+    setEditingHomePricingIndex(null);
+    setFormHomePricingName('');
+    setFormHomePricingNameEn('');
+    setFormHomePricingSubtitle('');
+    setFormHomePricingSubtitleEn('');
+    setFormHomePricingPrice('');
+    setFormHomePricingPriceEn('');
+    setFormHomePricingUnit('');
+    setFormHomePricingUnitEn('');
+    setFormHomePricingBadge('');
+    setFormHomePricingBadgeEn('');
+    setFormHomePricingIsBestValue(false);
+    setFormHomePricingBullets(['']);
+    setFormHomePricingBulletsEn(['']);
+    setFormHomePricingBtnText('');
+    setFormHomePricingBtnTextEn('');
+    setFormHomePricingLink('');
+    setIsHomePricingModalOpen(true);
+  };
+
+  const handleOpenEditHomePricingModal = (index: number) => {
+    const item = homePricingList[index];
+    if (!item) return;
+    setEditingHomePricingIndex(index);
+    setFormHomePricingName(item.name || item.name_id || '');
+    setFormHomePricingNameEn(item.name_en || '');
+    setFormHomePricingSubtitle(item.subtitle || item.subtitle_id || '');
+    setFormHomePricingSubtitleEn(item.subtitle_en || '');
+    setFormHomePricingPrice(item.price || item.price_id || '');
+    setFormHomePricingPriceEn(item.price_en || '');
+    setFormHomePricingUnit(item.unit || item.unit_id || '');
+    setFormHomePricingUnitEn(item.unit_en || '');
+    setFormHomePricingBadge(item.badge || item.badge_id || '');
+    setFormHomePricingBadgeEn(item.badge_en || '');
+    setFormHomePricingIsBestValue(Boolean(item.is_best_value));
+
+    const b = Array.isArray(item.bullets) ? item.bullets : (typeof item.bullets === 'string' ? (() => { try { const p = JSON.parse(item.bullets); return Array.isArray(p) ? p : [item.bullets]; } catch { return [item.bullets]; } })() : ['']);
+    const bEn = Array.isArray(item.bullets_en) ? item.bullets_en : (typeof item.bullets_en === 'string' ? (() => { try { const p = JSON.parse(item.bullets_en); return Array.isArray(p) ? p : [item.bullets_en]; } catch { return [item.bullets_en]; } })() : ['']);
+
+    setFormHomePricingBullets(b.length > 0 ? b : ['']);
+    setFormHomePricingBulletsEn(bEn.length > 0 ? bEn : ['']);
+
+    setFormHomePricingBtnText(item.btn_text_id || item.btn_text || '');
+    setFormHomePricingBtnTextEn(item.btn_text_en || '');
+    setFormHomePricingLink(item.link || item.btn_link || '');
+    setIsHomePricingModalOpen(true);
+  };
+
+  const handleSaveHomePricingModalItem = (e: React.FormEvent) => {
+    e.preventDefault();
+    const updated = [...homePricingList];
+    const item = {
+      id: editingHomePricingIndex !== null && updated[editingHomePricingIndex]?.id ? updated[editingHomePricingIndex].id : `plan_${Date.now()}`,
+      name: formHomePricingName.trim(),
+      name_en: formHomePricingNameEn.trim(),
+      subtitle: formHomePricingSubtitle.trim(),
+      subtitle_en: formHomePricingSubtitleEn.trim(),
+      price: formHomePricingPrice.trim(),
+      price_en: formHomePricingPriceEn.trim(),
+      unit: formHomePricingUnit.trim(),
+      unit_en: formHomePricingUnitEn.trim(),
+      badge: formHomePricingBadge.trim(),
+      badge_en: formHomePricingBadgeEn.trim(),
+      is_best_value: formHomePricingIsBestValue,
+      bullets: formHomePricingBullets.map(s => s.trim()).filter(Boolean),
+      bullets_en: formHomePricingBulletsEn.map(s => s.trim()).filter(Boolean),
+      btn_text_id: formHomePricingBtnText.trim(),
+      btn_text_en: formHomePricingBtnTextEn.trim(),
+      link: formHomePricingLink.trim(),
+    };
+
+    if (editingHomePricingIndex !== null) {
+      updated[editingHomePricingIndex] = item;
+    } else {
+      updated.push(item);
+    }
+    setHomePricingList(updated);
+    handleChange('home_pricing_plans', JSON.stringify(updated));
+    setIsHomePricingModalOpen(false);
+    toast.success('Kartu paket harga beranda berhasil diperbarui!');
+  };
+
+  const handleDeleteHomePricingItem = (index: number) => {
+    confirmDialog({
+      title: 'Hapus Kartu Paket Harga',
+      message: 'Apakah Anda yakin ingin menghapus kartu paket harga ini dari Beranda?',
+      confirmText: 'Ya, Hapus',
+      onConfirm: () => {
+        const updated = homePricingList.filter((_, i) => i !== index);
+        setHomePricingList(updated);
+        handleChange('home_pricing_plans', JSON.stringify(updated));
+        toast.success('Kartu paket harga berhasil dihapus!');
+      }
+    });
+  };
+
+  const handleMoveHomePricingItem = (index: number, direction: 'up' | 'down') => {
+    if (direction === 'up' && index === 0) return;
+    if (direction === 'down' && index === homePricingList.length - 1) return;
+    const updated = [...homePricingList];
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+    const temp = updated[index];
+    updated[index] = updated[targetIndex];
+    updated[targetIndex] = temp;
+    setHomePricingList(updated);
+    handleChange('home_pricing_plans', JSON.stringify(updated));
+  };
+
+  const handleResetHomePricingList = () => {
+    confirmDialog({
+      title: 'Reset Kartu Paket Harga Beranda',
+      message: 'Kembalikan daftar 4 kartu paket harga ke standar?',
+      confirmText: 'Ya, Reset',
+      onConfirm: () => {
+        setHomePricingList(defaultHomePricingPlans);
+        handleChange('home_pricing_plans', JSON.stringify(defaultHomePricingPlans));
+        toast.info('Daftar kartu paket harga dikembalikan ke standar bawaan.');
       }
     });
   };
@@ -2299,21 +2615,6 @@ export default function HomeManager() {
                           />
                         </div>
 
-                        <div>
-                          <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Link Target Button</label>
-                          <input
-                            type="text"
-                            value={pillar.link || ''}
-                            onChange={e => {
-                              const rawPillars = [...pillarsList];
-                              rawPillars[currentIdx].link = e.target.value;
-                              handleChange('services_pillars_list', JSON.stringify(rawPillars));
-                            }}
-                            className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                            placeholder="media / studio / academy / insight"
-                          />
-                        </div>
-
                         <div className="space-y-4">
                           <div>
                             <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Deskripsi Pilar (ID)</label>
@@ -2445,15 +2746,143 @@ export default function HomeManager() {
         </div>
       )}
 
-      {/* Section 5: CRUD Daftar Harga di Beranda */}
+      {/* Section 5: CRUD 4 Kartu Paket Harga Beranda */}
       {activeTab === 'pricing_crud' && (
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
-            <div className="flex items-center gap-2 text-[#0A2472] font-black text-lg border-b border-slate-100 pb-3">
-              <Tag className="w-5 h-5 text-emerald-600" />
-              <h2>5. CRUD Daftar Harga di Beranda (Section Kelima di Beranda)</h2>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+              <div>
+                <div className="flex items-center gap-2.5 text-[#0A2472] font-black text-xl">
+                  <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
+                    <Tag className="w-5.5 h-5.5" />
+                  </div>
+                  <h2>5. Kelola 4 Kartu Paket Harga Beranda</h2>
+                </div>
+                <p className="text-xs text-slate-500 font-medium mt-1">
+                  Atur 4 kartu paket harga khusus yang tampil di bagian tengah Halaman Beranda.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleResetHomePricingList}
+                  className="flex items-center gap-1.5 px-3.5 py-2 border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold rounded-xl transition-all cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset Standar</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleOpenAddHomePricingModal}
+                  className="flex items-center gap-1.5 px-4 py-2 bg-[#0A2472] hover:bg-blue-900 text-white text-xs font-bold rounded-xl shadow-md transition-all cursor-pointer"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>+ Tambah Paket Baru</span>
+                </button>
+              </div>
             </div>
-            <PricingManager />
+
+            {/* Card Grid list of Home Pricing cards matching user reference design */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {homePricingList.map((plan, idx) => (
+                <div
+                  key={plan.id || idx}
+                  className="bg-white rounded-3xl border border-slate-200/80 shadow-xs overflow-hidden flex flex-col justify-between hover:shadow-md transition-all"
+                >
+                  {/* Card Header (Soft Blue Banner) */}
+                  <div className="bg-[#EEF4FF] px-5 py-4 border-b border-blue-100/60 flex items-start justify-between gap-2">
+                    <div>
+                      <h4 className="text-sm font-bold text-[#0A2472]">{plan.name || 'Paket Tanpa Nama'}</h4>
+                      {plan.name_en && <p className="text-[10px] text-slate-400 font-medium italic mt-0.5">{plan.name_en}</p>}
+                    </div>
+                  </div>
+
+                  {/* Card Body */}
+                  <div className="p-5 flex-1 space-y-4">
+                    <div>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">HARGA</p>
+                      {(() => {
+                        const priceText = plan.price || 'Rp 0';
+                        let mainPrice = priceText;
+                        let periodText = '';
+                        if (priceText.includes('/')) {
+                          const parts = priceText.split('/');
+                          mainPrice = parts[0].trim();
+                          periodText = '/' + parts.slice(1).join('/').trim();
+                        }
+                        return (
+                          <div className="flex flex-wrap items-baseline gap-1">
+                            <span className="text-base font-extrabold text-[#0A2472]">{mainPrice}</span>
+                            {periodText && (
+                              <span className="text-xs font-semibold text-slate-500">{periodText}</span>
+                            )}
+                          </div>
+                        );
+                      })()}
+                      {plan.price_en && (
+                        <p className="text-[11px] font-semibold text-slate-400 mt-0.5">{plan.price_en}</p>
+                      )}
+                    </div>
+
+                    {(() => {
+                      const bulletsArr = Array.isArray(plan.bullets)
+                        ? plan.bullets
+                        : (typeof plan.bullets === 'string' ? (() => { try { const p = JSON.parse(plan.bullets); return Array.isArray(p) ? p : []; } catch { return []; } })() : []);
+                      return (
+                        <div>
+                          <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">FITUR</p>
+                          {bulletsArr.length > 0 ? (
+                            <ul className="space-y-2">
+                              {bulletsArr.map((bullet: string, i: number) => (
+                                <li key={i} className="flex items-start gap-2">
+                                  <Check className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
+                                  <span className="text-xs text-slate-700 font-medium leading-relaxed">{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p className="text-xs text-slate-400 italic">Belum ada fitur</p>
+                          )}
+                        </div>
+                      );
+                    })()}
+                  </div>
+
+                  {/* Card Footer (Action Buttons Edit & Hapus) */}
+                  <div className="border-t border-slate-100 p-4 bg-white flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEditHomePricingModal(idx)}
+                      className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#EFF6FF] hover:bg-blue-100 text-[#2563EB] font-bold text-xs transition-colors cursor-pointer"
+                    >
+                      <Pencil className="w-4 h-4 text-[#2563EB]" />
+                      <span>Edit</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteHomePricingItem(idx)}
+                      className="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#FEF2F2] hover:bg-rose-100 text-[#DC2626] font-bold text-xs transition-colors cursor-pointer"
+                    >
+                      <Trash2 className="w-4 h-4 text-[#DC2626]" />
+                      <span>Hapus</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-end pt-4 border-t border-slate-100">
+              <button
+                type="button"
+                onClick={() => handleSave()}
+                disabled={isSaving}
+                className="flex items-center gap-2 px-8 py-3.5 bg-[#0A2472] hover:bg-blue-900 text-white rounded-xl font-bold text-sm shadow-lg hover:shadow-xl transition-all disabled:opacity-50 cursor-pointer active:scale-95"
+              >
+                <Save className="w-5 h-5" />
+                {isSaving ? 'Menyimpan...' : 'Simpan Perubahan'}
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -3071,6 +3500,256 @@ export default function HomeManager() {
           </div>
         </div>
       )}
+
+      {/* ─── MODAL ADD/EDIT KARTU PAKET HARGA BERANDA ─── */}
+      {isHomePricingModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center p-4 overflow-y-auto bg-black/40 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-xl my-8 text-left border border-slate-100">
+            <div className="flex items-center justify-between p-6 border-b border-slate-100">
+              <h2 className="font-extrabold text-[#0A2472]">
+                {editingHomePricingIndex === null ? 'Tambah Paket Beranda' : 'Edit Paket Beranda'}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setIsHomePricingModalOpen(false)}
+                className="p-2 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveHomePricingModalItem} className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Nama Paket (ID)
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formHomePricingName}
+                    onChange={e => setFormHomePricingName(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
+                    placeholder="Nama paket..."
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Nama Paket (EN)
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formHomePricingNameEn}
+                    onChange={e => setFormHomePricingNameEn(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
+                    placeholder="Plan name..."
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Harga (Nominal ID)
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formHomePricingPrice}
+                    onChange={e => setFormHomePricingPrice(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
+                    placeholder="Contoh: Rp 500.000,- / Bulan atau Rp 2,5 Juta"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Harga (Nominal EN)
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={formHomePricingPriceEn}
+                    onChange={e => setFormHomePricingPriceEn(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
+                    placeholder="e.g.: IDR 500.000 / Month or IDR 2.5 Million"
+                  />
+                </div>
+              </div>
+
+
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Sub-Judul / Kategori (ID)
+                  </label>
+                  <input
+                    type="text"
+                    value={formHomePricingSubtitle}
+                    onChange={e => setFormHomePricingSubtitle(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
+                    placeholder="Sub-judul ID..."
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Sub-Judul / Kategori (EN)
+                  </label>
+                  <input
+                    type="text"
+                    value={formHomePricingSubtitleEn}
+                    onChange={e => setFormHomePricingSubtitleEn(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
+                    placeholder="Subtitle EN..."
+                  />
+                </div>
+              </div>
+
+
+
+              <div className="p-4 bg-blue-50/50 rounded-2xl border border-blue-100 flex items-center justify-between">
+                <div>
+                  <span className="text-xs font-bold text-[#0A2472] block">Tandai Sebagai Rekomendasi (BEST VALUE)</span>
+                  <span className="text-[11px] text-slate-500">Kartu ini akan disorot dengan warna khusus di beranda.</span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={formHomePricingIsBestValue}
+                  onChange={e => setFormHomePricingIsBestValue(e.target.checked)}
+                  className="w-5 h-5 text-blue-600 rounded focus:ring-blue-500 cursor-pointer"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Teks Tombol (ID)
+                  </label>
+                  <input
+                    type="text"
+                    value={formHomePricingBtnText}
+                    onChange={e => setFormHomePricingBtnText(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
+                    placeholder="Default: Pilih Paket"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Teks Tombol (EN)
+                  </label>
+                  <input
+                    type="text"
+                    value={formHomePricingBtnTextEn}
+                    onChange={e => setFormHomePricingBtnTextEn(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
+                    placeholder="Default: Choose Package"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Link Tombol Target (Kosongkan jika ingin scroll ke contact)
+                  </label>
+                  <input
+                    type="text"
+                    value={formHomePricingLink}
+                    onChange={e => setFormHomePricingLink(e.target.value)}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-100"
+                    placeholder="e.g.: contact atau https://..."
+                  />
+                </div>
+              </div>
+
+              {/* Dynamic Fitur Paket (ID) & Fitur Paket (EN) matching PricingManager.tsx */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Fitur Paket (ID)
+                  </label>
+                  <div className="space-y-2">
+                    {formHomePricingBullets.map((b, i) => (
+                      <div key={i} className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={b}
+                          onChange={e => updateHomePricingBullet(i, e.target.value, false)}
+                          className="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
+                          placeholder={`Fitur ID ${i + 1}...`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeHomePricingBullet(i, false)}
+                          className="p-2 rounded-lg hover:bg-red-50 text-slate-300 hover:text-red-400 cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => addHomePricingBullet(false)}
+                      className="text-xs font-semibold text-blue-500 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" /> Tambah Fitur ID
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">
+                    Fitur Paket (EN)
+                  </label>
+                  <div className="space-y-2">
+                    {formHomePricingBulletsEn.map((b, i) => (
+                      <div key={i} className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={b}
+                          onChange={e => updateHomePricingBullet(i, e.target.value, true)}
+                          className="flex-1 px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
+                          placeholder={`Feature EN ${i + 1}...`}
+                        />
+                        <button
+                          type="button"
+                          onClick={() => removeHomePricingBullet(i, true)}
+                          className="p-2 rounded-lg hover:bg-red-50 text-slate-300 hover:text-red-400 cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={() => addHomePricingBullet(true)}
+                      className="text-xs font-semibold text-blue-500 hover:text-blue-700 flex items-center gap-1 cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" /> Tambah Fitur EN
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setIsHomePricingModalOpen(false)}
+                  className="px-4 py-2.5 border border-slate-200 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  className="flex items-center gap-2 px-5 py-2.5 bg-[#0A2472] text-white text-xs font-bold rounded-xl hover:bg-[#071d5a] transition-all cursor-pointer"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  Simpan
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
+

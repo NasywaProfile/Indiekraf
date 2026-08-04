@@ -390,18 +390,20 @@ export default function PricingManager() {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Judul Utama (Bahasa Indonesia)</label>
                 <input
                   type="text"
-                  value={settings['pricing_hero_title_id'] ?? 'Pilih paket bangun lebih cerdas'}
+                  value={settings['pricing_hero_title_id'] ?? 'Pilihan Paket Harga Transparan untuk Pertumbuhan Bisnis Anda'}
                   onChange={e => handleChangeSetting('pricing_hero_title_id', e.target.value)}
                   className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-100"
+                  placeholder="Contoh: Pilihan Paket Harga Transparan untuk Pertumbuhan Bisnis Anda"
                 />
               </div>
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Judul Utama (English)</label>
                 <input
                   type="text"
-                  value={settings['pricing_hero_title_en'] ?? 'Pick a plan build smarter'}
+                  value={settings['pricing_hero_title_en'] ?? 'Transparent Pricelist for Your Growth'}
                   onChange={e => handleChangeSetting('pricing_hero_title_en', e.target.value)}
                   className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-100"
+                  placeholder="e.g. Transparent Pricelist for Your Growth"
                 />
               </div>
               
@@ -409,18 +411,20 @@ export default function PricingManager() {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Deskripsi (Bahasa Indonesia)</label>
                 <textarea
                   rows={2}
-                  value={settings['pricing_hero_desc_id'] ?? 'Pilih paket yang sesuai dengan visi Anda, dirancang untuk solo founder, tim yang berkembang pesat, dan agensi SaaS modern.'}
+                  value={settings['pricing_hero_desc_id'] ?? 'Pilih paket yang sesuai dengan skala bisnis dan target pertumbuhan digital Anda.'}
                   onChange={e => handleChangeSetting('pricing_hero_desc_id', e.target.value)}
                   className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-100"
+                  placeholder="Contoh: Pilih paket yang sesuai dengan skala bisnis dan target pertumbuhan digital Anda."
                 />
               </div>
               <div className="md:col-span-2">
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Deskripsi (English)</label>
                 <textarea
                   rows={2}
-                  value={settings['pricing_hero_desc_en'] ?? 'Choose a plan that scales with your vision built for solo founders, fast growing teams and modern SaaS agencies.'}
+                  value={settings['pricing_hero_desc_en'] ?? 'Select the ideal package according to your business scale and digital growth target.'}
                   onChange={e => handleChangeSetting('pricing_hero_desc_en', e.target.value)}
                   className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-100"
+                  placeholder="e.g. Select the ideal package according to your business scale and digital growth target."
                 />
               </div>
 
@@ -608,7 +612,7 @@ export default function PricingManager() {
                               value={categoryHeader.title}
                               onChange={e => updateCategoryDetails(selectedCategory, 'title', e.target.value)}
                               className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100"
-                              placeholder="Contoh: Pelatihan"
+                              placeholder="Contoh: Pelatihan Digital Marketing"
                             />
                           </div>
                           <div>
@@ -617,27 +621,27 @@ export default function PricingManager() {
                               value={categoryHeader.title_en}
                               onChange={e => updateCategoryDetails(selectedCategory, 'title_en', e.target.value)}
                               className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100"
-                              placeholder="e.g. Training"
+                              placeholder="e.g. Digital Marketing Training"
                             />
                           </div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Subjudul (ID)</label>
+                            <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Subjudul Kategori (ID)</label>
                             <input
                               value={categoryHeader.subtitle}
                               onChange={e => updateCategoryDetails(selectedCategory, 'subtitle', e.target.value)}
                               className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100"
-                              placeholder="Deskripsi kategori"
+                              placeholder="Contoh: Workshop - Kelas - Bootcamp Intensif"
                             />
                           </div>
                           <div>
-                            <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Subjudul (EN)</label>
+                            <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Subjudul Kategori (EN)</label>
                             <input
                               value={categoryHeader.subtitle_en}
                               onChange={e => updateCategoryDetails(selectedCategory, 'subtitle_en', e.target.value)}
                               className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100"
-                              placeholder="Category description"
+                              placeholder="e.g. Workshops - Classes - Intensive Bootcamps"
                             />
                           </div>
                         </div>
@@ -730,7 +734,7 @@ export default function PricingManager() {
                                   </button>
                                   <button
                                     onClick={() => handleDelete(plan.id!)}
-                                    className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-700 transition-colors text-[11px] font-bold"
+                                    className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 hover:bg-red-700 transition-colors text-[11px] font-bold"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                     Hapus
@@ -775,12 +779,25 @@ export default function PricingManager() {
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Nama Paket (ID)</label>
                   <input value={editPlan.name || ''} onChange={e => setEditPlan(p => ({ ...p, name: e.target.value }))}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Nama paket..." />
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Nama paket ID (misal: Advertorial Berita)" />
                 </div>
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Nama Paket (EN)</label>
                   <input value={editPlan.name_en || ''} onChange={e => setEditPlan(p => ({ ...p, name_en: e.target.value }))}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Plan name..." />
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Plan name EN (e.g. News Advertorial)" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Subjudul Paket (ID)</label>
+                  <input value={editPlan.subtitle || ''} onChange={e => setEditPlan(p => ({ ...p, subtitle: e.target.value }))}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Subjudul ID (misal: Solusi Agensi Kreatif)" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Subjudul Paket (EN)</label>
+                  <input value={editPlan.subtitle_en || ''} onChange={e => setEditPlan(p => ({ ...p, subtitle_en: e.target.value }))}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Subtitle EN (e.g. Creative Agency Solution)" />
                 </div>
               </div>
 
@@ -788,12 +805,25 @@ export default function PricingManager() {
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Harga (Nominal ID)</label>
                   <input value={editPlan.price || ''} onChange={e => setEditPlan(p => ({ ...p, price: e.target.value }))}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Contoh: 1JT / Rp 2.5JT" />
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Contoh: Rp 500.000 / Bulan" />
                 </div>
                 <div>
                   <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Harga (Nominal EN)</label>
                   <input value={editPlan.price_en || ''} onChange={e => setEditPlan(p => ({ ...p, price_en: e.target.value }))}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="e.g.: 1M / $100" />
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="e.g.: Rp 500K / Month" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Badge / Tag Label (ID)</label>
+                  <input value={editPlan.badge || ''} onChange={e => setEditPlan(p => ({ ...p, badge: e.target.value }))}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="Contoh: POPULER / BEST VALUE / STARTER" />
+                </div>
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Badge / Tag Label (EN)</label>
+                  <input value={editPlan.badge_en || ''} onChange={e => setEditPlan(p => ({ ...p, badge_en: e.target.value }))}
+                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100" placeholder="e.g.: POPULAR / BEST VALUE / STARTER" />
                 </div>
               </div>
               

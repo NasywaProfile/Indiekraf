@@ -33,72 +33,74 @@ export const ContactPage: React.FC = () => {
   const [details, setDetails] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const isEn = (language || '').toLowerCase().startsWith('en');
+
   const t = {
     id: {
-      badge: 'HUBUNGI KAMI',
-      title: 'Mari Hubungkan Ide Hebat Anda',
+      badge: settings['contact_hero_badge_id'] || settings['contact_hero_badge'] || 'HUBUNGI KAMI',
+      title: settings['contact_hero_title_id'] || settings['contact_hero_title'] || 'Mari Hubungkan Ide Hebat Anda',
       titleHighlight: 'Dengan Ekosistem Kreatif Kami',
-      subtitle: 'Pintu kami selalu terbuka lebar. Apakah Anda ingin mengembangkan website premium, menerbitkan siaran pers bisnis, menyelenggarakan pelatihan SDM, atau sekadar berdiskusi santai di Malang Creative Center.',
-      repTitle: 'Saluran Komunikasi Resmi',
-      repSubtitle: 'Pilih metode komunikasi yang paling nyaman bagi Anda. Tim kami siap memberikan pelayanan terbaik.',
-      office: 'KANTOR PUSAT',
-      officeName: 'Telkom AI Center Malang',
-      officeAddr: 'Jl. Jenderal Basuki Rahmat No.7-9, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119',
+      subtitle: settings['contact_hero_subtitle_id'] || settings['contact_hero_subtitle'] || 'Pintu kami selalu terbuka lebar. Apakah Anda ingin mengembangkan website premium, menerbitkan siaran pers bisnis, menyelenggarakan pelatihan SDM, atau sekadar berdiskusi santai di Malang Creative Center.',
+      repTitle: settings['contact_rep_title_id'] || 'Saluran Komunikasi Resmi',
+      repSubtitle: settings['contact_rep_subtitle_id'] || 'Pilih metode komunikasi yang paling nyaman bagi Anda. Tim kami siap memberikan pelayanan terbaik.',
+      office: settings['contact_office_label_id'] || 'KANTOR PUSAT',
+      officeName: settings['contact_office_name'] || 'Telkom AI Center Malang',
+      officeAddr: settings['contact_address'] || 'Jl. Jenderal Basuki Rahmat No.7-9, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119',
       directions: 'Buka Petunjuk Arah',
-      emailLabel: 'EMAIL UTAMA',
-      hoursLabel: 'WAKTU OPERASIONAL',
-      hoursValue: 'Senin - Jumat 08:30 WIB - 17:00 WIB',
+      emailLabel: settings['contact_email_label_id'] || 'EMAIL UTAMA',
+      hoursLabel: settings['contact_hours_label_id'] || 'WAKTU OPERASIONAL',
+      hoursValue: settings['contact_hours_val_id'] || 'Senin - Jumat 08:30 WIB - 17:00 WIB',
       socialLabel: 'MEDIA SOSIAL KAMI',
       socialSub: 'Ikuti perkembangan ekosistem industri kreatif terbaru setiap harinya.',
-      formBadge: 'KONSULTASI',
-      formTitle: 'Tulis Kebutuhan Proyek Kreatif Anda',
-      formSub: 'Isi brief singkat di bawah ini, dan koordinator dari pilar layanan terkait akan merespons dalam kurang dari 4 jam kerja.',
-      labelName: 'NAMA LENGKAP ANDA',
-      labelEmail: 'ALAMAT EMAIL AKTIF',
-      labelWa: 'NOMOR WHATSAPP',
-      labelService: 'LAYANAN YANG DIINGINKAN',
-      labelDetail: 'DETAIL RENCANA / PERTANYAAN PROYEK',
-      placeholderName: 'Masukkan nama...',
-      placeholderEmail: 'nama@perusahaan.com',
-      placeholderWa: 'Contoh: 08123456789',
-      submitBtn: 'Kirim Formulir Brief Kolaborasi',
-      bottomBadge: "Let's work together",
-      bottomTitle: 'Ready To Build Something Great?',
-      bottomSub: 'Hubungi Tim Indiekraf Untuk Konsultasi Layanan, Request Proposal, dan Estimasi Biaya.',
-      waBtn: 'Chat WhatsApp'
+      formBadge: settings['contact_form_badge_id'] || 'KONSULTASI',
+      formTitle: settings['contact_form_title_id'] || 'Tulis Kebutuhan Proyek Kreatif Anda',
+      formSub: settings['contact_form_sub_id'] || 'Isi brief singkat di bawah ini, dan koordinator dari pilar layanan terkait akan merespons dalam kurang dari 4 jam kerja.',
+      labelName: settings['contact_form_label_name_id'] || 'NAMA LENGKAP ANDA',
+      labelEmail: settings['contact_form_label_email_id'] || 'ALAMAT EMAIL AKTIF',
+      labelWa: settings['contact_form_label_wa_id'] || 'NOMOR WHATSAPP',
+      labelService: settings['contact_form_label_service_id'] || 'LAYANAN YANG DIINGINKAN',
+      labelDetail: settings['contact_form_label_detail_id'] || 'DETAIL RENCANA / PERTANYAAN PROYEK',
+      placeholderName: settings['contact_form_placeholder_name_id'] || 'Masukkan nama...',
+      placeholderEmail: settings['contact_form_placeholder_email_id'] || 'nama@perusahaan.com',
+      placeholderWa: settings['contact_form_placeholder_wa_id'] || 'Contoh: 08123456789',
+      submitBtn: settings['contact_form_submit_id'] || 'Kirim Formulir Brief Kolaborasi',
+      bottomBadge: settings['cta_badge_id'] || settings['cta_badge'] || "Mari Bekerja Sama",
+      bottomTitle: settings['cta_title_id'] || settings['cta_title'] || 'Siap Membangun Sesuatu yang Luar Biasa?',
+      bottomSub: settings['cta_subtitle_id'] || settings['cta_subtitle'] || 'Hubungi Tim Indiekraf Untuk Konsultasi Layanan, Request Proposal, dan Estimasi Biaya.',
+      waBtn: settings['cta_whatsapp_id'] || settings['cta_wa_id'] || 'Chat WhatsApp'
     },
     en: {
-      badge: 'CONTACT US',
-      title: 'Let’s Connect Your Great Ideas',
+      badge: settings['contact_hero_badge_en'] || 'CONTACT US',
+      title: settings['contact_hero_title_en'] || 'Let’s Connect Your Great Ideas',
       titleHighlight: 'With Our Creative Ecosystem',
-      subtitle: 'Our doors are always wide open. Whether you want to develop a premium website, publish business press releases, organize HR training, or just have a warm coffee discussion at Malang Creative Center.',
-      repTitle: 'Official Communication Channels',
-      repSubtitle: 'Choose the communication method most comfortable for you. Our team is ready to provide excellent service.',
-      office: 'HEADQUARTERS',
-      officeName: 'Telkom AI Center Malang',
-      officeAddr: 'Jl. Jenderal Basuki Rahmat No.7-9, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119',
+      subtitle: settings['contact_hero_subtitle_en'] || 'Our doors are always wide open. Whether you want to develop a premium website, publish business press releases, organize HR training, or just have a warm coffee discussion at Malang Creative Center.',
+      repTitle: settings['contact_rep_title_en'] || 'Official Communication Channels',
+      repSubtitle: settings['contact_rep_subtitle_en'] || 'Choose the communication method most comfortable for you. Our team is ready to provide excellent service.',
+      office: settings['contact_office_label_en'] || 'HEADQUARTERS',
+      officeName: settings['contact_office_name'] || 'Telkom AI Center Malang',
+      officeAddr: settings['contact_address'] || 'Jl. Jenderal Basuki Rahmat No.7-9, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65119',
       directions: 'Open Directions',
-      emailLabel: 'MAIN EMAIL',
-      hoursLabel: 'OPERATIONAL HOURS',
-      hoursValue: 'Monday – Friday, 08:30–17:00 WIB (Western Indonesia Time)',
+      emailLabel: settings['contact_email_label_en'] || 'MAIN EMAIL',
+      hoursLabel: settings['contact_hours_label_en'] || 'OPERATIONAL HOURS',
+      hoursValue: settings['contact_hours_val_en'] || 'Monday – Friday, 08:30–17:00 WIB (Western Indonesia Time)',
       socialLabel: 'OUR SOCIAL MEDIA',
       socialSub: 'Follow the latest developments of the creative industry ecosystem every day.',
-      formBadge: 'CONSULTATION',
-      formTitle: 'Write Your Creative Project Needs',
-      formSub: 'Fill in the brief below, and a specialist coordinator from the relevant service pillar will respond in less than 4 working hours.',
-      labelName: 'YOUR FULL NAME',
-      labelEmail: 'ACTIVE EMAIL ADDRESS',
-      labelWa: 'WHATSAPP NUMBER',
-      labelService: 'DESIRED SERVICE',
-      labelDetail: 'PROJECT DETAILS / INQUIRIES',
-      placeholderName: 'Enter name...',
-      placeholderEmail: 'name@company.com',
-      placeholderWa: 'Example: 08123456789',
-      submitBtn: 'Submit Collaboration Brief Form',
-      bottomBadge: "Let's work together",
-      bottomTitle: 'Ready To Build Something Great?',
-      bottomSub: 'Contact the Indiekraf Team for Service Consultation, Proposal Requests, and Cost Estimation.',
-      waBtn: 'Chat WhatsApp'
+      formBadge: settings['contact_form_badge_en'] || 'CONSULTATION',
+      formTitle: settings['contact_form_title_en'] || 'Write Your Creative Project Needs',
+      formSub: settings['contact_form_sub_en'] || 'Fill in the brief below, and a specialist coordinator from the relevant service pillar will respond in less than 4 working hours.',
+      labelName: settings['contact_form_label_name_en'] || 'YOUR FULL NAME',
+      labelEmail: settings['contact_form_label_email_en'] || 'ACTIVE EMAIL ADDRESS',
+      labelWa: settings['contact_form_label_wa_en'] || 'WHATSAPP NUMBER',
+      labelService: settings['contact_form_label_service_en'] || 'DESIRED SERVICE',
+      labelDetail: settings['contact_form_label_detail_en'] || 'PROJECT DETAILS / INQUIRIES',
+      placeholderName: settings['contact_form_placeholder_name_en'] || 'Enter name...',
+      placeholderEmail: settings['contact_form_placeholder_email_en'] || 'name@company.com',
+      placeholderWa: settings['contact_form_placeholder_wa_en'] || 'Example: 08123456789',
+      submitBtn: settings['contact_form_submit_en'] || 'Submit Collaboration Brief Form',
+      bottomBadge: settings['cta_badge_en'] || "Let's work together",
+      bottomTitle: settings['cta_title_en'] || 'Ready To Build Something Great?',
+      bottomSub: settings['cta_subtitle_en'] || 'Contact the Indiekraf Team for Service Consultation, Proposal Requests, and Cost Estimation.',
+      waBtn: settings['cta_whatsapp_en'] || settings['cta_wa_en'] || 'Chat WhatsApp'
     }
   };
 
@@ -108,6 +110,14 @@ export const ContactPage: React.FC = () => {
       alert(language === 'id' ? 'Semua field formulir wajib diisi!' : 'All form fields are required!');
       return;
     }
+
+    const targetEmail = settings['email_destination_contact'] || settings['contact_email'] || 'fikar@indiekraf.com';
+    const subject = encodeURIComponent(`[BRIEF KOLABORASI] ${selectedService} - ${name}`);
+    const body = encodeURIComponent(`Halo Tim Indiekraf,\n\nBerikut pengajuan Brief Kolaborasi dari kami:\n\n• Nama Lengkap: ${name}\n• Alamat Email: ${clientEmail}\n• Nomor WhatsApp: ${whatsapp}\n• Layanan Diinginkan: ${selectedService}\n\nDetail Rencana & Pertanyaan Proyek:\n${details}\n\nTerima kasih.`);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${subject}&body=${body}`;
+
+    // Open Gmail composer strictly in a new tab without redirecting current web page
+    window.open(gmailUrl, '_blank');
 
     setIsSubmitting(true);
     try {
@@ -125,13 +135,7 @@ export const ContactPage: React.FC = () => {
         }),
       }).catch(() => {});
 
-      const targetEmail = settings['email_destination_contact'] || settings['contact_email'] || 'fikar@indiekraf.com';
-      const subject = encodeURIComponent(`[BRIEF KOLABORASI] ${selectedService} - ${name}`);
-      const body = encodeURIComponent(`Halo Tim Indiekraf,\n\nBerikut pengajuan Brief Kolaborasi dari kami:\n\n• Nama Lengkap: ${name}\n• Alamat Email: ${clientEmail}\n• Nomor WhatsApp: ${whatsapp}\n• Layanan Diinginkan: ${selectedService}\n\nDetail Rencana Proyek:\n${details}\n\nTerima kasih.`);
-      
-      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${subject}&body=${body}`, '_blank');
-
-      alert(language === 'id' ? 'Formulir brief kolaborasi berhasil dikirim dan halaman Gmail telah dibuka!' : 'Collaboration brief submitted and Gmail compose window opened!');
+      alert(language === 'id' ? 'Formulir brief kolaborasi berhasil dikirim dan tab Gmail telah dibuka!' : 'Collaboration brief submitted and Gmail tab opened!');
       setName('');
       setClientEmail('');
       setWhatsapp('');
@@ -139,26 +143,26 @@ export const ContactPage: React.FC = () => {
       setDetails('');
     } catch (error) {
       console.error(error);
-      alert(language === 'id' ? 'Terjadi kesalahan sistem' : 'A system error occurred');
+      alert(isEn ? 'A system error occurred' : 'Terjadi kesalahan sistem');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const current = t[language as keyof typeof t];
+  const current = isEn ? t.en : t.id;
 
   const mapPosition = { lat: -7.9581746, lng: 112.6069905 }; // Telkom AI Center Malang
 
-  const services = language === 'id' ? [
-    settings['contact_service_1_id'] || 'Indiekraf Media (Publishing & Ads)',
-    settings['contact_service_2_id'] || 'Indiekraf Studio (Website & Branding)',
-    settings['contact_service_3_id'] || 'Indiekraf Academy (Training & SDM)',
-    settings['contact_service_4_id'] || 'Indiekraf Insight (Research & Data)'
-  ] : [
+  const services = isEn ? [
     settings['contact_service_1_en'] || 'Indiekraf Media (Publishing & Ads)',
     settings['contact_service_2_en'] || 'Indiekraf Studio (Website & Branding)',
     settings['contact_service_3_en'] || 'Indiekraf Academy (Training & HR)',
     settings['contact_service_4_en'] || 'Indiekraf Insight (Research & Data)'
+  ] : [
+    settings['contact_service_1_id'] || 'Indiekraf Media (Publishing & Ads)',
+    settings['contact_service_2_id'] || 'Indiekraf Studio (Website & Branding)',
+    settings['contact_service_3_id'] || 'Indiekraf Academy (Training & SDM)',
+    settings['contact_service_4_id'] || 'Indiekraf Insight (Research & Data)'
   ];
 
   const containerVariants = {
@@ -195,50 +199,50 @@ export const ContactPage: React.FC = () => {
   };
 
   // Extracted values from CMS with fallbacks
-  const contactBadge = language === 'id' 
-    ? (settings['contact_hero_badge_id'] || current.badge)
-    : (settings['contact_hero_badge_en'] || current.badge);
+  const contactBadge = isEn 
+    ? (settings['contact_hero_badge_en'] || current.badge)
+    : (settings['contact_hero_badge_id'] || settings['contact_hero_badge'] || current.badge);
 
-  const contactTitle = language === 'id'
-    ? (settings['contact_hero_title_id'] || current.title + ' ' + current.titleHighlight)
-    : (settings['contact_hero_title_en'] || current.title + ' ' + current.titleHighlight);
+  const contactTitle = isEn
+    ? (settings['contact_hero_title_en'] || (current.title + ' ' + current.titleHighlight))
+    : (settings['contact_hero_title_id'] || settings['contact_hero_title'] || (current.title + ' ' + current.titleHighlight));
 
-  const contactSubtitle = language === 'id'
-    ? (settings['contact_hero_subtitle_id'] || current.subtitle)
-    : (settings['contact_hero_subtitle_en'] || current.subtitle);
+  const contactSubtitle = isEn
+    ? (settings['contact_hero_subtitle_en'] || current.subtitle)
+    : (settings['contact_hero_subtitle_id'] || settings['contact_hero_subtitle'] || current.subtitle);
 
-  const repLabel = language === 'id' ? (settings['contact_rep_label_id'] || "REPRESENTATIVE HUB") : (settings['contact_rep_label_en'] || "REPRESENTATIVE HUB");
-  const repTitle = language === 'id' ? (settings['contact_rep_title_id'] || current.repTitle) : (settings['contact_rep_title_en'] || current.repTitle);
-  const repSubtitle = language === 'id' ? (settings['contact_rep_subtitle_id'] || current.repSubtitle) : (settings['contact_rep_subtitle_en'] || current.repSubtitle);
+  const repLabel = isEn ? (settings['contact_rep_label_en'] || "REPRESENTATIVE HUB") : (settings['contact_rep_label_id'] || "REPRESENTATIVE HUB");
+  const repTitle = isEn ? (settings['contact_rep_title_en'] || current.repTitle) : (settings['contact_rep_title_id'] || current.repTitle);
+  const repSubtitle = isEn ? (settings['contact_rep_subtitle_en'] || current.repSubtitle) : (settings['contact_rep_subtitle_id'] || current.repSubtitle);
   
-  const officeLabel = language === 'id' ? (settings['contact_office_label_id'] || current.office) : (settings['contact_office_label_en'] || current.office);
-  const officeName = settings['contact_office_name'] || current.officeName;
-  const officeAddr = settings['contact_address'] || current.officeAddr;
+  const officeLabel = isEn ? (settings['contact_office_label_en'] || current.office) : (settings['contact_office_label_id'] || current.office);
+  const officeName = isEn ? (settings['contact_office_name_en'] || settings['contact_office_name'] || current.officeName) : (settings['contact_office_name_id'] || settings['contact_office_name'] || current.officeName);
+  const officeAddr = isEn ? (settings['contact_address_en'] || settings['contact_address'] || current.officeAddr) : (settings['contact_address_id'] || settings['contact_address'] || current.officeAddr);
   const mapsEmbed = settings['contact_maps_embed'] || "https://www.google.com/maps/search/telkom+ai+center+malang/@-7.9581746,112.6069905,13.55z?entry=ttu&g_ep=EgoyMDI2MDcxMi4wIKXMDSoASAFQAw%3D%3D";
   
-  const emailLabel = language === 'id' ? (settings['contact_email_label_id'] || current.emailLabel) : (settings['contact_email_label_en'] || current.emailLabel);
+  const emailLabel = isEn ? (settings['contact_email_label_en'] || current.emailLabel) : (settings['contact_email_label_id'] || current.emailLabel);
   const emailVal = settings['contact_email'] || 'hello@indiekraf.com';
   
-  const hoursLabel = language === 'id' ? (settings['contact_hours_label_id'] || current.hoursLabel) : (settings['contact_hours_label_en'] || current.hoursLabel);
-  const hoursVal = language === 'id' ? (settings['contact_hours_val_id'] || current.hoursValue) : (settings['contact_hours_val_en'] || current.hoursValue);
+  const hoursLabel = isEn ? (settings['contact_hours_label_en'] || current.hoursLabel) : (settings['contact_hours_label_id'] || current.hoursLabel);
+  const hoursVal = isEn ? (settings['contact_hours_val_en'] || current.hoursValue) : (settings['contact_hours_val_id'] || current.hoursValue);
   
-  const formBadge = language === 'id' ? (settings['contact_form_badge_id'] || current.formBadge) : (settings['contact_form_badge_en'] || current.formBadge);
-  const formTitle = language === 'id' ? (settings['contact_form_title_id'] || current.formTitle) : (settings['contact_form_title_en'] || current.formTitle);
-  const formSub = language === 'id' ? (settings['contact_form_sub_id'] || current.formSub) : (settings['contact_form_sub_en'] || current.formSub);
+  const formBadge = isEn ? (settings['contact_form_badge_en'] || current.formBadge) : (settings['contact_form_badge_id'] || current.formBadge);
+  const formTitle = isEn ? (settings['contact_form_title_en'] || current.formTitle) : (settings['contact_form_title_id'] || current.formTitle);
+  const formSub = isEn ? (settings['contact_form_sub_en'] || current.formSub) : (settings['contact_form_sub_id'] || current.formSub);
   
-  const socialLabel = language === 'id' ? (settings['contact_social_label_id'] || current.socialLabel) : (settings['contact_social_label_en'] || current.socialLabel);
-  const socialSub = language === 'id' ? (settings['contact_social_sub_id'] || current.socialSub) : (settings['contact_social_sub_en'] || current.socialSub);
+  const socialLabel = isEn ? (settings['contact_social_label_en'] || current.socialLabel) : (settings['contact_social_label_id'] || current.socialLabel);
+  const socialSub = isEn ? (settings['contact_social_sub_en'] || current.socialSub) : (settings['contact_social_sub_id'] || current.socialSub);
 
   const mapsImage = settings['contact_maps_image'] || "/maps.png";
-  const formLabelName = language === 'id' ? (settings['contact_form_label_name_id'] || current.labelName) : (settings['contact_form_label_name_en'] || current.labelName);
-  const formPlaceholderName = language === 'id' ? (settings['contact_form_placeholder_name_id'] || current.placeholderName) : (settings['contact_form_placeholder_name_en'] || current.placeholderName);
-  const formLabelEmail = language === 'id' ? (settings['contact_form_label_email_id'] || current.labelEmail) : (settings['contact_form_label_email_en'] || current.labelEmail);
-  const formPlaceholderEmail = language === 'id' ? (settings['contact_form_placeholder_email_id'] || current.placeholderEmail) : (settings['contact_form_placeholder_email_en'] || current.placeholderEmail);
-  const formLabelWa = language === 'id' ? (settings['contact_form_label_wa_id'] || current.labelWa) : (settings['contact_form_label_wa_en'] || current.labelWa);
-  const formPlaceholderWa = language === 'id' ? (settings['contact_form_placeholder_wa_id'] || current.placeholderWa) : (settings['contact_form_placeholder_wa_en'] || current.placeholderWa);
-  const formLabelService = language === 'id' ? (settings['contact_form_label_service_id'] || current.labelService) : (settings['contact_form_label_service_en'] || current.labelService);
-  const formLabelDetail = language === 'id' ? (settings['contact_form_label_detail_id'] || current.labelDetail) : (settings['contact_form_label_detail_en'] || current.labelDetail);
-  const formBtn = language === 'id' ? (settings['contact_form_btn_id'] || current.submitBtn) : (settings['contact_form_btn_en'] || current.submitBtn);
+  const formLabelName = isEn ? (settings['contact_form_label_name_en'] || current.labelName) : (settings['contact_form_label_name_id'] || current.labelName);
+  const formPlaceholderName = isEn ? (settings['contact_form_placeholder_name_en'] || current.placeholderName) : (settings['contact_form_placeholder_name_id'] || current.placeholderName);
+  const formLabelEmail = isEn ? (settings['contact_form_label_email_en'] || current.labelEmail) : (settings['contact_form_label_email_id'] || current.labelEmail);
+  const formPlaceholderEmail = isEn ? (settings['contact_form_placeholder_email_en'] || current.placeholderEmail) : (settings['contact_form_placeholder_email_id'] || current.placeholderEmail);
+  const formLabelWa = isEn ? (settings['contact_form_label_wa_en'] || current.labelWa) : (settings['contact_form_label_wa_id'] || current.labelWa);
+  const formPlaceholderWa = isEn ? (settings['contact_form_placeholder_wa_en'] || current.placeholderWa) : (settings['contact_form_placeholder_wa_id'] || current.placeholderWa);
+  const formLabelService = isEn ? (settings['contact_form_label_service_en'] || current.labelService) : (settings['contact_form_label_service_id'] || current.labelService);
+  const formLabelDetail = isEn ? (settings['contact_form_label_detail_en'] || current.labelDetail) : (settings['contact_form_label_detail_id'] || current.labelDetail);
+  const formBtn = isEn ? (settings['contact_form_btn_en'] || settings['contact_form_submit_en'] || current.submitBtn) : (settings['contact_form_btn_id'] || settings['contact_form_submit_id'] || current.submitBtn);
 
   const getIcon = (name: string | undefined, defaultIcon: React.ReactNode, type: 'office' | 'email' | 'hours') => {
     switch(name) {
@@ -488,7 +492,7 @@ export const ContactPage: React.FC = () => {
                     onChange={(e) => setSelectedService(e.target.value)}
                     className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-[10px] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all font-medium appearance-none cursor-pointer"
                   >
-                    <option value="" disabled>{language === 'id' ? 'Pilih layanan...' : 'Select service...'}</option>
+                    <option value="" disabled>{isEn ? 'Select service...' : 'Pilih layanan...'}</option>
                     {services.map((s, i) => (
                       <option key={i} value={s}>{s}</option>
                     ))}
@@ -517,7 +521,7 @@ export const ContactPage: React.FC = () => {
               {isSubmitting ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                  {language === 'id' ? 'Mengirim...' : 'Submitting...'}
+                  {isEn ? 'Submitting...' : 'Mengirim...'}
                 </>
               ) : (
                 <>

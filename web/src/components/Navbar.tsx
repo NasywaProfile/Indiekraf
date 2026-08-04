@@ -37,18 +37,42 @@ export default function Navbar({ onScrollTo, currentPage }: NavbarProps) {
     }
   }
 
+  const staticEnMap: Record<string, string> = {
+    home: 'Home',
+    about: 'About Us',
+    services: 'Services',
+    pricing: 'Pricelist',
+    portfolio: 'Portfolio',
+    blog: 'Blog',
+    contact: 'Contact Us'
+  };
+
+  const staticIdMap: Record<string, string> = {
+    home: 'Beranda',
+    about: 'Tentang Kami',
+    services: 'Layanan',
+    pricing: 'Daftar Harga',
+    portfolio: 'Portofolio',
+    blog: 'Blog',
+    contact: 'Hubungi Kami'
+  };
+
+  const isEn = (language || '').toLowerCase().startsWith('en');
+
   // Sort by order
   const allNavItems = (Array.isArray(rawItems) ? rawItems : defaultNavItems)
     .sort((a: any, b: any) => (a.order || 0) - (b.order || 0))
     .map((item: any) => {
       const legacyIdKey = `nav.${item.id}_id`;
       const legacyEnKey = `nav.${item.id}_en`;
+      
+      const labelEn = item.labelEn || settings[legacyEnKey] || staticEnMap[item.id] || t(`nav.${item.id}`) || item.labelId;
+      const labelId = item.labelId || settings[legacyIdKey] || staticIdMap[item.id] || t(`nav.${item.id}`) || item.labelEn;
+
       return {
         id: item.id,
         active: item.active !== false,
-        label: language === 'en' 
-          ? (item.labelEn || settings[legacyEnKey] || item.labelId || t(`nav.${item.id}`)) 
-          : (item.labelId || settings[legacyIdKey] || item.labelEn || t(`nav.${item.id}`))
+        label: isEn ? labelEn : labelId
       };
     });
 
@@ -58,7 +82,7 @@ export default function Navbar({ onScrollTo, currentPage }: NavbarProps) {
 
   const contactLabel = contactItem 
     ? contactItem.label 
-    : (language === 'en' ? (settings['nav.contact_en'] || t('nav.contact')) : (settings['nav.contact_id'] || t('nav.contact')));
+    : (isEn ? (settings['nav.contact_en'] || 'Contact Us') : (settings['nav.contact_id'] || 'Hubungi Kami'));
   const showContactBtn = contactItem ? contactItem.active : true;
 
   // Dynamic languages from settings or fallback to IND & ENG

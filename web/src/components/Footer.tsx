@@ -17,6 +17,7 @@ const XIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
 export default function Footer({ onScrollTo, isCombined = false }: FooterProps) {
   const currentYear = new Date().getFullYear();
   const { t, language, settings } = useLanguage();
+  const isEn = (language || '').toLowerCase().startsWith('en');
 
   const getIcon = (name: string | undefined, defaultIcon: React.ReactNode) => {
     switch(name) {
@@ -228,7 +229,7 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
               <ul className="space-y-2.5 text-sm font-medium text-slate-500 text-left">
                 <li>
                   <a
-                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(footerContactEmail)}`}
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(footerContactEmail)}&su=${encodeURIComponent('[Konsultasi Jasa / Project Request] - [Tuliskan Nama Anda / Perusahaan]')}&body=${encodeURIComponent("Halo Tim Indiekraf,\n\nSaya ingin berkonsultasi mengenai kebutuhan / jasa berikut:\n\nTuliskan kebutuhanmu / jasa yang diinginkan:\n(Contoh: Pembuatan Website / Digital Marketing / Branding / Sertifikasi BNSP / dll)\n\nDetail Singkat Project:\n- Nama Anda / Instansi: [Tuliskan nama / instansi di sini]\n- Deskripsi Kebutuhan: [Tuliskan rincian kebutuhanmu di sini]\n- Target Waktu / Catatan: [Tuliskan tenggat waktu jika ada]\n\nMohon informasi lebih lanjut terkait estimasi biaya dan konsultasi tahap berikutnya.\n\nTerima kasih.")}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-slate-500 hover:text-blue-600 transition-colors"

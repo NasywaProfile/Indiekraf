@@ -41,6 +41,10 @@ function AdminContent() {
       setIsLoading(false);
       return;
     }
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
+
     // Verify token
     fetch('/api/auth/verify', {
       method: 'POST',
@@ -48,6 +52,7 @@ function AdminContent() {
         'Accept': 'application/json',
         Authorization: `Bearer ${token}`
       },
+      signal: controller.signal,
     })
       .then(r => {
         const contentType = r.headers.get('content-type') || '';
@@ -57,10 +62,17 @@ function AdminContent() {
         return { valid: false };
       })
       .then(data => {
-        if (data && data.valid) setUser(data.user);
+        if (data && data.valid) {
+          setUser(data.user);
+        } else {
+          localStorage.removeItem('cms_token');
+        }
       })
       .catch(() => localStorage.removeItem('cms_token'))
-      .finally(() => setIsLoading(false));
+      .finally(() => {
+        clearTimeout(timeoutId);
+        setIsLoading(false);
+      });
   }, []);
 
   const handleLogin = (token: string, userData: AdminUser) => {

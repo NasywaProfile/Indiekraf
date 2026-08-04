@@ -107,44 +107,94 @@ export default function Stats() {
   };
 
   const statsList = React.useMemo(() => {
+    const indonesianToEnglishStatsMap: Record<string, string> = {
+      'pengunjung bulanan': 'Monthly Visitors',
+      'pengikut media sosial': 'Social Media Followers',
+      'saluran media sosial': 'Social Media Channels',
+      'jangkauan & kunjungan bulanan': 'Monthly Reach & Visits',
+      'jangkauan per artikel': 'Reach per Article',
+    };
+    const defaultEnMap: Record<string, string> = {
+      visitor: 'Monthly Visitors',
+      follower: 'Social Media Followers',
+      channel: 'Social Media Channels',
+      reach: 'Monthly Reach & Visits',
+    };
+    const defaultEnList = [
+      'Monthly Visitors',
+      'Social Media Followers',
+      'Social Media Channels',
+      'Monthly Reach & Visits',
+      'Reach per Article'
+    ];
+
+    let rawList: any[] = [];
     if (settings && settings['stats_list_data']) {
       try {
-        return JSON.parse(settings['stats_list_data']) as any[];
+        const parsed = JSON.parse(settings['stats_list_data']);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          rawList = parsed;
+        }
       } catch (e) {
         console.error('Failed to parse stats_list_data', e);
       }
     }
-    // Fallback to legacy structure using statsData mapping
-    return statsData.map(stat => {
-      const dynamicIconName = stat.id === 'visitor' ? (settings?.['stat_visitor_icon'] || settings?.['stat_visitors_icon'] || stat.iconName) :
-                              stat.id === 'follower' ? (settings?.['stat_follower_icon'] || settings?.['stat_followers_icon'] || stat.iconName) :
-                              stat.id === 'channel' ? (settings?.['stat_channel_icon'] || settings?.['stat_channels_icon'] || stat.iconName) :
-                              stat.id === 'reach' ? (settings?.['stat_reach_icon'] || stat.iconName) : stat.iconName;
-      const dynamicVal = stat.id === 'visitor' ? (settings?.['stat_visitors'] || stat.value) :
-                         stat.id === 'follower' ? (settings?.['stat_followers'] || stat.value) :
-                         stat.id === 'channel' ? (settings?.['stat_channels'] || stat.value) :
-                         stat.id === 'reach' ? (settings?.['stat_reach'] || stat.value) : stat.value;
-      const labelId = settings?.[`stats.${stat.id}_id`] || settings?.[`stats.${stat.id}`] || stat.label;
-      const labelEn = settings?.[`stats.${stat.id}_en`] || stat.label;
-      return {
+
+    if (rawList.length === 0) {
+      rawList = statsData.map(stat => ({
         id: stat.id,
-        iconName: dynamicIconName,
-        value: dynamicVal,
-        labelId,
-        labelEn,
+        iconName: stat.id === 'visitor' ? (settings?.['stat_visitor_icon'] || settings?.['stat_visitors_icon'] || stat.iconName) :
+                  stat.id === 'follower' ? (settings?.['stat_follower_icon'] || settings?.['stat_followers_icon'] || stat.iconName) :
+                  stat.id === 'channel' ? (settings?.['stat_channel_icon'] || settings?.['stat_channels_icon'] || stat.iconName) :
+                  stat.id === 'reach' ? (settings?.['stat_reach_icon'] || stat.iconName) : stat.iconName,
+        value: stat.id === 'visitor' ? (settings?.['stat_visitors'] || stat.value) :
+               stat.id === 'follower' ? (settings?.['stat_followers'] || stat.value) :
+               stat.id === 'channel' ? (settings?.['stat_channels'] || stat.value) :
+               stat.id === 'reach' ? (settings?.['stat_reach'] || stat.value) : stat.value,
+        labelId: settings?.[`stats.${stat.id}_id`] || settings?.[`stats.${stat.id}`] || stat.label,
+        labelEn: settings?.[`stats.${stat.id}_en`] || defaultEnMap[stat.id] || stat.label,
+      }));
+    }
+
+    const isEn = (language || '').toLowerCase().startsWith('en');
+
+    return rawList.map((stat: any, idx: number) => {
+      const rawLabelEn = (stat.labelEn || stat.label_en || '').trim();
+      const rawLabelId = (stat.labelId || stat.label_id || stat.label || '').trim();
+      const translatedFromId = indonesianToEnglishStatsMap[rawLabelId.toLowerCase()];
+      const fallbackEn = translatedFromId || defaultEnMap[stat.id] || defaultEnList[idx] || rawLabelId;
+
+      return {
+        ...stat,
+        labelId: rawLabelId,
+        labelEn: rawLabelEn || fallbackEn,
+        displayLabel: isEn
+          ? (rawLabelEn || fallbackEn)
+          : (rawLabelId || rawLabelEn || fallbackEn)
       };
     });
-  }, [settings]);
+  }, [settings, language]);
 
   const gridColsClass = statsList.length === 1 ? 'grid-cols-1' :
                         statsList.length === 2 ? 'grid-cols-1 sm:grid-cols-2' :
                         statsList.length === 3 ? 'grid-cols-1 sm:grid-cols-3' :
-                        statsList.length === 4 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' :
-                        statsList.length === 5 ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5' :
-                        'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6';
+                        statsList.length === 4 ? 'grid-cols-2 lg:grid-cols-4' :
+                        'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5';
+
+  const statsTitle = language === 'id'
+    ? (settings['stats.title_id'] || settings['stats_title_id'] || settings['stats_title'] || t('stats.title'))
+    : (settings['stats.title_en'] || settings['stats_title_en'] || 'Hundreds of Businesses & Institutions Have Grown With Us.');
+
+  const statsBadge = language === 'id'
+    ? (settings['stats.badge_id'] || settings['stats_badge_id'] || settings['stats_badge'] || t('stats.badge'))
+    : (settings['stats.badge_en'] || settings['stats_badge_en'] || 'OUR REACH AND CREDIBILITY DATA');
+
+  const statsBottom = language === 'id'
+    ? (settings['stats.bottom_id'] || settings['stats_bottom_id'] || settings['stats_bottom'] || t('stats.bottom'))
+    : (settings['stats.bottom_en'] || settings['stats_bottom_en'] || 'From local startups to top universities — we are your reliable creative partner for growth.');
 
   return (
-    <section id="stats" className="py-20 md:py-28 bg-white border-y border-slate-100 min-h-screen flex items-center relative overflow-hidden">
+    <section id="stats" className="py-12 md:py-16 bg-slate-50/70 relative overflow-hidden border-y border-slate-100">
       {style === 'mesh' && (
         <div className="absolute inset-0 z-0 opacity-[0.015] pointer-events-none select-none overflow-hidden" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
       )}
@@ -152,20 +202,21 @@ export default function Stats() {
       <div className="max-w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative z-10 w-full">
         
         {/* Header */}
-        <div className="text-center max-w-4xl mx-auto mb-8" id="stats-header">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
-            {t('stats.title')}
+        <div className="text-center max-w-none w-full mx-auto mb-8 md:mb-10 px-2" id="stats-header">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-3">
+            <LucideIcons.BarChart2 className="w-3.5 h-3.5" />
+            <span>{statsBadge}</span>
+          </div>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight whitespace-normal sm:whitespace-nowrap">
+            {statsTitle}
           </h2>
-          <p className={`mt-2 text-[10px] sm:text-xs font-bold tracking-wider uppercase font-mono transition-colors duration-300 ${textAccents[accent]}`}>
-            {t('stats.badge')}
-          </p>
         </div>
 
         {/* Stats Grid */}
         <div className={`grid ${gridColsClass} gap-3 md:gap-4`} id="stats-grid">
           {statsList.map((stat, i) => {
             const IconComponent = (LucideIcons as any)[stat.iconName] || iconMap[stat.iconName] || LucideIcons.Users;
-            const label = language === 'en' ? stat.labelEn : stat.labelId;
+            const label = stat.displayLabel;
             return (
               <motion.div
                 key={stat.id || i}
@@ -195,7 +246,7 @@ export default function Stats() {
 
         {/* Bottom Quote */}
         <div className="mt-8 text-center text-slate-400 text-xs max-w-none md:max-w-4xl mx-auto leading-relaxed whitespace-normal md:whitespace-nowrap overflow-hidden" id="stats-bottom-text">
-          {t('stats.bottom')}
+          {statsBottom}
         </div>
 
       </div>

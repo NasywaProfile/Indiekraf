@@ -55,7 +55,15 @@ class AuthController extends Controller
             return response()->json(['valid' => false], 401);
         }
 
-        if ($user = $request->user()) {
+        $user = $request->user();
+        if (!$user) {
+            $accessToken = \Laravel\Sanctum\PersonalAccessToken::findToken($token);
+            if ($accessToken) {
+                $user = $accessToken->tokenable;
+            }
+        }
+
+        if ($user) {
             return response()->json([
                 'valid' => true,
                 'user' => [

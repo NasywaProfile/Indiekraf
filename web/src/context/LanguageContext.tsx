@@ -402,6 +402,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     refreshSettings();
+
+    const handleFocus = () => {
+      refreshSettings();
+    };
+
+    window.addEventListener('focus', handleFocus);
+    window.addEventListener('visibilitychange', handleFocus);
+    return () => {
+      window.removeEventListener('focus', handleFocus);
+      window.removeEventListener('visibilitychange', handleFocus);
+    };
   }, []);
 
   const setLanguage = (lang: LanguageType) => {
@@ -410,28 +421,117 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   const t = (key: string): string => {
-    const langKey = (language || 'id').toLowerCase() as LanguageType;
+    const normLang = (language || 'id').toLowerCase();
+    const langKey: LanguageType = normLang.startsWith('en') ? 'en' : 'id';
+    const keyUnderscore = key.replace(/\./g, '_');
     
-    // 1. Cek langsung key dengan suffix bahasa saat ini (misal nav.home_id atau hero.title_id)
-    if (settings[`${key}_${langKey}`]) {
-      return settings[`${key}_${langKey}`];
+    // 1. Direct check of key + _id or _en suffix from CMS settings
+    const valByDot = settings[`${key}_${langKey}`];
+    if (valByDot && valByDot.trim() !== '') return valByDot;
+
+    const valByUnderscore = settings[`${keyUnderscore}_${langKey}`];
+    if (valByUnderscore && valByUnderscore.trim() !== '') return valByUnderscore;
+
+    // 2. Specific CMS key mappings for Home, Services, Pricing, About, CTA, Footer, etc.
+    if (key === 'hero.badge') {
+      const v = settings[`hero_badge_${langKey}`] || settings[`hero.badge_${langKey}`];
+      if (v && v.trim() !== '') return v;
     }
-    // 2. Mapping legacy/spesifik untuk pengaturan dari CMS berdasarkan langKey
-    if (key === 'hero.badge' && settings[`hero_badge_${langKey}`]) return settings[`hero_badge_${langKey}`];
-    if (key === 'hero.title' && settings[`hero_title_${langKey}`]) return settings[`hero_title_${langKey}`];
-    if (key === 'hero.subtitle' && settings[`hero_subtitle_${langKey}`]) return settings[`hero_subtitle_${langKey}`];
-    if (key === 'hero.btnPrimary' && settings[`hero_cta_primary_${langKey}`]) return settings[`hero_cta_primary_${langKey}`];
-    if (key === 'hero.btnSecondary' && settings[`hero_cta_secondary_${langKey}`]) return settings[`hero_cta_secondary_${langKey}`];
-    if (key === 'hero.btnConsult' && settings[`hero_cta_primary_${langKey}`]) return settings[`hero_cta_primary_${langKey}`];
-    if (key === 'hero.btnLearn' && settings[`hero_cta_secondary_${langKey}`]) return settings[`hero_cta_secondary_${langKey}`];
-    if (key === 'about.badge' && settings[`about_tagline_${langKey}`]) return settings[`about_tagline_${langKey}`];
-    if (key === 'about.title' && settings[`about_title_${langKey}`]) return settings[`about_title_${langKey}`];
-    if (key === 'about.content1' && settings[`about_description_${langKey}`]) return settings[`about_description_${langKey}`];
-    if (key === 'cta.work' && settings[`cta_work_${langKey}`]) return settings[`cta_work_${langKey}`];
-    if (key === 'cta.title' && settings[`cta_title_${langKey}`]) return settings[`cta_title_${langKey}`];
-    if (key === 'cta.subtitle' && settings[`cta_subtitle_${langKey}`]) return settings[`cta_subtitle_${langKey}`];
-    if (key === 'cta.whatsapp' && settings[`cta_whatsapp_${langKey}`]) return settings[`cta_whatsapp_${langKey}`];
-    if (key === 'footer.desc' && settings[`footer_desc_${langKey}`]) return settings[`footer_desc_${langKey}`];
+    if (key === 'hero.title') {
+      const v = settings[`hero_title_${langKey}`] || settings[`hero.title_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'hero.subtitle') {
+      const v = settings[`hero_subtitle_${langKey}`] || settings[`hero.subtitle_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'hero.btnPrimary' || key === 'hero.btnConsult' || key === 'hero.btnLearn') {
+      const v = settings[`hero_cta_primary_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'hero.btnSecondary') {
+      const v = settings[`hero_cta_secondary_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    
+    if (key === 'about.badge') {
+      const v = settings[`about_tagline_${langKey}`] || settings[`about_badge_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'about.title') {
+      const v = settings[`about_title_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'about.content1') {
+      const v = settings[`about_description_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+
+    if (key === 'stats.title') {
+      const v = settings[`stats.title_${langKey}`] || settings[`stats_title_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'stats.badge') {
+      const v = settings[`stats.badge_${langKey}`] || settings[`stats_badge_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'stats.bottom') {
+      const v = settings[`stats.bottom_${langKey}`] || settings[`stats_bottom_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+
+    if (key === 'services.title') {
+      const v = settings[`services.title_${langKey}`] || settings[`services_hero_title_${langKey}`] || settings[`services_title_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'services.subtitle') {
+      const v = settings[`services.subtitle_${langKey}`] || settings[`services_hero_subtitle_${langKey}`] || settings[`services_subtitle_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+
+    if (key === 'pricing.title') {
+      const v = settings[`pricing_hero_title_${langKey}`] || settings[`pricing.title_${langKey}`] || settings[`pricing_title_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'pricing.subtitle') {
+      const v = settings[`pricing_hero_desc_${langKey}`] || settings[`pricing.subtitle_${langKey}`] || settings[`pricing_subtitle_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'pricing.badge') {
+      const v = settings[`pricing_hero_badge_${langKey}`] || settings[`pricing.badge_${langKey}`] || settings[`pricing_badge_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+
+    if (key === 'why.title') {
+      const v = settings[`why_hero_title_${langKey}`] || settings[`why.title_${langKey}`] || settings[`why_title_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'why.subtitle') {
+      const v = settings[`why_hero_subtitle_${langKey}`] || settings[`why.subtitle_${langKey}`] || settings[`why_subtitle_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+
+    if (key === 'cta.work') {
+      const v = settings[`cta_badge_${langKey}`] || settings[`cta_work_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'cta.title') {
+      const v = settings[`cta_title_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'cta.subtitle') {
+      const v = settings[`cta_subtitle_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+    if (key === 'cta.whatsapp') {
+      const v = settings[`cta_wa_${langKey}`] || settings[`cta_whatsapp_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
+
+    if (key === 'footer.desc') {
+      const v = settings[`footer_desc_${langKey}`] || settings[`footer.desc_${langKey}`];
+      if (v && v.trim() !== '') return v;
+    }
 
     // 3. Static translation dictionary untuk langKey
     const currentDict = translations[langKey];
@@ -440,9 +540,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
 
     // 4. Fallback ke settings tanpa suffix
-    if (settings[key]) {
-      return settings[key];
-    }
+    if (settings[key] && settings[key].trim() !== '') return settings[key];
+    if (settings[keyUnderscore] && settings[keyUnderscore].trim() !== '') return settings[keyUnderscore];
 
     return translations['id'][key] || key;
   };

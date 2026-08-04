@@ -47,14 +47,16 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
   const [pressImagePreview, setPressImagePreview] = useState<string>('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const isEn = (language || '').toLowerCase().startsWith('en');
+
   const [posts, setPosts] = useState<BlogPost[]>([
     {
       id: '1',
       category: 'DIGITAL MARKETING',
       category_en: 'DIGITAL MARKETING',
-      title: language === 'id' ? 'Tren Digital Marketing 2025 yang Wajib Diketahui' : '2025 Digital Marketing Trends You Must Know',
-      description: language === 'id' ? 'Pelajari strategi digital marketing terkini yang dapat membantu bisnis Anda tumbuh di era digital.' : 'Learn the latest digital marketing strategies to help your business grow in the digital era.',
-      author: language === 'id' ? 'Tim Indiekraf' : 'Indiekraf Team',
+      title: isEn ? '2025 Digital Marketing Trends You Must Know' : 'Tren Digital Marketing 2025 yang Wajib Diketahui',
+      description: isEn ? 'Learn the latest digital marketing strategies to help your business grow in the digital era.' : 'Pelajari strategi digital marketing terkini yang dapat membantu bisnis Anda tumbuh di era digital.',
+      author: isEn ? 'Indiekraf Team' : 'Tim Indiekraf',
       read_more_id: 'Selengkapnya',
       read_more_en: 'Read More',
       read_more_link: 'https://indiekraf.com',
@@ -64,9 +66,9 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
       id: '2',
       category: 'BRANDING',
       category_en: 'BRANDING',
-      title: language === 'id' ? 'Panduan Lengkap Membangun Brand Identity yang Kuat' : 'Complete Guide to Building a Strong Brand Identity',
-      description: language === 'id' ? 'Langkah-langkah praktis untuk menciptakan identitas brand yang memorable.' : 'Practical steps to create a memorable brand identity.',
-      author: language === 'id' ? 'Tim Indiekraf' : 'Indiekraf Team',
+      title: isEn ? 'Complete Guide to Building a Strong Brand Identity' : 'Panduan Lengkap Membangun Brand Identity yang Kuat',
+      description: isEn ? 'Practical steps to create a memorable brand identity.' : 'Langkah-langkah praktis untuk menciptakan identitas brand yang memorable.',
+      author: isEn ? 'Indiekraf Team' : 'Tim Indiekraf',
       read_more_id: 'Baca',
       read_more_en: 'Read',
       read_more_link: 'https://indiekraf.com',
@@ -76,9 +78,9 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
       id: '3',
       category: 'UI/UX DESIGN',
       category_en: 'UI/UX DESIGN',
-      title: language === 'id' ? 'UI/UX Design: Prinsip Dasar untuk Pemula' : 'UI/UX Design: Basic Principles for Beginners',
-      description: language === 'id' ? 'Memahami fundamental UI/UX design untuk menciptakan pengalaman pengguna optimal.' : 'Understanding fundamental UI/UX design to create optimal user experiences.',
-      author: language === 'id' ? 'Tim Indiekraf' : 'Indiekraf Team',
+      title: isEn ? 'UI/UX Design: Basic Principles for Beginners' : 'UI/UX Design: Prinsip Dasar untuk Pemula',
+      description: isEn ? 'Understanding fundamental UI/UX design to create optimal user experiences.' : 'Memahami fundamental UI/UX design untuk menciptakan pengalaman pengguna optimal.',
+      author: isEn ? 'Indiekraf Team' : 'Tim Indiekraf',
       read_more_id: 'Baca Artikel',
       read_more_en: 'Read Article',
       read_more_link: 'https://indiekraf.com',
@@ -88,9 +90,9 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
       id: '4',
       category: 'WEB DEVELOPMENT',
       category_en: 'WEB DEVELOPMENT',
-      title: language === 'id' ? 'Cara Mengoptimalkan Website untuk SEO' : 'How to Optimize Your Website for SEO',
-      description: language === 'id' ? 'Tips dan trik meningkatkan peringkat website Anda di mesin pencari Google.' : 'Tips and tricks to improve your website ranking on Google search engine.',
-      author: language === 'id' ? 'Tim Indiekraf' : 'Indiekraf Team',
+      title: isEn ? 'How to Optimize Your Website for SEO' : 'Cara Mengoptimalkan Website untuk SEO',
+      description: isEn ? 'Tips and tricks to improve your website ranking on Google search engine.' : 'Tips dan trik meningkatkan peringkat website Anda di mesin pencari Google.',
+      author: isEn ? 'Indiekraf Team' : 'Tim Indiekraf',
       read_more_id: 'Kunjungi',
       read_more_en: 'Visit',
       read_more_link: 'https://indiekraf.com',
@@ -100,9 +102,9 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
       id: '5',
       category: 'SOCIAL MEDIA',
       category_en: 'SOCIAL MEDIA',
-      title: language === 'id' ? 'Social Media Marketing: Strategi Konten yang Efektif' : 'Social Media Marketing: Effective Content Strategy',
-      description: language === 'id' ? 'Panduan membuat konten social media yang engaging dan meningkatkan awareness.' : 'Guide to creating engaging social media content and increasing awareness.',
-      author: language === 'id' ? 'Tim Indiekraf' : 'Indiekraf Team',
+      title: isEn ? 'Social Media Marketing: Effective Content Strategy' : 'Social Media Marketing: Strategi Konten yang Efektif',
+      description: isEn ? 'Guide to creating engaging social media content and increasing awareness.' : 'Panduan membuat konten social media yang engaging dan meningkatkan awareness.',
+      author: isEn ? 'Indiekraf Team' : 'Tim Indiekraf',
       read_more_id: 'Detail',
       read_more_en: 'Details',
       read_more_link: 'https://indiekraf.com',
@@ -112,9 +114,9 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
       id: '6',
       category: 'BUSINESS INSIGHT',
       category_en: 'BUSINESS INSIGHT',
-      title: language === 'id' ? 'Pentingnya Riset Pasar dalam Pengembangan Produk' : 'The Importance of Market Research in Product Development',
-      description: language === 'id' ? 'Mengapa riset pasar menjadi kunci kesuksesan dalam meluncurkan produk baru.' : 'Why market research is key to success when launching new products.',
-      author: language === 'id' ? 'Tim Indiekraf' : 'Indiekraf Team',
+      title: isEn ? 'The Importance of Market Research in Product Development' : 'Pentingnya Riset Pasar dalam Pengembangan Produk',
+      description: isEn ? 'Why market research is key to success when launching new products.' : 'Mengapa riset pasar menjadi kunci kesuksesan dalam meluncurkan produk baru.',
+      author: isEn ? 'Indiekraf Team' : 'Tim Indiekraf',
       read_more_id: 'Lihat',
       read_more_en: 'View',
       read_more_link: 'https://indiekraf.com',
@@ -129,22 +131,22 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
         if (Array.isArray(data) && data.length > 0) {
           const mappedPosts = data.map((item: any) => ({
             id: item.id.toString(),
-            category: item.category || 'CATEGORY',
+            category: isEn ? (item.category_en || item.category || 'CATEGORY') : (item.category || 'CATEGORY'),
             category_en: item.category_en || item.category || 'CATEGORY',
-            title: language === 'id' ? item.title : (item.title_en || item.title),
-            description: language === 'id' ? item.description : (item.description_en || item.description),
-            author: item.author || 'Tim Indiekraf',
-            read_more_id: item.read_more || 'Baca',
+            title: isEn ? (item.title_en || item.title) : (item.title || item.title_en),
+            description: isEn ? (item.description_en || item.description) : (item.description || item.description_en),
+            author: isEn ? (item.author_en || item.author || 'Indiekraf Team') : (item.author || 'Tim Indiekraf'),
+            read_more_id: item.read_more_id || item.read_more || 'Baca',
             read_more_en: item.read_more_en || 'Read',
             read_more_link: '#',
             image: item.image_url || '/gambar.jpg',
-            content: language === 'id' ? (item.content || '') : (item.content_en || item.content || '')
+            content: isEn ? (item.content_en || item.content || '') : (item.content || item.content_en || '')
           }));
           setPosts(mappedPosts);
         }
       })
       .catch(() => { });
-  }, [language]);
+  }, [language, isEn]);
 
   const filteredPosts = posts.filter(post => {
     const matchesSearch =
@@ -172,11 +174,11 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
         const body = encodeURIComponent(`Halo Tim Indiekraf,\n\nSaya mendaftar untuk berlangganan Insight Terkurasi Indiekraf.\nEmail Saya: ${email}\n\nTerima kasih.`);
         window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${subject}&body=${body}`, '_blank');
 
-        alert(language === 'id' ? 'Pendaftaran berhasil dikirim dan halaman Gmail telah dibuka!' : 'Subscription submitted and Gmail compose window opened!');
+        alert(isEn ? 'Subscription submitted and Gmail compose window opened!' : 'Pendaftaran berhasil dikirim dan halaman Gmail telah dibuka!');
         setEmail('');
       })
       .catch(() => {
-        alert(language === 'id' ? 'Gagal mengirim email' : 'Failed to submit email');
+        alert(isEn ? 'Failed to submit email' : 'Gagal mengirim email');
       });
   };
 
@@ -191,7 +193,7 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
   const handlePressSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!pressTitle.trim() || !pressSubtitle.trim() || !pressArticle.trim()) {
-      alert(language === 'id' ? 'Judul, sub judul, dan artikel wajib diisi' : 'Title, subtitle, and article are required');
+      alert(isEn ? 'Title, subtitle, and article are required' : 'Judul, sub judul, dan artikel wajib diisi');
       return;
     }
 
@@ -211,7 +213,7 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
           imageUrl = uploadData.url;
         } else {
           console.warn('Upload image failed:', uploadData.error);
-          alert(uploadData.error || (language === 'id' ? 'Gagal mengunggah gambar. Pastikan ukuran file < 10MB.' : 'Failed to upload image. Max 10MB.'));
+          alert(uploadData.error || (isEn ? 'Failed to upload image. Max 10MB.' : 'Gagal mengunggah gambar. Pastikan ukuran file < 10MB.'));
         }
       }
 
@@ -237,7 +239,7 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
       
       window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${subject}&body=${body}`, '_blank');
 
-      alert(language === 'id' ? 'Rilis pers berhasil dikirim dan halaman Gmail telah dibuka!' : 'Press release submitted and Gmail compose window opened!');
+      alert(isEn ? 'Press release submitted and Gmail compose window opened!' : 'Rilis pers berhasil dikirim dan halaman Gmail telah dibuka!');
       setPressTitle('');
       setPressSubtitle('');
       setPressArticle('');
@@ -246,7 +248,7 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
       setIsPressModalOpen(false);
     } catch (error: any) {
       console.error(error);
-      alert(error?.message || (language === 'id' ? 'Terjadi kesalahan sistem' : 'A system error occurred'));
+      alert(error?.message || (isEn ? 'A system error occurred' : 'Terjadi kesalahan sistem'));
     } finally {
       setIsSubmitting(false);
     }
@@ -254,19 +256,19 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
 
   const t = {
     id: {
-      badge: settings.blog_hero_badge_id || "INDIEKRAF INSIGHT & BERITA",
-      title: settings.blog_hero_title_id || "Katalog Artikel, Riset & Inspirasi Ekosistem Kreatif",
-      subtitle: settings.blog_hero_subtitle_id || "Temukan berita industri digital terbaru, analisis trend ekonomi kreatif, tips praktis pertumbuhan bisnis, serta ulasan mendalam komunitas lokal di Indonesia.",
-      searchPlaceholder: settings.blog_searchPlaceholder_id || "Cari topik, judul artikel, atau kata kunci...",
+      badge: settings.blog_hero_badge_id || settings.blog_hero_badge || "INDIEKRAF INSIGHT & BERITA",
+      title: settings.blog_hero_title_id || settings.blog_hero_title || "Katalog Artikel, Riset & Inspirasi Ekosistem Kreatif",
+      subtitle: settings.blog_hero_subtitle_id || settings.blog_hero_subtitle || "Temukan berita industri digital terbaru, analisis trend ekonomi kreatif, tips praktis pertumbuhan bisnis, serta ulasan mendalam komunitas lokal di Indonesia.",
+      searchPlaceholder: settings.blog_searchPlaceholder_id || settings.blog_searchPlaceholder || "Cari topik, judul artikel, atau kata kunci...",
       readMore: "Baca Selengkapnya",
-      newsletterTitle: "Dapatkan Insight Terkurasi Langsung ke Email",
-      newsletterDesc: "Ringkasan riset tren industri kreatif, tips bisnis, dan info webinar eksklusif yang dikirim setiap Selasa pagi. Tanpa spam.",
-      newsletterBadge: "KIRIM INSIGHT",
-      emailPlaceholder: "Masukkan alamat email aktif...",
-      pressTitle: "Punya Berita atau Rilis Pers Mengenai Brand / Event Anda?",
-      pressBadge: "KONTRIBUSI PERS / PRESS RELEASE",
-      pressDesc: "Publikasikan artikel, siaran pers, atau profil tokoh industri kreatif Anda di Indiekraf Media untuk menjangkau puluhan ribu pembaca aktif dan meningkatkan SEO kredibilitas merek Anda.",
-      pressBtn: "Kirim Rilis Pers Sekarang"
+      newsletterTitle: settings.blog_newsletter_title_id || "Dapatkan Insight Terkurasi Langsung ke Email",
+      newsletterDesc: settings.blog_newsletter_desc_id || "Ringkasan riset tren industri kreatif, tips bisnis, dan info webinar eksklusif yang dikirim setiap Selasa pagi. Tanpa spam.",
+      newsletterBadge: settings.blog_newsletter_badge_id || "KIRIM INSIGHT",
+      emailPlaceholder: settings.blog_newsletter_placeholder_id || "Masukkan alamat email aktif...",
+      pressTitle: settings.blog_press_title_id || settings.blog_press_title || settings.press_title || "Punya Berita atau Rilis Pers Mengenai Brand / Event Anda?",
+      pressBadge: settings.blog_press_badge_id || settings.blog_press_badge || settings.press_badge || "KONTRIBUSI PERS / PRESS RELEASE",
+      pressDesc: settings.blog_press_desc_id || settings.blog_press_desc || settings.press_desc || "Publikasikan artikel, siaran pers, atau profil tokoh industri kreatif Anda di Indiekraf Media untuk menjangkau puluhan ribu pembaca aktif dan meningkatkan SEO kredibilitas merek Anda.",
+      pressBtn: settings.blog_press_btn_id || settings.blog_press_btn || settings.press_btn || "Kirim Rilis Pers Sekarang"
     },
     en: {
       badge: settings.blog_hero_badge_en || "INDIEKRAF INSIGHT & NEWS",
@@ -274,18 +276,18 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
       subtitle: settings.blog_hero_subtitle_en || "Discover the latest digital industry news, creative economy trend analysis, practical business growth tips, and in-depth reviews of local communities in Indonesia.",
       searchPlaceholder: settings.blog_searchPlaceholder_en || "Search topics, article titles, or keywords...",
       readMore: "Read More",
-      newsletterTitle: "Get Curated Insights Directly to Your Email",
-      newsletterDesc: "Summary of creative industry trend research, business tips, and exclusive webinars sent every Tuesday morning with no spam.",
-      newsletterBadge: "SEND INSIGHT",
-      emailPlaceholder: "Enter your active email address...",
-      pressTitle: "Have News or Press Release About Your Brand / Event?",
-      pressBadge: "PRESS CONTRIBUTION / PRESS RELEASE",
-      pressDesc: "Publish your articles, press releases, or creative industry figure profiles on Indiekraf Media to reach tens of thousands of active readers and improve your brand's SEO credibility.",
-      pressBtn: "Submit Press Release Now"
+      newsletterTitle: settings.blog_newsletter_title_en || "Get Curated Insights Directly to Your Email",
+      newsletterDesc: settings.blog_newsletter_desc_en || "Summary of creative industry trend research, business tips, and exclusive webinars sent every Tuesday morning with no spam.",
+      newsletterBadge: settings.blog_newsletter_badge_en || "SEND INSIGHT",
+      emailPlaceholder: settings.blog_newsletter_placeholder_en || "Enter your active email address...",
+      pressTitle: settings.blog_press_title_en || settings.blog_press_title || settings.press_title || "Have News or Press Release About Your Brand / Event?",
+      pressBadge: settings.blog_press_badge_en || settings.blog_press_badge || settings.press_badge || "PRESS CONTRIBUTION / PRESS RELEASE",
+      pressDesc: settings.blog_press_desc_en || settings.blog_press_desc || settings.press_desc || "Publish your article, press release, or creative industry profile on Indiekraf Media to reach tens of thousands of active readers and boost your brand's SEO credibility.",
+      pressBtn: settings.blog_press_btn_en || settings.blog_press_btn || settings.press_btn || "Submit Press Release Now"
     }
   };
 
-  const ct = language === 'id' ? t.id : t.en;
+  const ct = isEn ? t.en : t.id;
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -328,7 +330,7 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
               onClick={() => setSelectedPost(null)}
               className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-[11px] font-black uppercase tracking-[0.15em] rounded-xl border border-white/10 backdrop-blur-md transition-all shadow-sm"
             >
-              ← Kembali ke Blog
+              ← {language === 'id' ? 'Kembali ke Blog' : 'Back to Blog'}
             </button>
             {/* Top Right: Category Button/Badge */}
             <div className="inline-flex items-center px-4 py-2 rounded-xl bg-blue-500/20 text-blue-300 text-[11px] font-black tracking-widest uppercase border border-blue-500/30 backdrop-blur-md shadow-sm">
@@ -342,7 +344,7 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
               {selectedPost.title}
             </h1>
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 text-white text-[11px] font-black uppercase tracking-[0.15em] rounded-xl border border-white/10 backdrop-blur-md shadow-sm">
-              Oleh: {selectedPost.author}
+              {language === 'id' ? 'Oleh' : 'By'}: {selectedPost.author}
             </div>
           </div>
         </div>
@@ -363,7 +365,7 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
                 ))
               )
             ) : (
-              <p className="text-slate-400 italic">Artikel ini belum memiliki isi konten lengkap.</p>
+              <p className="text-slate-400 italic">{language === 'id' ? 'Artikel ini belum memiliki isi konten lengkap.' : 'This article does not have full content yet.'}</p>
             )}
           </article>
         </section>
@@ -552,7 +554,7 @@ export default function BlogPage({ onBackToHome, onScrollToContact }: BlogPagePr
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-50 mb-6">
                     <Search className="w-6 h-6 text-slate-300" />
                   </div>
-                  <p className="text-slate-400 font-medium tracking-wide">TIDAK ADA ARTIKEL DITEMUKAN</p>
+                  <p className="text-slate-400 font-medium tracking-wide">{language === 'id' ? 'TIDAK ADA ARTIKEL DITEMUKAN' : 'NO ARTICLES FOUND'}</p>
                 </motion.div>
               )}
             </AnimatePresence>

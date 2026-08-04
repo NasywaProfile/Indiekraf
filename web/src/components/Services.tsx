@@ -57,63 +57,128 @@ export default function Services({ onScrollTo }: ServicesProps) {
   const [activeId, setActiveId] = React.useState('media');
 
   const servicesList = React.useMemo(() => {
+    const defaultEnServices: Record<string, any> = {
+      media: {
+        title: 'Indiekraf Media',
+        tagline: 'PUBLISHING FOR BRAND CREDIBILITY',
+        subtitle: 'INDIEKRAF SERVICES',
+        description: 'Leading creative economy & industry media portal in Indonesia with a wide and targeted readership. Help your brand gain high-level credibility and visibility.',
+        bullets: ['Advertisement', 'Media Placement', 'Press Release'],
+        btnText: 'Explore Indiekraf Media',
+        img_tag: 'MEDIA PORTAL & PUBLICATION',
+        img_desc: 'Reaching a wide audience through our media partner network.'
+      },
+      studio: {
+        title: 'Indiekraf Studio',
+        tagline: 'PROJECT-BASED CREATIVE AGENCY',
+        subtitle: 'INDIEKRAF SERVICES',
+        description: 'Full creative result-oriented solutions designed to guide your business digital transformation journey, from brand strategy development to cutting-edge tech integration.',
+        bullets: ['Digital Marketing', 'Branding & Graphic Design', 'UI/UX Design', 'Web Development'],
+        btnText: 'Explore Indiekraf Studio',
+        img_tag: 'CREATIVE STUDIO & DEVELOPMENT',
+        img_desc: 'Brand identity design, modern UI/UX, and interactive web development.'
+      },
+      academy: {
+        title: 'Indiekraf Academy',
+        tagline: 'CREATIVE ACADEMY FOR EXCELLENT TALENT',
+        subtitle: 'INDIEKRAF SERVICES',
+        description: 'Nonformal academic laboratory designed to foster outstanding creative industry talents in Indonesia through industry-aligned, adaptive curriculums.',
+        bullets: ['Program Activation', 'In-house Training', 'Workshops & Certifications'],
+        btnText: 'Explore Indiekraf Academy',
+        img_tag: 'EDUCATION & WORKSHOP',
+        img_desc: 'Developing professional talents through workshops and structured guidance classes.'
+      },
+      insight: {
+        title: 'Indiekraf Insight Center',
+        tagline: 'DATA-DRIVEN CREATIVE INDUSTRY RESEARCH',
+        subtitle: 'INDIEKRAF SERVICES',
+        description: 'A strategic market intelligence center providing primary creative sector insights, enabling accurate digital transformation strategies and policy formations.',
+        bullets: ['Product Research', 'Digital Research', 'Public Policy', 'Community Development'],
+        btnText: 'Explore Insight Center',
+        img_tag: 'DATA-DRIVEN CREATIVE INDUSTRY RESEARCH',
+        img_desc: 'Comprehensive market analysis to formulate measurable data-driven strategies.'
+      }
+    };
+
+    const isEn = (language || '').toLowerCase().startsWith('en');
+
     if (settings && settings['services_pillars_list']) {
       try {
         const parsed = JSON.parse(settings['services_pillars_list']);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.map((p: any) => ({
-            id: p.id || p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-            title: p.title || '',
-            tagline: language === 'id' ? p.tagline_id : (p.tagline_en || p.tagline_id),
-            subtitle: language === 'id' ? p.subtitle_id : (p.subtitle_en || p.subtitle_id),
-            iconName: p.icon || 'Layers',
-            color: p.color || 'blue',
-            description: language === 'id' ? p.description_id : (p.description_en || p.description_id),
-            linkUrl: p.link ? (p.link.startsWith('#') || p.link.startsWith('/') ? p.link : `https://${p.link}`) : '#',
-            bullets: Array.isArray(p.cards) ? p.cards.map((c: any) => language === 'id' ? c.title : (c.title_en || c.title)) : [],
-            image_url: p.image_url || '/gambar.jpg',
-            btnText: language === 'id' ? `Lihat ${p.title}` : `Explore ${p.title}`,
-            img_tag: language === 'id' 
-              ? (p.img_tag_id || p.tagline_id) 
-              : (p.img_tag_en || p.img_tag_id || p.tagline_en || p.tagline_id),
-            img_desc: language === 'id' 
-              ? (p.img_desc_id || p.description_id) 
-              : (p.img_desc_en || p.img_desc_id || p.description_en || p.description_id),
-          }));
+          return parsed.map((p: any) => {
+            const pillarId = p.id || (p.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            const fallbackEn = defaultEnServices[pillarId] || defaultEnServices['studio'];
+            return {
+              id: pillarId,
+              title: isEn ? (p.title_en || fallbackEn.title || p.title) : (p.title_id || p.title || ''),
+              tagline: isEn ? (p.tagline_en || fallbackEn.tagline) : (p.tagline_id || p.tagline),
+              subtitle: isEn ? (p.subtitle_en || fallbackEn.subtitle) : (p.subtitle_id || p.subtitle),
+              iconName: p.icon || 'Layers',
+              color: p.color || 'blue',
+              description: isEn 
+                ? (p.description_en || fallbackEn.description) 
+                : (p.description_id || p.description),
+              linkUrl: p.link ? (p.link.startsWith('#') || p.link.startsWith('/') ? p.link : `https://${p.link}`) : '#',
+              bullets: Array.isArray(p.cards) ? p.cards.map((c: any, cIdx: number) => {
+                const cardFbTitle = (fallbackEn.bullets && fallbackEn.bullets[cIdx]) || c.title;
+                return isEn ? (c.title_en || cardFbTitle) : (c.title_id || c.title);
+              }) : (isEn ? fallbackEn.bullets : []),
+              image_url: p.image_url || '/gambar.jpg',
+              btnText: isEn ? (fallbackEn.btnText || `Explore ${p.title_en || p.title}`) : `Lihat ${p.title_id || p.title}`,
+              img_tag: isEn 
+                ? (p.img_tag_en || fallbackEn.img_tag || p.tagline_en) 
+                : (p.img_tag_id || p.tagline_id),
+              img_desc: isEn 
+                ? (p.img_desc_en || p.description_en || fallbackEn.img_desc || fallbackEn.description) 
+                : (p.img_desc_id || p.description_id || p.description),
+            };
+          });
         }
       } catch (e) {
         console.error("Failed to parse services_pillars_list", e);
       }
     }
-    // Fallback to servicesData from data.ts
-    return servicesData.map(s => ({
-      id: s.id,
-      title: s.title,
-      tagline: s.id === 'media' ? (language === 'id' ? 'PUBLISHING UNTUK KREDIBILITAS BRAND' : 'PUBLISHING FOR BRAND CREDIBILITY') :
-               s.id === 'studio' ? (language === 'id' ? 'CREATIVE AGENCY BERBASIS PROJECT' : 'PROJECT-BASED CREATIVE AGENCY') :
-               s.id === 'academy' ? (language === 'id' ? 'AKADEMI KREATIF UNTUK SDM UNGGUL' : 'CREATIVE ACADEMY FOR EXCELLENT TALENT') :
-               (language === 'id' ? 'RISET INDUSTRI KREATIF BERBASIS DATA' : 'DATA-DRIVEN CREATIVE INDUSTRY RESEARCH'),
-      subtitle: language === 'id' ? 'LAYANAN INDIEKRAF' : 'INDIEKRAF SERVICES',
-      iconName: s.iconName,
-      color: s.colorTheme,
-      description: s.description,
-      linkUrl: s.linkUrl,
-      bullets: s.bullets,
-      image_url: '/gambar.jpg',
-      btnText: s.id === 'media' ? (language === 'id' ? 'Lihat Indiekraf Media' : 'Explore Indiekraf Media') :
-               s.id === 'studio' ? (language === 'id' ? 'Lihat Indiekraf Studio' : 'Explore Indiekraf Studio') :
-               s.id === 'academy' ? (language === 'id' ? 'Lihat Indiekraf Academy' : 'Explore Indiekraf Academy') :
-               (language === 'id' ? 'Lihat Insight Center' : 'Explore Insight Center'),
-      img_tag: s.id === 'media' ? (language === 'id' ? 'PORTAL MEDIA & PUBLIKASI' : 'MEDIA PORTAL & PUBLICATION') :
-               s.id === 'studio' ? (language === 'id' ? 'STUDIO KREATIF & DEVELOPMENT' : 'CREATIVE STUDIO & DEVELOPMENT') :
-               s.id === 'academy' ? (language === 'id' ? 'EDUKASI & WORKSHOP' : 'EDUCATION & WORKSHOP') :
-               (language === 'id' ? 'RISET INDUSTRI KREATIF BERBASIS DATA' : 'DATA-DRIVEN CREATIVE INDUSTRY RESEARCH'),
-      img_desc: s.id === 'media' ? (language === 'id' ? 'Menjangkau khalayak luas melalui jaringan media partner kami.' : 'Reaching a wide audience through our media partner network.') :
-                s.id === 'studio' ? (language === 'id' ? 'Desain identitas brand, UI/UX modern, dan pengembangan website interaktif.' : 'Brand identity design, modern UI/UX, and interactive web development.') :
-                s.id === 'academy' ? (language === 'id' ? 'Mencetak SDM profesional melalui program workshop dan kelas bimbingan terarah.' : 'Developing professional talents through workshops and structured guidance classes.') :
-                (language === 'id' ? 'Analisis pasar komprehensif untuk merumuskan kebijakan berbasis data terukur.' : 'Comprehensive market analysis to formulate measurable data-driven strategies.'),
-    }));
+
+    // Fallback to static servicesData
+    return servicesData.map(s => {
+      const fallbackEn = defaultEnServices[s.id] || defaultEnServices['studio'];
+      return {
+        id: s.id,
+        title: isEn ? fallbackEn.title : s.title,
+        tagline: !isEn ? (s.id === 'media' ? 'PUBLISHING UNTUK KREDIBILITAS BRAND' :
+                 s.id === 'studio' ? 'CREATIVE AGENCY BERBASIS PROJECT' :
+                 s.id === 'academy' ? 'AKADEMI KREATIF UNTUK SDM UNGGUL' :
+                 'RISET INDUSTRI KREATIF BERBASIS DATA') : fallbackEn.tagline,
+        subtitle: !isEn ? 'LAYANAN INDIEKRAF' : fallbackEn.subtitle,
+        iconName: s.iconName,
+        color: s.colorTheme,
+        description: !isEn ? s.description : fallbackEn.description,
+        linkUrl: s.linkUrl,
+        bullets: !isEn ? s.bullets : fallbackEn.bullets,
+        image_url: '/gambar.jpg',
+        btnText: !isEn ? (s.id === 'media' ? 'Lihat Indiekraf Media' :
+                 s.id === 'studio' ? 'Lihat Indiekraf Studio' :
+                 s.id === 'academy' ? 'Lihat Indiekraf Academy' :
+                 'Lihat Insight Center') : fallbackEn.btnText,
+        img_tag: !isEn ? (s.id === 'media' ? 'PORTAL MEDIA & PUBLIKASI' :
+                 s.id === 'studio' ? 'STUDIO KREATIF & DEVELOPMENT' :
+                 s.id === 'academy' ? 'EDUKASI & WORKSHOP' :
+                 'RISET INDUSTRI KREATIF BERBASIS DATA') : fallbackEn.img_tag,
+        img_desc: !isEn ? (s.id === 'media' ? 'Menjangkau khalayak luas melalui jaringan media partner kami.' :
+                 s.id === 'studio' ? 'Desain identitas brand, UI/UX modern, dan pengembangan website interaktif.' :
+                 s.id === 'academy' ? 'Mencetak SDM profesional melalui program workshop dan kelas bimbingan terarah.' :
+                 'Analisis pasar komprehensif untuk merumuskan kebijakan berbasis data terukur.') : fallbackEn.img_desc,
+      };
+    });
   }, [settings, language]);
+
+  // Ensure activeId points to a valid pillar when servicesList is ready
+  React.useEffect(() => {
+    if (servicesList.length > 0 && (!activeId || !servicesList.some(s => s.id === activeId))) {
+      setActiveId(servicesList[0].id);
+    }
+  }, [servicesList, activeId]);
 
   const serviceVisuals = React.useMemo(() => {
     const visuals: Record<string, { image: string; tag: string; description: string }> = {};
@@ -126,6 +191,14 @@ export default function Services({ onScrollTo }: ServicesProps) {
     });
     return visuals;
   }, [servicesList]);
+
+  // Fallback to first pillar visual if activeId is invalid or still loading
+  const currentActiveId = (activeId && serviceVisuals[activeId]) ? activeId : (servicesList[0]?.id || 'media');
+  const currentVisual = serviceVisuals[currentActiveId] || {
+    image: '/gambar.jpg',
+    tag: 'Layanan Indiekraf',
+    description: ''
+  };
 
   const containerRef = React.useRef<HTMLDivElement>(null);
 
@@ -195,8 +268,16 @@ export default function Services({ onScrollTo }: ServicesProps) {
     };
   }, [servicesList]);
 
-  const activeIndex = servicesList.findIndex(s => s.id === activeId);
+  const activeIndex = servicesList.findIndex(s => s.id === currentActiveId);
   const activeTheme = activeIndex % 2 === 0 ? themeStyles.navy : themeStyles.ice;
+
+  const servicesTitle = language === 'id'
+    ? (settings['services.title_id'] || settings['services_hero_title_id'] || settings['services.title'] || t('services.title'))
+    : (settings['services.title_en'] || settings['services_hero_title_en'] || 'Our Services & Ecosystem');
+
+  const servicesSubtitle = language === 'id'
+    ? (settings['services.subtitle_id'] || settings['services_hero_subtitle_id'] || settings['services.subtitle'] || t('services.subtitle'))
+    : (settings['services.subtitle_en'] || settings['services_hero_subtitle_en'] || 'We present four main pillars to support your business digital transformation journey.');
 
   return (
     <section id="services" className="py-20 md:py-28 bg-white relative min-h-screen flex items-center">
@@ -223,10 +304,10 @@ export default function Services({ onScrollTo }: ServicesProps) {
         {/* Section Header - Elegant Centered Layout (Mobile/Tablet Only) */}
         <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20 lg:hidden" id="services-header">
           <h2 className="text-xl sm:text-2xl md:text-3xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight mt-2">
-            {t('services.title')}
+            {servicesTitle}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-500 leading-relaxed max-w-2xl mx-auto font-sans font-medium px-4">
-            {t('services.subtitle')}
+          <p className="mt-3 text-sm sm:text-base text-slate-500 leading-relaxed font-sans font-medium">
+            {servicesSubtitle}
           </p>
         </div>
 
@@ -238,10 +319,10 @@ export default function Services({ onScrollTo }: ServicesProps) {
             {/* Header embedded inside sticky column above the image */}
             <div className="space-y-3 pr-4">
               <h2 className="text-xl sm:text-2xl md:text-3xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
-                {t('services.title')}
+                {servicesTitle}
               </h2>
               <p className="text-sm sm:text-base text-slate-500 leading-relaxed font-sans font-medium">
-                {t('services.subtitle')}
+                {servicesSubtitle}
               </p>
             </div>
 
@@ -249,7 +330,7 @@ export default function Services({ onScrollTo }: ServicesProps) {
             <div className="relative h-[340px] w-full rounded-[10px] overflow-hidden shadow-xl border border-slate-200/80 bg-slate-950">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeId}
+                  key={currentActiveId}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -257,9 +338,12 @@ export default function Services({ onScrollTo }: ServicesProps) {
                   className="absolute inset-0 w-full h-full"
                 >
                   <img
-                    src={serviceVisuals[activeId]?.image}
-                    alt={activeId}
+                    src={currentVisual.image || '/gambar.jpg'}
+                    alt={currentVisual.tag || 'Layanan Indiekraf'}
                     referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = '/gambar.jpg';
+                    }}
                     className="w-full h-full object-cover opacity-90 transition-transform duration-700 hover:scale-105"
                   />
                   {/* Elegant overlay gradient */}
@@ -268,14 +352,14 @@ export default function Services({ onScrollTo }: ServicesProps) {
                   {/* Floating Pillar Tag */}
                   <div className="absolute top-5 left-5">
                     <span className="text-[10px] font-sans tracking-wider text-white uppercase font-bold bg-[#0A2472] px-3.5 py-2 rounded-[10px] border border-white/10 shadow-sm">
-                      {serviceVisuals[activeId]?.tag}
+                      {currentVisual.tag}
                     </span>
                   </div>
 
                   {/* Caption description */}
                   <div className="absolute bottom-6 inset-x-6 text-white">
                     <p className="text-sm font-medium text-slate-200 leading-relaxed">
-                      {serviceVisuals[activeId]?.description}
+                      {currentVisual.description}
                     </p>
                   </div>
                 </motion.div>
@@ -304,7 +388,7 @@ export default function Services({ onScrollTo }: ServicesProps) {
             {servicesList.map((service, idx) => {
                const IconComponent = iconMap[service.iconName] || Newspaper;
                const theme = idx % 2 === 0 ? themeStyles.navy : themeStyles.ice;
-               const isActive = activeId === service.id;
+               const isActive = currentActiveId === service.id;
 
                return (
                  <div
@@ -383,9 +467,12 @@ export default function Services({ onScrollTo }: ServicesProps) {
                 {/* Embed Image Above Content for Mobile */}
                 <div className="relative h-56 w-full bg-slate-950 overflow-hidden">
                   <img
-                    src={visual?.image}
+                    src={visual?.image || '/gambar.jpg'}
                     alt={service.title}
                     referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = '/gambar.jpg';
+                    }}
                     className="w-full h-full object-cover opacity-90"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent" />

@@ -154,7 +154,27 @@ const BulbGearIcon = () => (
 
 export default function Hero({ onScrollTo }: HeroProps) {
   const { style, accent } = useTheme();
-  const { t, settings } = useLanguage();
+  const { t, language, settings } = useLanguage();
+
+  const heroBadge = language === 'id'
+    ? (settings['hero_badge_id'] || settings['hero.badge_id'] || settings['hero_badge'] || t('hero.badge'))
+    : (settings['hero_badge_en'] || settings['hero.badge_en'] || 'INDIEKRAF MEDIA & CREATIVE');
+
+  const heroTitle = language === 'id'
+    ? (settings['hero_title_id'] || settings['hero.title_id'] || settings['hero_title'] || t('hero.title'))
+    : (settings['hero_title_en'] || settings['hero.title_en'] || 'Creative Collaboration to Grow Your Business');
+
+  const heroSubtitle = language === 'id'
+    ? (settings['hero_subtitle_id'] || settings['hero.subtitle_id'] || settings['hero_subtitle'] || t('hero.subtitle'))
+    : (settings['hero_subtitle_en'] || settings['hero.subtitle_en'] || 'Indiekraf is here to help economic & creative industry growth in Indonesia through integrated media, project-based creative agency, research, and professional training.');
+
+  const heroBtnPrimary = language === 'id'
+    ? (settings['hero_cta_primary_id'] || settings['hero_cta_primary'] || t('hero.btnPrimary'))
+    : (settings['hero_cta_primary_en'] || 'Explore Services');
+
+  const heroBtnSecondary = language === 'id'
+    ? (settings['hero_cta_secondary_id'] || settings['hero_cta_secondary'] || t('hero.btnSecondary'))
+    : (settings['hero_cta_secondary_en'] || 'About Us');
 
   // Floating custom icons configuration (positioned safely on sides, hidden on mobile)
   const floatingIcons = [
@@ -309,7 +329,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
           id="hero-badge"
         >
           <Sparkles className="w-3 h-3 text-current" />
-          <span>{t('hero.badge')}</span>
+          <span>{heroBadge}</span>
         </motion.div>
 
         {/* Headline */}
@@ -318,7 +338,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
           className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[40px] font-sans font-extrabold text-[#0A2472] tracking-tight leading-[1.2] max-w-3xl mx-auto"
           id="hero-headline"
         >
-          {t('hero.title')}
+          {heroTitle}
         </motion.h1>
 
         {/* Subheading */}
@@ -327,7 +347,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
           className="mt-3 text-[10px] sm:text-xs md:text-[13px] text-slate-500 max-w-xl mx-auto leading-relaxed font-normal opacity-90"
           id="hero-subheading"
         >
-          {t('hero.subtitle')}
+          {heroSubtitle}
         </motion.p>
 
         {/* Buttons */}
@@ -341,7 +361,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
             className={`w-auto inline-flex items-center justify-center px-6 py-2.5 text-xs sm:text-sm md:text-base font-extrabold rounded-[10px] shadow-lg shadow-[#0A2472]/15 hover:shadow-xl hover:shadow-[#0A2472]/20 transition-all duration-300 cursor-pointer group hover:-translate-y-1 ${primaryBtnColors[accent]}`}
             id="hero-cta-primary"
           >
-            {t('hero.btnPrimary')}
+            {heroBtnPrimary}
             <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
           <button
@@ -349,7 +369,7 @@ export default function Hero({ onScrollTo }: HeroProps) {
             className="w-auto inline-flex items-center justify-center px-6 py-2.5 text-xs sm:text-sm md:text-base font-bold rounded-[10px] text-[#0A2472] bg-white hover:bg-slate-50 border border-slate-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer"
             id="hero-cta-secondary"
           >
-            {t('hero.btnSecondary')}
+            {heroBtnSecondary}
           </button>
         </motion.div>
       </motion.div>

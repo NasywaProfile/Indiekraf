@@ -33,8 +33,9 @@ const keyMap: Record<string, string> = {
 };
 
 export default function WhyChooseUs() {
-  const { style, accent } = useTheme();
-  const { t } = useLanguage();
+  const { style } = useTheme();
+  const { t, language, settings } = useLanguage();
+  const isEn = (language || '').toLowerCase().startsWith('en');
 
   const textAccents = {
     blue: 'bg-[#0A2472]/5 text-[#0A2472]',
@@ -43,8 +44,16 @@ export default function WhyChooseUs() {
     amber: 'bg-amber-50 text-amber-700',
   };
 
+  const whyTitle = isEn
+    ? (settings['why.title_en'] || settings['why_hero_title_en'] || 'Why Choose Indiekraf?')
+    : (settings['why.title_id'] || settings['why.title'] || settings['why_hero_title_id'] || t('why.title'));
+
+  const whySubtitle = isEn
+    ? (settings['why.subtitle_en'] || settings['why_hero_subtitle_en'] || 'Collaborative partner understanding business needs and delivering measurable digital solutions')
+    : (settings['why.subtitle_id'] || settings['why.subtitle'] || settings['why_hero_subtitle_id'] || 'Partner kolaboratif yang memahami kebutuhan bisnis dan menghasilkan solusi digital yang terukur');
+
   return (
-    <section id="why-choose-us" className="py-20 md:py-28 bg-[#EEF3FF] relative overflow-hidden min-h-screen flex items-center">
+    <section id="why" className="py-20 md:py-28 bg-[#EEF3FF] relative min-h-screen flex items-center overflow-hidden">
       
       {/* Background graphic elements */}
       {style === 'mesh' && (
@@ -59,10 +68,10 @@ export default function WhyChooseUs() {
         {/* Section Header */}
         <div className="text-center max-w-4xl mx-auto mb-10" id="why-header">
           <h2 className="text-xl sm:text-2xl md:text-3xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
-            {t('why.title')}
+            {whyTitle}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-500 leading-relaxed font-medium">
-            {t('why.subtitle') || 'Partner kolaboratif yang memahami kebutuhan bisnis dan menghasilkan solusi digital yang terukur'}
+            {whySubtitle}
           </p>
         </div>
 
@@ -72,6 +81,17 @@ export default function WhyChooseUs() {
             const IconComponent = iconMap[feature.iconName] || LayoutGrid;
             const colorClass = iconColors[feature.id as keyof typeof iconColors] || 'bg-blue-50 text-blue-600';
             const translationId = keyMap[feature.id] || 'integrated';
+
+            const titleKey = `why.feat.${translationId}.title`;
+            const descKey = `why.feat.${translationId}.desc`;
+
+            const featTitle = isEn
+              ? (settings[`${titleKey}_en`] || settings[titleKey] || t(titleKey))
+              : (settings[`${titleKey}_id`] || settings[titleKey] || t(titleKey));
+
+            const featDesc = isEn
+              ? (settings[`${descKey}_en`] || settings[descKey] || t(descKey))
+              : (settings[`${descKey}_id`] || settings[descKey] || t(descKey));
 
             return (
               <motion.div
@@ -91,10 +111,10 @@ export default function WhyChooseUs() {
 
                 {/* Content */}
                 <h3 className="text-sm sm:text-base md:text-lg font-sans font-bold text-[#0A2472] tracking-tight">
-                  {t(`why.feat.${translationId}.title`)}
+                  {featTitle}
                 </h3>
                 <p className="mt-1.5 text-xs text-slate-500 leading-relaxed font-medium">
-                  {t(`why.feat.${translationId}.desc`)}
+                  {featDesc}
                 </p>
               </motion.div>
             );

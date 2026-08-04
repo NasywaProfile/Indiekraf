@@ -308,9 +308,19 @@ export default function AboutPage({ onBackToHome, onScrollToContact }: AboutPage
     }
   }
 
-  const leadershipTagText = settings?.[`about_leadership_tag_${language}`] ?? settings?.['about_leadership_tag'] ?? currentT.leadership.tag;
-  const leadershipTitleText = settings?.[`about_leadership_title_${language}`] ?? settings?.['about_leadership_title'] ?? currentT.leadership.title;
-  const leadershipSubtitleText = settings?.[`about_leadership_desc_${language}`] ?? settings?.['about_leadership_desc'] ?? currentT.leadership.subtitle;
+  const isEn = (language || '').toLowerCase().startsWith('en');
+
+  const leadershipTagText = isEn
+    ? (settings?.['about_leadership_tag_en'] || 'BOARD OF DIRECTORS')
+    : (settings?.['about_leadership_tag_id'] || settings?.['about_leadership_tag'] || currentT.leadership.tag);
+
+  const leadershipTitleText = isEn
+    ? (settings?.['about_leadership_title_en'] || 'Leadership Team')
+    : (settings?.['about_leadership_title_id'] || settings?.['about_leadership_title'] || currentT.leadership.title);
+
+  const leadershipSubtitleText = isEn
+    ? (settings?.['about_leadership_desc_en'] || 'The creative minds driving the strategic vision of Indiekraf Indonesia.')
+    : (settings?.['about_leadership_desc_id'] || settings?.['about_leadership_desc'] || currentT.leadership.subtitle);
 
   const legalTagText = settings?.[`about_legal_tag_${language}`] ?? currentT.legal.tag;
   const legalTitleText = settings?.[`about_legal_title_${language}`] ?? currentT.legal.title;

@@ -710,7 +710,17 @@ function PricingSection({ section, language, onScrollToContact }: PricingSection
         {/* 4-Column Card Grid with beautiful spacing */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 pt-4">
           {section.plans.map((plan, planIdx) => {
-            const isBestValue = plan.badge === 'BEST VALUE';
+            const isBestValue = plan.badge === 'BEST VALUE' || plan.badge === 'POPULER' || plan.badge === 'PREMIUM' || (plan as any).is_best_value;
+            const badgeStr = plan.badge || 'STARTER';
+            const rawBullets = language === 'id' ? plan.bullets : plan.bullets_en;
+            const bulletsList = Array.isArray(rawBullets) ? rawBullets : [];
+            const rawSubtitle = language === 'id' ? plan.subtitle : plan.subtitle_en;
+
+            const itemsToRender = bulletsList.length > 0
+              ? bulletsList
+              : (rawSubtitle ? [rawSubtitle] : []);
+
+            const showSubtitleAbove = bulletsList.length > 0 && Boolean(rawSubtitle);
 
             return (
               <motion.div
@@ -720,26 +730,31 @@ function PricingSection({ section, language, onScrollToContact }: PricingSection
                 viewport={{ once: false, margin: "-50px" }}
                 transition={{ duration: 0.45, delay: planIdx * 0.05, ease: "easeOut" }}
                 whileHover={isBestValue 
-                  ? { y: -5, scale: 1.015, boxShadow: '0 20px 25px -5px rgba(10, 36, 114, 0.2)' }
-                  : { y: -4, scale: 1.015, boxShadow: '0 12px 20px -8px rgba(10, 36, 114, 0.12)' }
+                  ? { y: -6, scale: 1.015, boxShadow: '0 20px 35px -5px rgba(10,36,114,.30)' }
+                  : { y: -5, scale: 1.015, boxShadow: '0 15px 30px -5px rgba(10,36,114,.12)' }
                 }
                 className={isBestValue 
-                  ? "bg-gradient-to-b from-[#0A2472] to-[#0d297d] text-white rounded-[10px] p-5 flex flex-col justify-between transition-all duration-300 shadow-xl relative z-10 border-2 border-[#2563EB] h-full hover:z-20" 
-                  : "bg-white text-[#0A2472] rounded-[10px] p-5 flex flex-col justify-between transition-all duration-300 shadow-sm border-2 border-[#0A2472] relative h-full hover:shadow-lg hover:z-20"
+                  ? "bg-gradient-to-b from-[#0A2472] via-[#0E2F8D] to-[#081B57] text-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-xl relative z-10 border-2 border-blue-400/60 h-full hover:z-20 overflow-hidden group" 
+                  : "bg-white text-[#0A2472] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-sm border border-slate-200/90 relative h-full hover:shadow-xl hover:border-[#0A2472]/30 hover:z-20 group"
                 }
                 id={`pricing-card-${plan.id}`}
               >
                 {/* Visual Accent/Glow inside Best Value card */}
                 {isBestValue && (
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#2563EB]/15 rounded-full blur-2xl pointer-events-none -mr-10 -mt-10" />
+                  <>
+                    <div className="absolute -top-16 -right-16 w-44 h-44 bg-blue-400/20 rounded-full blur-3xl pointer-events-none group-hover:bg-blue-400/35 transition-all duration-500" />
+                    <div className="absolute top-3.5 right-3.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm z-20">
+                      {badgeStr}
+                    </div>
+                  </>
                 )}
 
                 {/* Price Display */}
-                <div className="text-center mt-2.5 mb-1">
-                  <span className={`text-[8px] uppercase font-bold tracking-wider block ${isBestValue ? 'text-white/60' : 'text-slate-400'}`}>
+                <div className="text-center mt-1 mb-2">
+                  <span className={`inline-block px-2.5 py-0.5 rounded-full text-[9px] uppercase font-extrabold tracking-widest mb-1.5 ${isBestValue ? 'bg-white/10 text-white/80' : 'bg-blue-50 text-blue-700'}`}>
                     {language === 'id' ? 'MULAI DARI' : 'STARTING FROM'}
                   </span>
-                  <div className="flex items-baseline justify-center mt-0.5 gap-1 flex-wrap">
+                  <div className="flex items-baseline justify-center mt-1 gap-1 flex-wrap">
                     {(() => {
                       const rawPrice = language === 'id' ? plan.price : plan.price_en;
                       const slashIdx = rawPrice.indexOf('/');
@@ -757,7 +772,7 @@ function PricingSection({ section, language, onScrollToContact }: PricingSection
                           <span className={`text-2xl sm:text-3xl font-sans font-black tracking-tight ${isBestValue ? 'text-white' : 'text-[#0A2472]'}`}>
                             {amount}
                           </span>
-                          <span className={`text-[10px] font-semibold ${isBestValue ? 'text-white/70' : 'text-slate-400'}`}>
+                          <span className={`text-[11px] font-semibold ml-0.5 ${isBestValue ? 'text-white/75' : 'text-slate-400'}`}>
                             {unit}
                           </span>
                         </>
@@ -766,14 +781,16 @@ function PricingSection({ section, language, onScrollToContact }: PricingSection
                   </div>
                 </div>
 
-                {/* Title & Subtitle */}
-                <div className="text-center mb-3">
-                  <h3 className={`text-xs sm:text-sm font-sans font-extrabold mt-0.5 tracking-tight leading-snug ${isBestValue ? 'text-white' : 'text-[#0A2472]'}`}>
+                {/* Title */}
+                <div className="text-center mb-4">
+                  <h3 className={`text-sm sm:text-base font-sans font-extrabold tracking-tight leading-snug ${isBestValue ? 'text-white' : 'text-[#0A2472]'}`}>
                     {language === 'id' ? plan.name : plan.name_en}
                   </h3>
-                  <p className={`mt-0.5 text-[10px] font-medium leading-relaxed min-h-[30px] flex items-center justify-center ${isBestValue ? 'text-white/75' : 'text-slate-500'}`}>
-                    {language === 'id' ? plan.subtitle : plan.subtitle_en}
-                  </p>
+                  {showSubtitleAbove && (
+                    <p className={`mt-1 text-xs font-medium leading-relaxed ${isBestValue ? 'text-white/80' : 'text-slate-500'}`}>
+                      {rawSubtitle}
+                    </p>
+                  )}
                 </div>
 
                 {/* Main Action Button */}
@@ -782,10 +799,10 @@ function PricingSection({ section, language, onScrollToContact }: PricingSection
                     href={plan.btn_link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`block w-full py-2 px-3.5 rounded-[10px] text-[10px] font-extrabold tracking-wide text-center transition-all duration-300 cursor-pointer ${
+                    className={`block w-full py-2.5 px-4 rounded-xl text-xs font-extrabold tracking-wide text-center transition-all duration-300 cursor-pointer shadow-md ${
                       isBestValue
-                        ? 'bg-white text-[#0A2472] hover:bg-slate-50 shadow-md'
-                        : 'bg-[#2563EB] text-white hover:bg-blue-700 shadow-sm'
+                        ? 'bg-white text-[#0A2472] hover:bg-blue-50 hover:shadow-lg active:scale-[0.98]'
+                        : 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white hover:from-[#1D4ED8] hover:to-[#1E40AF] hover:shadow-lg shadow-blue-500/20 active:scale-[0.98]'
                     }`}
                     id={`price-btn-${plan.id}`}
                   >
@@ -794,10 +811,10 @@ function PricingSection({ section, language, onScrollToContact }: PricingSection
                 ) : (
                   <button
                     onClick={onScrollToContact}
-                    className={`w-full py-2 px-3.5 rounded-[10px] text-[10px] font-extrabold tracking-wide text-center transition-all duration-300 cursor-pointer ${
+                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-extrabold tracking-wide text-center transition-all duration-300 cursor-pointer shadow-md ${
                       isBestValue
-                        ? 'bg-white text-[#0A2472] hover:bg-slate-50 shadow-md'
-                        : 'bg-[#2563EB] text-white hover:bg-blue-700 shadow-sm'
+                        ? 'bg-white text-[#0A2472] hover:bg-blue-50 hover:shadow-lg active:scale-[0.98]'
+                        : 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white hover:from-[#1D4ED8] hover:to-[#1E40AF] hover:shadow-lg shadow-blue-500/20 active:scale-[0.98]'
                     }`}
                     id={`price-btn-${plan.id}`}
                   >
@@ -806,16 +823,20 @@ function PricingSection({ section, language, onScrollToContact }: PricingSection
                 )}
 
                 {/* Divider & Feature list */}
-                <ul className={`mt-3.5 space-y-1.5 border-t pt-3.5 text-left flex-1 ${isBestValue ? 'border-white/10' : 'border-[#0A2472]/10'}`}>
-                  {(language === 'id' ? plan.bullets : plan.bullets_en).map((bullet, idx) => (
-                    <li key={idx} className="flex items-start text-[11px] font-medium leading-relaxed">
-                      <Check className={`w-3.5 h-3.5 mr-1.5 shrink-0 mt-0.5 ${isBestValue ? 'text-[#2563EB]' : 'text-emerald-500'}`} />
-                      <span className={isBestValue ? 'text-white/90' : 'text-slate-600'}>
-                        {bullet}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                {itemsToRender.length > 0 && (
+                  <ul className={`mt-4 pt-4 border-t space-y-2 text-left flex-1 ${isBestValue ? 'border-white/15' : 'border-slate-100'}`}>
+                    {itemsToRender.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start text-xs font-medium leading-relaxed">
+                        <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mr-2 mt-0.5 ${isBestValue ? 'bg-white/15 text-blue-200' : 'bg-blue-50 text-[#2563EB]'}`}>
+                          <Check className="w-2.5 h-2.5 stroke-[3]" />
+                        </div>
+                        <span className={isBestValue ? 'text-white/90' : 'text-slate-600'}>
+                          {bullet}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </motion.div>
             );
           })}

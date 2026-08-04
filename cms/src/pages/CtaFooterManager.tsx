@@ -244,8 +244,8 @@ export default function CtaFooterManager() {
                   <input type="text" value={settings['cta_email_en'] ?? 'fikar@indiekraf.com'} onChange={e => handleChange('cta_email_en', e.target.value)} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100" />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">URL Tujuan Email (CTA)</label>
-                  <input type="text" value={settings['cta_email_url'] ?? ''} onChange={e => handleChange('cta_email_url', e.target.value)} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100" placeholder="mailto:fikar@indiekraf.com" />
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Email / URL Tujuan Email (CTA)</label>
+                  <input type="text" value={settings['cta_email_url'] ?? ''} onChange={e => handleChange('cta_email_url', e.target.value)} className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-100" placeholder="Kosongkan atau isi email (misal: halo@indiekraf.com)" />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Icon Tombol Email</label>

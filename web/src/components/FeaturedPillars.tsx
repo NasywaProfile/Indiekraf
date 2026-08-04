@@ -45,19 +45,36 @@ export default function FeaturedPillars() {
   const [isHovered, setIsHovered] = useState(false);
   const positionRef = useRef(0);
 
+  const { language } = useLanguage();
+
   const pillarsData = useMemo(() => {
     if (settings && settings.hero_pillars_list) {
       try {
         const parsed = JSON.parse(settings.hero_pillars_list);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.sort((a: any, b: any) => (a.order || 0) - (b.order || 0));
+          return parsed
+            .sort((a: any, b: any) => (a.order || 0) - (b.order || 0))
+            .map((item: any) => ({
+              ...item,
+              title: language === 'en' ? (item.title_en || item.title) : (item.title_id || item.title),
+              category: language === 'en' ? (item.category_en || item.category || item.tagline_en || item.tagline_id) : (item.category_id || item.category || item.tagline_id)
+            }));
         }
       } catch (e) {
         // fallback
       }
     }
-    return mockupData;
-  }, [settings]);
+    return mockupData.map(item => ({
+      ...item,
+      category: language === 'en' 
+        ? (item.id === 'media' ? 'Creative Hub & News' :
+           item.id === 'studio' ? 'Design & Tech Suite' :
+           item.id === 'academy' ? 'Talent Acceleration' : 'Data & Market Research')
+        : (item.id === 'media' ? 'Portal Berita & Media' :
+           item.id === 'studio' ? 'Desain & Teknologi' :
+           item.id === 'academy' ? 'Akselerasi SDM' : 'Riset Data & Pasar')
+    }));
+  }, [settings, language]);
 
   const duplicatedData = useMemo(() => [...pillarsData, ...pillarsData], [pillarsData]);
 
