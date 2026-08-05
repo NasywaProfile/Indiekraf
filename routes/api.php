@@ -21,6 +21,15 @@ use Illuminate\Support\Facades\Route;
 // Authentication
 Route::post('/auth/login', [AuthController::class, 'login']);
 Route::post('/auth/verify', [AuthController::class, 'verify']);
+Route::get('/auth/profile', [AuthController::class, 'getProfile']);
+Route::post('/auth/update-email', [AuthController::class, 'updateEmail']);
+Route::post('/auth/update-password', [AuthController::class, 'updatePassword']);
+Route::post('/auth/update-account-direct', [AuthController::class, 'updateAccountDirect']);
+Route::post('/auth/update-master-key', [AuthController::class, 'updateMasterKey']);
+Route::post('/auth/forgot-password', [AuthController::class, 'forgotPassword']);
+Route::post('/auth/verify-token', [AuthController::class, 'verifyToken']);
+Route::post('/auth/verify-master-key', [AuthController::class, 'verifyMasterKey']);
+Route::post('/auth/update-account', [AuthController::class, 'updateAccountWithToken']);
 
 // Site Settings
 Route::get('/settings', [SiteSettingController::class, 'index']);

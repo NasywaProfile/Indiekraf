@@ -93,11 +93,11 @@ export default function AboutPage({ onBackToHome, onScrollToContact }: AboutPage
       },
       purpose: {
         tag: settings['about_purpose_tag_id'] || "ARAH & TUJUAN",
-        title: settings['about_purpose_title_id'] || "Arah Yang Kami Tuju",
+        title: settings['about_purpose_title_id'] || "Arah yang Kami Tuju",
         subtitle: settings['about_purpose_subtitle_id'] || "Panduan strategis dalam menggerakkan ekosistem industri kreatif nasional.",
         visi: {
           tag: settings['about_vision_tag_id'] || "VISI KAMI",
-          title: settings['about_vision_title_id'] || "Apa Yang Kami Impikan",
+          title: settings['about_vision_title_id'] || "Apa yang Kami Impikan",
           desc: settings['about_vision_id'] || settings['about_vision'] || "Menjadi landasan utama sebagai sumber informasi independen terkemuka yang menyajikan berbagai info relevan mengenai Ekonomi Kreatif dan sektor pariwisata secara akurat & berdampak."
         },
         misi: {
@@ -155,7 +155,7 @@ export default function AboutPage({ onBackToHome, onScrollToContact }: AboutPage
       },
       clientsServed: {
         tag: settings['about_client_tag_id'] || "SASARAN & MITRA",
-        title: settings['about_client_title_id'] || "Siapa Yang Kami Layani?",
+        title: settings['about_client_title_id'] || "Siapa yang Kami Layani?",
         subtitle: settings['about_client_subtitle_id'] || "Indiekraf hadir untuk berbagai skala bisnis dan jenis institusi — dari startup lokal hingga korporasi nasional.",
         items: dynamicClientsList.map(c => ({
           title: c.title_id || '',

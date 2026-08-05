@@ -19,7 +19,8 @@ export type AdminPage =
   | 'blog'
   | 'contact'
   | 'navbar'
-  | 'cta_footer';
+  | 'cta_footer'
+  | 'email_settings';
 
 export default function AdminApp() {
   return (

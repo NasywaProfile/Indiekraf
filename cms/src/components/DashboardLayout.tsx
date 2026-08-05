@@ -14,6 +14,8 @@ import {
   Navigation,
   Phone,
   MessageSquare,
+  Mail,
+  Lock,
 } from 'lucide-react';
 import type { AdminUser, AdminPage } from '../AdminApp';
 import DashboardPage from '../pages/DashboardPage';
@@ -26,6 +28,7 @@ import HomeManager from '../pages/HomeManager';
 import AboutManager from '../pages/AboutManager';
 import ContactManager from '../pages/ContactManager';
 import NavbarManager from '../pages/NavbarManager';
+import EmailManager from '../pages/EmailManager';
 import Logo from '../../../web/src/components/Logo';
 
 interface DashboardLayoutProps {
@@ -45,6 +48,7 @@ const navItems: { id: AdminPage; label: string; icon: React.ReactNode; desc: str
   { id: 'blog', label: 'Blog & Artikel', icon: <FileText className="w-4 h-4" />, desc: 'Kelola Berita & Artikel' },
   { id: 'contact', label: 'Hubungi Kami', icon: <Phone className="w-4 h-4" />, desc: 'Info Kontak, Alamat & Jam Kerja' },
   { id: 'cta_footer', label: 'CTA & Footer Website', icon: <MessageSquare className="w-4 h-4" />, desc: 'Ajakan Kolaborasi & Footer Website' },
+  { id: 'email_settings', label: 'Keamanan & Password Admin', icon: <Lock className="w-4 h-4" />, desc: 'Ganti Password & Master Key Admin' },
 ];
 
 function renderPage(page: AdminPage) {
@@ -59,6 +63,7 @@ function renderPage(page: AdminPage) {
     case 'contact': return <ContactManager />;
     case 'navbar': return <NavbarManager />;
     case 'cta_footer': return <CtaFooterManager />;
+    case 'email_settings': return <EmailManager />;
     default: return <NavbarManager />;
   }
 }

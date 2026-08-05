@@ -25,6 +25,8 @@ class PortfolioItem extends Model
         'btn_text_id',
         'btn_text_en',
         'link_url',
+        'action_type',
+        'popup_image_url',
     ];
 
     protected $casts = [

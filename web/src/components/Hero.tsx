@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
 import FeaturedPillars from './FeaturedPillars';
@@ -198,10 +198,17 @@ export default function Hero({ onScrollTo }: HeroProps) {
   };
 
   const badgeStyles = {
-    blue: 'bg-[#0A2472]/5 border-[#0A2472]/15 text-[#0A2472]',
-    indigo: 'bg-[#0A2472]/5 border-[#0A2472]/15 text-[#0A2472]',
-    emerald: 'bg-emerald-50/70 border-emerald-100/80 text-emerald-600',
-    amber: 'bg-amber-50/70 border-amber-100/80 text-amber-700',
+    blue: 'bg-blue-50 text-[#0A2472] border-blue-100',
+    indigo: 'bg-blue-50 text-[#0A2472] border-blue-100',
+    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-100',
+    amber: 'bg-amber-50 text-amber-800 border-amber-100',
+  };
+
+  const badgeDotColors = {
+    blue: 'bg-[#0A2472]',
+    indigo: 'bg-[#0A2472]',
+    emerald: 'bg-emerald-600',
+    amber: 'bg-amber-600',
   };
 
   const staggerContainer = {
@@ -286,10 +293,16 @@ export default function Hero({ onScrollTo }: HeroProps) {
           {floatingIcons.map(({ src, alt, className }, index) => (
             <motion.div
               key={index}
-              animate={{
+              animate={index === 1 ? {
+                y: [0, -20, 0],
+                rotateX: [0, -10, 0],
+                rotateY: [0, -15, 0],
+                rotateZ: [0, -8, 0],
+              } : {
                 y: [0, -20, 0],
                 rotateX: [0, 10, 0],
                 rotateY: [0, 15, 0],
+                rotateZ: [0, 5, 0],
               }}
               transition={{
                 duration: 5,
@@ -325,10 +338,10 @@ export default function Hero({ onScrollTo }: HeroProps) {
         {/* Badge */}
         <motion.div
           variants={itemVariants}
-          className={`inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-[10px] mb-2 text-[9px] sm:text-[10px] md:text-xs font-semibold border transition-colors duration-300 ${badgeStyles[accent]}`}
+          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase border transition-colors duration-300 mb-3 sm:mb-4 ${badgeStyles[accent]}`}
           id="hero-badge"
         >
-          <Sparkles className="w-3 h-3 text-current" />
+          <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${badgeDotColors[accent]}`} />
           <span>{heroBadge}</span>
         </motion.div>
 

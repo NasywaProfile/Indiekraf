@@ -12,12 +12,15 @@ interface PortfolioItem {
   category_en: string;
   description: string;
   description_en: string;
+  type?: string;
   image_url: string;
   sort_order: number;
   is_active: number;
   btn_text_id: string;
   btn_text_en: string;
   link_url: string;
+  action_type?: 'link' | 'popup';
+  popup_image_url?: string;
 }
 
 const emptyItem: PortfolioItem = {
@@ -29,12 +32,15 @@ const emptyItem: PortfolioItem = {
   category_en: '',
   description: '',
   description_en: '',
+  type: 'website',
   image_url: '',
   sort_order: 0,
   is_active: 1,
   btn_text_id: '',
   btn_text_en: '',
   link_url: '',
+  action_type: 'link',
+  popup_image_url: '',
 };
 
 // The types will now be dynamically fetched from settings or fallback to these
@@ -256,6 +262,8 @@ export default function PortfolioManager() {
         btn_text_id: editItem.btn_text_id || '',
         btn_text_en: editItem.btn_text_en || '',
         link_url: editItem.link_url || '',
+        action_type: editItem.action_type || 'link',
+        popup_image_url: editItem.popup_image_url || editItem.image_url || '',
         sort_order: editItem.sort_order || 0,
         is_active: editItem.is_active ?? 1
       };
@@ -705,38 +713,98 @@ export default function PortfolioManager() {
                 </div>
               </div>
 
-              {/* Button Lihat Detail */}
-              <div className="border-t border-slate-100 pt-4 space-y-3">
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tombol "Lihat Detail"</p>
+              {/* Action Type: Link vs Pop-up */}
+              <div className="border-t border-slate-100 pt-4 space-y-4">
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Tipe Aksi Saat Card / Tombol Diklik</label>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setEditItem(p => ({ ...p, action_type: 'link' }))}
+                      className={`flex items-center justify-center gap-2 p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                        (editItem.action_type || 'link') === 'link'
+                          ? 'border-[#0A2472] bg-blue-50/50 text-[#0A2472] ring-2 ring-blue-100'
+                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      🔗 Buka Link URL External
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditItem(p => ({ ...p, action_type: 'popup' }))}
+                      className={`flex items-center justify-center gap-2 p-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                        editItem.action_type === 'popup'
+                          ? 'border-[#0A2472] bg-blue-50/50 text-[#0A2472] ring-2 ring-blue-100'
+                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      🖼️ Tampilkan Pop-Up Gambar (Lightbox)
+                    </button>
+                  </div>
+                </div>
+
+                {(editItem.action_type || 'link') === 'link' ? (
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">URL Link Tujuan</label>
+                    <input
+                      value={editItem.link_url || ''}
+                      onChange={e => setEditItem(p => ({ ...p, link_url: e.target.value }))}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
+                      placeholder="https://contoh.com/proyek-portofolio"
+                    />
+                    <p className="text-[10px] text-slate-400 mt-1">Saat diklik di website, pengguna akan diarahkan ke link URL ini di tab baru.</p>
+                  </div>
+                ) : (
+                  <div>
+                    <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Gambar Pop-up (Lightbox)</label>
+                    <div className="flex items-center gap-3 flex-wrap">
+                      {editItem.popup_image_url && (
+                        <img src={editItem.popup_image_url} alt="Preview Pop-up" className="w-20 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" />
+                      )}
+                      <label className="cursor-pointer px-4 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:border-blue-300 hover:text-blue-600 transition-colors">
+                        📁 Pilih Gambar Pop-up
+                        <input type="file" accept="image/*" className="hidden" onChange={async (e) => {
+                          const file = e.target.files?.[0];
+                          if (file) {
+                            try {
+                              const url = await safeUploadImage(file);
+                              if (url) setEditItem(p => ({ ...p, popup_image_url: url }));
+                            } catch (err: any) {
+                              toast.error(err.message || 'Upload gagal');
+                            }
+                          }
+                        }} />
+                      </label>
+                      <input
+                        value={editItem.popup_image_url || ''}
+                        onChange={e => setEditItem(p => ({ ...p, popup_image_url: e.target.value }))}
+                        className="flex-1 min-w-0 px-3 py-2 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-100"
+                        placeholder="Jika kosong, otomatis menggunakan Gambar Proyek..."
+                      />
+                    </div>
+                    <p className="text-[10px] text-slate-400 mt-1">Saat diklik di website, akan memunculkan pop-up modal gambar ini secara interaktif.</p>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Teks Tombol (Indonesia)</label>
                     <input
-                      value={editItem.btn_text_id}
+                      value={editItem.btn_text_id || ''}
                       onChange={e => setEditItem(p => ({ ...p, btn_text_id: e.target.value }))}
                       className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
-                      placeholder="cth: Lihat Detail"
+                      placeholder="cth: Lihat Detail / Lihat Gambar"
                     />
                   </div>
                   <div>
                     <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Teks Tombol (English)</label>
                     <input
-                      value={editItem.btn_text_en}
+                      value={editItem.btn_text_en || ''}
                       onChange={e => setEditItem(p => ({ ...p, btn_text_en: e.target.value }))}
                       className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
-                      placeholder="e.g. View Details"
+                      placeholder="e.g. View Details / View Image"
                     />
                   </div>
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">URL Link (opsional)</label>
-                  <input
-                    value={editItem.link_url}
-                    onChange={e => setEditItem(p => ({ ...p, link_url: e.target.value }))}
-                    className="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-100"
-                    placeholder="https://contoh.com/proyek"
-                  />
-                  <p className="text-[10px] text-slate-400 mt-1">Jika diisi, tombol akan membuka link ini di tab baru.</p>
                 </div>
               </div>
             </div>

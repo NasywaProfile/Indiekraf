@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
 import {
   ArrowRight,
@@ -13,7 +14,8 @@ import {
   Search,
   Layout,
   Smartphone,
-  ChevronRight
+  ChevronRight,
+  X
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
@@ -39,6 +41,8 @@ interface Project {
   btn_text_id?: string;
   btn_text_en?: string;
   link_url?: string;
+  action_type?: 'link' | 'popup';
+  popup_image_url?: string;
 }
 
 export default function PortfolioPage({ onBackToHome, onScrollToContact, onPageProgress }: PortfolioPageProps) {
@@ -54,6 +58,7 @@ export default function PortfolioPage({ onBackToHome, onScrollToContact, onPageP
   ];
 
   const [activeFilter, setActiveFilter] = useState('all');
+  const [activePopupProject, setActivePopupProject] = useState<Project | null>(null);
 
 const defaultFilters = [
   { id: 'website', label_id: 'Website & Web Apps', label_en: 'Website & Web Apps' },
@@ -107,6 +112,8 @@ const filters = [
             btn_text_id: item.btn_text_id || '',
             btn_text_en: item.btn_text_en || '',
             link_url: item.link_url || '',
+            action_type: item.action_type || 'link',
+            popup_image_url: item.popup_image_url || item.image_url || '',
           }));
           setProjects(mappedProjects);
         }
@@ -148,6 +155,17 @@ const filters = [
   };
 
   const ct = language === 'id' ? t.id : t.en;
+
+  useEffect(() => {
+    if (activePopupProject) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [activePopupProject]);
 
   return (
     <div className="w-full bg-[#f8fafc] min-h-screen">
@@ -194,7 +212,7 @@ const filters = [
           {/* Pill Badge */}
           <motion.div
             variants={itemVariants}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-[10px] text-[10px] font-bold tracking-widest bg-blue-50 text-[#0A2472] border border-blue-100 mb-8"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase bg-blue-50 text-[#0A2472] border border-blue-100 mb-8"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#0A2472] animate-pulse" />
             <span>{ct.badge}</span>
@@ -233,7 +251,14 @@ const filters = [
                   viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.5, delay: (idx % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                  className="bg-white rounded-[10px] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl transition-shadow duration-500 group flex flex-col h-full"
+                  className="bg-white rounded-[10px] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl transition-shadow duration-500 group flex flex-col h-full cursor-pointer"
+                  onClick={() => {
+                    if (project.action_type === 'popup' || !project.link_url) {
+                      setActivePopupProject(project);
+                    } else {
+                      window.open(project.link_url, '_blank');
+                    }
+                  }}
                 >
                   {/* Card Header */}
                   <div className={`p-8 text-white relative h-48 flex flex-col justify-end group-hover:bg-[#071d5a] transition-colors duration-500 overflow-hidden ${!project.image_url ? 'bg-[#0A2472]' : ''}`}>
@@ -269,11 +294,23 @@ const filters = [
                       </p>
                     </div>
 
-                    {project.link_url ? (
+                    {project.action_type === 'popup' ? (
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActivePopupProject(project);
+                        }}
+                        className="mt-8 w-full py-3 bg-[#f1f5ff] text-[#4338ca] text-xs font-extrabold rounded-[10px] hover:bg-[#2563eb] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn active:scale-95 cursor-pointer"
+                      >
+                        <span>{language === 'id' ? (project.btn_text_id || 'Lihat Gambar') : (project.btn_text_en || 'View Image')}</span>
+                        <Search className="w-4 h-4 transition-transform duration-300 group-hover/btn:scale-110" />
+                      </button>
+                    ) : project.link_url ? (
                       <a
                         href={project.link_url}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
                         className="mt-8 w-full py-3 bg-[#f1f5ff] text-[#4338ca] text-xs font-extrabold rounded-[10px] hover:bg-[#2563eb] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn active:scale-95"
                       >
                         <span>{language === 'id' ? (project.btn_text_id || ct.viewDetail) : (project.btn_text_en || ct.viewDetail)}</span>
@@ -281,8 +318,15 @@ const filters = [
                       </a>
                     ) : (
                       <button
-                        onClick={onPageProgress}
-                        className="mt-8 w-full py-3 bg-[#f1f5ff] text-[#4338ca] text-xs font-extrabold rounded-[10px] hover:bg-[#2563eb] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn active:scale-95"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (project.image_url) {
+                            setActivePopupProject(project);
+                          } else {
+                            onPageProgress();
+                          }
+                        }}
+                        className="mt-8 w-full py-3 bg-[#f1f5ff] text-[#4338ca] text-xs font-extrabold rounded-[10px] hover:bg-[#2563eb] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn active:scale-95 cursor-pointer"
                       >
                         <span>{language === 'id' ? (project.btn_text_id || ct.viewDetail) : (project.btn_text_en || ct.viewDetail)}</span>
                         <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -294,6 +338,74 @@ const filters = [
           </div>
         </div>
       </section>
+
+      {/* Lightbox Image Popup Modal Portaled to Document Body */}
+      {activePopupProject && typeof document !== 'undefined' && createPortal(
+        <div
+          className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200"
+          onClick={() => setActivePopupProject(null)}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full flex flex-col max-h-[88vh] relative border border-white/20 overflow-hidden z-[100000]"
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80 shrink-0">
+              <div className="pr-4">
+                <span className="text-[9px] font-extrabold text-[#0A2472] uppercase tracking-widest bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
+                  {language === 'id' ? activePopupProject.category : (activePopupProject.category_en || activePopupProject.category)}
+                </span>
+                <h3 className="text-sm sm:text-base font-extrabold text-[#0A2472] mt-0.5 line-clamp-1">
+                  {language === 'id' ? (activePopupProject.title || activePopupProject.title_en) : (activePopupProject.title_en || activePopupProject.title)}
+                </h3>
+              </div>
+              <button
+                onClick={() => setActivePopupProject(null)}
+                className="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors shrink-0 cursor-pointer"
+                title="Tutup Modal"
+              >
+                <X className="w-4 h-4 sm:w-5 sm:h-5" />
+              </button>
+            </div>
+
+            {/* Modal Image Area */}
+            <div className="p-3 sm:p-4 bg-slate-950 flex items-center justify-center flex-1 min-h-[220px] overflow-hidden">
+              <img
+                src={activePopupProject.popup_image_url || activePopupProject.image_url || activePopupProject.image || '/gambar.jpg'}
+                alt={activePopupProject.title}
+                className="max-h-[48vh] sm:max-h-[54vh] w-auto max-w-full object-contain rounded-lg shadow-2xl block"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  if (target.src !== window.location.origin + '/gambar.jpg') {
+                    target.src = '/gambar.jpg';
+                  }
+                }}
+              />
+            </div>
+
+            {/* Modal Footer Description */}
+            <div className="px-4 py-3 sm:px-5 sm:py-4 bg-white border-t border-slate-100 shrink-0">
+              <p className="text-xs text-slate-600 leading-relaxed font-medium line-clamp-3">
+                {language === 'id' ? (activePopupProject.description || activePopupProject.description_en) : (activePopupProject.description_en || activePopupProject.description)}
+              </p>
+              {activePopupProject.link_url && (
+                <div className="mt-2.5 flex justify-end">
+                  <a
+                    href={activePopupProject.link_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0A2472] text-white text-xs font-bold rounded-xl hover:bg-blue-900 transition-all shadow-md active:scale-95"
+                  >
+                    <span>{language === 'id' ? 'Buka Link Proyek' : 'Visit Project Link'}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
 
     </div>
   );

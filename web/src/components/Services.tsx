@@ -93,7 +93,7 @@ export default function Services({ onScrollTo }: ServicesProps) {
         tagline: 'DATA-DRIVEN CREATIVE INDUSTRY RESEARCH',
         subtitle: 'INDIEKRAF SERVICES',
         description: 'A strategic market intelligence center providing primary creative sector insights, enabling accurate digital transformation strategies and policy formations.',
-        bullets: ['Product Research', 'Digital Research', 'Public Policy', 'Community Development'],
+        bullets: ['Product & Digital Research', 'Public Policy', 'Community Development', 'Creative City'],
         btnText: 'Explore Insight Center',
         img_tag: 'DATA-DRIVEN CREATIVE INDUSTRY RESEARCH',
         img_desc: 'Comprehensive market analysis to formulate measurable data-driven strategies.'
@@ -107,8 +107,24 @@ export default function Services({ onScrollTo }: ServicesProps) {
         const parsed = JSON.parse(settings['services_pillars_list']);
         if (Array.isArray(parsed) && parsed.length > 0) {
           return parsed.map((p: any) => {
-            const pillarId = p.id || (p.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-            const fallbackEn = defaultEnServices[pillarId] || defaultEnServices['studio'];
+            const pillarId = (p.id && defaultEnServices[p.id]) 
+              ? p.id 
+              : (p.title ? (
+                  p.title.toLowerCase().includes('media') ? 'media' :
+                  p.title.toLowerCase().includes('studio') ? 'studio' :
+                  p.title.toLowerCase().includes('academy') || p.title.toLowerCase().includes('akademi') ? 'academy' :
+                  p.title.toLowerCase().includes('insight') || p.title.toLowerCase().includes('riset') ? 'insight' : 'studio'
+                ) : 'studio');
+
+            const fallbackEn = defaultEnServices[pillarId] || defaultEnServices['insight'];
+            const defaultIdBullets = pillarId === 'insight'
+              ? ['Riset Produk & Digital', 'Kebijakan Publik', 'Pengembangan Komunitas', 'Kota Kreatif']
+              : (pillarId === 'academy' 
+                ? ['Program Activation', 'In House Training', 'Praktisi Mengajar', 'Creative Tour', 'Internship Program', 'Sertifikasi BNSP']
+                : (pillarId === 'media'
+                  ? ['Iklan', 'Penempatan Media', 'Siaran Pers']
+                  : ['Digital Marketing', 'Branding & Graphic Design', 'UI/UX Design', 'Web Development', 'Apps Development']));
+
             return {
               id: pillarId,
               title: isEn ? (p.title_en || fallbackEn.title || p.title) : (p.title_id || p.title || ''),
@@ -120,10 +136,10 @@ export default function Services({ onScrollTo }: ServicesProps) {
                 ? (p.description_en || fallbackEn.description) 
                 : (p.description_id || p.description),
               linkUrl: p.link ? (p.link.startsWith('#') || p.link.startsWith('/') ? p.link : `https://${p.link}`) : '#',
-              bullets: Array.isArray(p.cards) ? p.cards.map((c: any, cIdx: number) => {
+              bullets: (Array.isArray(p.cards) && p.cards.length > 0) ? p.cards.map((c: any, cIdx: number) => {
                 const cardFbTitle = (fallbackEn.bullets && fallbackEn.bullets[cIdx]) || c.title;
                 return isEn ? (c.title_en || cardFbTitle) : (c.title_id || c.title);
-              }) : (isEn ? fallbackEn.bullets : []),
+              }) : (isEn ? fallbackEn.bullets : defaultIdBullets),
               image_url: p.image_url || '/gambar.jpg',
               btnText: isEn ? (fallbackEn.btnText || `Explore ${p.title_en || p.title}`) : `Lihat ${p.title_id || p.title}`,
               img_tag: isEn 
@@ -422,9 +438,11 @@ export default function Services({ onScrollTo }: ServicesProps) {
                        </h3>
 
                        {/* Description */}
-                       <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-medium max-w-xl">
-                         {service.description}
-                       </p>
+                       {service.id !== 'insight' && (
+                         <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-medium max-w-xl">
+                           {service.description}
+                         </p>
+                       )}
 
                        {/* Bullet Points with clean custom card layouts */}
                        <div className="grid grid-cols-2 gap-2 max-w-xl">

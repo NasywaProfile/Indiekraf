@@ -35,7 +35,7 @@ export const servicesData: ServiceCard[] = [
     id: 'insight',
     title: 'Indiekraf Insight Center',
     description: 'Riset & pengembangan industri kreatif.',
-    bullets: ['Riset Produk', 'Riset Digital', 'Kebijakan Publik', 'Pengembangan Komunitas'],
+    bullets: ['Riset Produk & Digital', 'Kebijakan Publik', 'Pengembangan Komunitas', 'Kota Kreatif'],
     linkText: 'Diskusikan Kebutuhan Riset →',
     linkUrl: '#insight',
     colorTheme: 'orange',

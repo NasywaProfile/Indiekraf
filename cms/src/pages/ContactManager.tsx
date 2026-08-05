@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Save, Phone, CheckCircle2, AlertCircle, Upload, LayoutTemplate, MessageSquare, MapPin } from 'lucide-react';
+import { Save, Phone, CheckCircle2, AlertCircle, Upload, LayoutTemplate, MessageSquare, MapPin, Loader2 } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 
 export default function ContactManager() {
@@ -11,7 +11,71 @@ export default function ContactManager() {
   const [activeTab, setActiveTab] = useState<'hero' | 'channels' | 'form'>('hero');
   
   const [isUploadingMap, setIsUploadingMap] = useState(false);
+  const [isUploadingHeroLeft, setIsUploadingHeroLeft] = useState(false);
+  const [isUploadingHeroRight, setIsUploadingHeroRight] = useState(false);
   const mapFileInputRef = useRef<HTMLInputElement>(null);
+  const heroLeftInputRef = useRef<HTMLInputElement>(null);
+  const heroRightInputRef = useRef<HTMLInputElement>(null);
+
+  const handleUploadHeroLeft = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploadingHeroLeft(true);
+    const formData = new FormData();
+    formData.append('image', file);
+
+    try {
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Gagal upload');
+      setSettings(prev => ({
+        ...prev,
+        contact_hero_image_left: data.url,
+        contact_icon_left: data.url,
+        contact_hero_icon_left: data.url,
+      }));
+      toast.success('Icon Kiri Kontak berhasil diunggah!');
+    } catch (err: any) {
+      toast.error(err.message || 'Gagal mengupload icon kiri kontak');
+    } finally {
+      setIsUploadingHeroLeft(false);
+      if (heroLeftInputRef.current) heroLeftInputRef.current.value = '';
+    }
+  };
+
+  const handleUploadHeroRight = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploadingHeroRight(true);
+    const formData = new FormData();
+    formData.append('image', file);
+
+    try {
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.error || 'Gagal upload');
+      setSettings(prev => ({
+        ...prev,
+        contact_hero_image_right: data.url,
+        contact_icon_right: data.url,
+        contact_hero_icon_right: data.url,
+      }));
+      toast.success('Icon Kanan Kontak berhasil diunggah!');
+    } catch (err: any) {
+      toast.error(err.message || 'Gagal mengupload icon kanan kontak');
+    } finally {
+      setIsUploadingHeroRight(false);
+      if (heroRightInputRef.current) heroRightInputRef.current.value = '';
+    }
+  };
 
   const handleUploadMap = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -206,6 +270,128 @@ export default function ContactManager() {
                 onChange={e => handleChange('contact_hero_subtitle_en', e.target.value)}
                 className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-100"
               />
+            </div>
+          </div>
+
+          {/* Dekorasi Floating Icons */}
+          <div className="pt-6 border-t border-slate-100 space-y-4">
+            <h3 className="text-sm font-black text-[#0A2472] uppercase tracking-wider">Ikon Dekoratif Header (Floating Icons)</h3>
+            <p className="text-xs text-slate-500">Unggah atau ubah tautan gambar ikon melayang di sisi kiri dan kanan header halaman Hubungi Kami.</p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {/* Icon Kiri */}
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-extrabold text-[#0A2472] uppercase tracking-wider">Icon Kiri (Roket/Dekorasi)</label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="file"
+                      ref={heroLeftInputRef}
+                      onChange={handleUploadHeroLeft}
+                      accept="image/*"
+                      className="hidden"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => heroLeftInputRef.current?.click()}
+                      disabled={isUploadingHeroLeft}
+                      className="px-3 py-1.5 bg-[#0A2472] hover:bg-blue-900 text-white rounded-lg text-xs font-bold shadow transition-all flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                    >
+                      {isUploadingHeroLeft ? (
+                        <>
+                          <Loader2 className="w-3 h-3 animate-spin text-white" />
+                          <span>Upload...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="w-3 h-3 text-white" />
+                          <span>Upload Gambar</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-14 h-14 rounded-xl bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+                    <img
+                      src={settings['contact_hero_image_left'] || settings['contact_icon_left'] || settings['contact_hero_icon_left'] || '/icon-kiri.png'}
+                      alt="Icon Kiri"
+                      className="max-w-full max-h-full object-contain"
+                      onError={(e) => { (e.target as HTMLImageElement).src = '/icon-kiri.png'; }}
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <input
+                      type="text"
+                      value={settings['contact_hero_image_left'] || settings['contact_icon_left'] || settings['contact_hero_icon_left'] || '/icon-kiri.png'}
+                      onChange={e => {
+                        handleChange('contact_hero_image_left', e.target.value);
+                        handleChange('contact_icon_left', e.target.value);
+                        handleChange('contact_hero_icon_left', e.target.value);
+                      }}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-100 bg-white"
+                      placeholder="/icon-kiri.png"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Icon Kanan */}
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+                <div className="flex items-center justify-between">
+                  <label className="block text-xs font-extrabold text-[#0A2472] uppercase tracking-wider">Icon Kanan (Laptop/Dekorasi)</label>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="file"
+                      ref={heroRightInputRef}
+                      onChange={handleUploadHeroRight}
+                      accept="image/*"
+                      className="hidden"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => heroRightInputRef.current?.click()}
+                      disabled={isUploadingHeroRight}
+                      className="px-3 py-1.5 bg-[#0A2472] hover:bg-blue-900 text-white rounded-lg text-xs font-bold shadow transition-all flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                    >
+                      {isUploadingHeroRight ? (
+                        <>
+                          <Loader2 className="w-3 h-3 animate-spin text-white" />
+                          <span>Upload...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Upload className="w-3 h-3 text-white" />
+                          <span>Upload Gambar</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-14 h-14 rounded-xl bg-white border border-slate-200 p-2 flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+                    <img
+                      src={settings['contact_hero_image_right'] || settings['contact_icon_right'] || settings['contact_hero_icon_right'] || '/icon-kanan.png'}
+                      alt="Icon Kanan"
+                      className="max-w-full max-h-full object-contain"
+                      onError={(e) => { (e.target as HTMLImageElement).src = '/icon-kanan.png'; }}
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <input
+                      type="text"
+                      value={settings['contact_hero_image_right'] || settings['contact_icon_right'] || settings['contact_hero_icon_right'] || '/icon-kanan.png'}
+                      onChange={e => {
+                        handleChange('contact_hero_image_right', e.target.value);
+                        handleChange('contact_icon_right', e.target.value);
+                        handleChange('contact_hero_icon_right', e.target.value);
+                      }}
+                      className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-100 bg-white"
+                      placeholder="/icon-kanan.png"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 

@@ -326,6 +326,119 @@ function ServiceSectionItem({
   );
 }
 
+export const resolveCardDescription = (cardTitle: string, isEn: boolean = false): string => {
+  if (!cardTitle) return '';
+  const titleLower = cardTitle.toLowerCase().trim();
+
+  // 1. Indiekraf Media
+  if (titleLower.includes('adver') || titleLower.includes('iklan')) {
+    return isEn
+      ? 'Strategic banner placement and promotional content positioning on the main Indiekraf website to maximize your brand exposure.'
+      : 'Pemasangan banner strategis dan penempatan konten promosi di situs web utama Indiekraf untuk memaksimalkan eksposur brand Anda.';
+  }
+  if (titleLower.includes('placement') || titleLower.includes('penempatan')) {
+    return isEn
+      ? 'Publication of review articles, business profiles, and press releases integrated on Indiekraf media platforms to boost credibility.'
+      : 'Publikasi artikel review, profil bisnis, dan press release terintegrasi di platform media Indiekraf untuk meningkatkan kredibilitas.';
+  }
+  if (titleLower.includes('press') || titleLower.includes('rilis')) {
+    return isEn
+      ? 'Distribution of official company updates, new product launches, and strategic press releases to public media networks.'
+      : 'Distribusi berita resmi perkembangan perusahaan, peluncuran produk baru, dan pengumuman strategis ke jaringan media publik.';
+  }
+
+  // 2. Indiekraf Studio
+  if (titleLower.includes('digital marketing') || titleLower.includes('pemasaran digital')) {
+    return isEn
+      ? 'Comprehensive digital marketing strategies to reach target audience and effectively grow product sales.'
+      : 'Strategi pemasaran digital menyeluruh untuk menjangkau target audiens dan meningkatkan penjualan produk secara efektif.';
+  }
+  if (titleLower.includes('branding') || titleLower.includes('graphic')) {
+    return isEn
+      ? 'Professional visual identity and brand element design to build a strong, distinct brand image.'
+      : 'Perancangan identitas visual dan elemen brand profesional untuk membangun citra bisnis yang kuat dan berkarakter.';
+  }
+  if (titleLower.includes('ui') || titleLower.includes('ux')) {
+    return isEn
+      ? 'Intuitive, aesthetic, and user-friendly interface and experience design for web and mobile applications.'
+      : 'Desain antarmuka dan pengalaman pengguna yang intuitif, estetis, serta ramah pengguna untuk aplikasi dan web.';
+  }
+  if (titleLower.includes('web') && titleLower.includes('dev')) {
+    return isEn
+      ? 'Fast, responsive, and secure web development tailored to your business from company profiles to custom web apps.'
+      : 'Pengembangan website cepat, responsif, dan aman sesuai kebutuhan bisnis dari company profile hingga web app khusus.';
+  }
+  if (titleLower.includes('app') && titleLower.includes('dev')) {
+    return isEn
+      ? 'Stable, high-performance iOS and Android mobile app development ready for store deployment.'
+      : 'Pengembangan aplikasi mobile iOS dan Android yang stabil, performa tinggi, dan siap rilis di app store.';
+  }
+
+  // 3. Indiekraf Academy
+  if (titleLower.includes('activation') || titleLower.includes('aktivasi')) {
+    return isEn
+      ? 'Organization of creative events, workshops, competitions, festivals, & regional/national exhibitions.'
+      : 'Penyelenggaraan event kreatif, workshop, kompetisi, festival, & pameran berskala regional dan nasional.';
+  }
+  if (titleLower.includes('in house') || titleLower.includes('in-house')) {
+    return isEn
+      ? 'Customized corporate training and internal competency development programs aligned to business transformation.'
+      : 'Program pelatihan dan pembinaan kompetensi internal perusahaan yang disesuaikan dengan kebutuhan transformasi bisnis.';
+  }
+  if (titleLower.includes('praktisi') || titleLower.includes('teaching') || titleLower.includes('mengajar')) {
+    return isEn
+      ? 'Guest lectures, mentoring sessions, and expert practitioner masterclasses directly for educational institutions.'
+      : 'Sesi kuliah tamu, mentorship, dan kelas berbagi bersama praktisi ahli industri kreatif secara langsung ke institusi.';
+  }
+  if (titleLower.includes('tour')) {
+    return isEn
+      ? 'Educational tours directly to major creative hubs, agency studios, and digital research centers.'
+      : 'Kunjungan edukatif terarah langsung ke sentra industri, studio agensi kreatif, dan digital hub penunjang riset.';
+  }
+  if (titleLower.includes('intern') || titleLower.includes('magang')) {
+    return isEn
+      ? 'Structured certified apprenticeship programs for students, academics, and vocational educators.'
+      : 'Program magang industri intensif bersertifikat untuk siswa, mahasiswa, dan guru pembimbing vokasi.';
+  }
+  if (titleLower.includes('bootcamp') || titleLower.includes('mentorship')) {
+    return isEn
+      ? 'Intensive mentoring and skill acceleration bootcamps with experienced practitioners for workforce readiness.'
+      : 'Pendampingan intensif dan kelas akselerasi keterampilan bersama praktisi berpengalaman untuk mencetak SDM siap kerja.';
+  }
+  if (titleLower.includes('bnsp') || titleLower.includes('sertifikasi')) {
+    return isEn
+      ? 'Professional competency preparation and official coordination for national BNSP certification.'
+      : 'Pembekalan materi kompetensi profesi dan fasilitasi uji kompetensi bersertifikat nasional BNSP.';
+  }
+
+  // 4. Indiekraf Insight Center
+  if (titleLower.includes('riset produk') || titleLower.includes('product') || titleLower.includes('digital research')) {
+    return isEn
+      ? 'Market segmentation research, user behavior analysis, business feasibility studies, & digital product blueprinting.'
+      : 'Analisis segmentasi pasar mendalam, pemetaan riset pengguna sasaran, uji kelayakan bisnis, & blueprint produk digital.';
+  }
+  if (titleLower.includes('kebijakan') || titleLower.includes('policy')) {
+    return isEn
+      ? 'Academic policy writing, mapping industry impact assessments, and formulating research for government and institutions.'
+      : 'Penyusunan naskah akademik kebijakan, pemetaan kajian dampak industri, dan perumusan riset berbasis data untuk pemerintah.';
+  }
+  if (titleLower.includes('komunitas') || titleLower.includes('community')) {
+    return isEn
+      ? 'Structural network studies, organizing local community collaborations, & formulating frameworks for ecosystem growth.'
+      : 'Pemetaan jejaring struktural, pengorganisasian kolaborasi komunitas lokal, & perumusan framework pertumbuhan sektor.';
+  }
+  if (titleLower.includes('kota') || titleLower.includes('city')) {
+    return isEn
+      ? 'Roadmap development for local creative cities, analyzing local development potential, and regional certification assistance.'
+      : 'Konsultasi roadmap kota kreatif daerah, analisis indeks pengembangan lokal, serta pendampingan proses sertifikasi wilayah.';
+  }
+
+  // Fallback default
+  return isEn
+    ? `Tailored ${cardTitle} solutions to support your creative & business growth.`
+    : `Layanan ${cardTitle} profesional yang dirancang khusus untuk mendukung pertumbuhan bisnis dan ekosistem kreatif Anda.`;
+};
+
 export default function ServicesPage({
   onBackToHome,
   onScrollToContact,
@@ -536,6 +649,10 @@ export default function ServicesPage({
         {
           title: "Digital Marketing",
           icon: <TrendingUp className="w-5 h-5" />,
+          description:
+            language === "id"
+              ? "Strategi pemasaran digital menyeluruh untuk menjangkau target audiens dan meningkatkan penjualan produk secara efektif."
+              : "Comprehensive digital marketing strategies to reach target audience and effectively grow product sales.",
           list: [
             "Social Media Management",
             "Content Creation & SEO",
@@ -545,11 +662,19 @@ export default function ServicesPage({
         {
           title: "Branding & Graphic Design",
           icon: <Palette className="w-5 h-5" />,
+          description:
+            language === "id"
+              ? "Perancangan identitas visual dan elemen brand profesional untuk membangun citra bisnis yang kuat dan berkarakter."
+              : "Professional visual identity and brand element design to build a strong, distinct brand image.",
           list: ["Brand Identity", "Key Visual Design", "Packaging & Label"],
         },
         {
           title: "UI/UX Design",
           icon: <Layout className="w-5 h-5" />,
+          description:
+            language === "id"
+              ? "Desain antarmuka dan pengalaman pengguna yang intuitif, estetis, serta ramah pengguna untuk aplikasi dan web."
+              : "Intuitive, aesthetic, and user-friendly interface and experience design for web and mobile applications.",
           list: [
             "Website & Mobile App Design",
             "Dashboard Design",
@@ -559,6 +684,10 @@ export default function ServicesPage({
         {
           title: "Web Development",
           icon: <Globe className="w-5 h-5" />,
+          description:
+            language === "id"
+              ? "Pengembangan website cepat, responsif, dan aman sesuai kebutuhan bisnis dari company profile hingga web app khusus."
+              : "Fast, responsive, and secure web development tailored to your business from company profiles to custom web apps.",
           list: [
             "Company Profile",
             "E-Commerce Website",
@@ -568,6 +697,10 @@ export default function ServicesPage({
         {
           title: "Apps Development",
           icon: <Smartphone className="w-5 h-5" />,
+          description:
+            language === "id"
+              ? "Pengembangan aplikasi mobile iOS dan Android yang stabil, performa tinggi, dan siap rilis di app store."
+              : "Stable, high-performance iOS and Android mobile app development ready for store deployment.",
           list: ["Android Native", "iOS Native", "Hybrid Mobile Apps"],
         },
       ],
@@ -706,9 +839,9 @@ export default function ServicesPage({
         subtitle: 'LAYANAN INDIEKRAF',
         description: 'Portal media ekonomi dan industri kreatif terkemuka di Indonesia dengan jangkauan pembaca yang luas dan tertarget. Bantu brand Anda tampil di media kredibel.',
         cards: [
-          { title: 'Advertisement', description: 'Pemasangan banner strategis dan penempatan konten promosi di situs web utama Indiekraf.' },
-          { title: 'Media Placement', description: 'Publikasi artikel review, profil bisnis, dan press release terintegrasi di platform media kami.' },
-          { title: 'Press Release', description: 'Distribusi berita resmi perkembangan perusahaan, peluncuran produk baru, dan rilis pers ke publik.' }
+          { title: 'Advertisement', description: 'Pemasangan banner strategis dan penempatan konten promosi di situs web utama Indiekraf untuk memaksimalkan eksposur brand Anda.' },
+          { title: 'Media Placement', description: 'Publikasi artikel review, profil bisnis, dan press release terintegrasi di platform media Indiekraf untuk meningkatkan kredibilitas.' },
+          { title: 'Press Release', description: 'Distribusi berita resmi perkembangan perusahaan, peluncuran produk baru, dan pengumuman strategis ke jaringan media publik.' }
         ]
       },
       studio: {
@@ -717,11 +850,11 @@ export default function ServicesPage({
         subtitle: 'LAYANAN INDIEKRAF',
         description: 'Layanan kreatif lengkap berorientasi hasil untuk menyukseskan transformasi digital bisnis Anda, mulai dari pembentukan brand hingga pengembangan teknologi canggih.',
         cards: [
-          { title: 'Digital Marketing', list: ['Social Media Management', 'Content Creation & SEO', 'E-Commerce Handling'] },
-          { title: 'Branding & Graphic Design', list: ['Brand Identity', 'Key Visual Design', 'Packaging & Label'] },
-          { title: 'UI/UX Design', list: ['Website & Mobile App Design', 'Dashboard Design', 'UX Audit & Testing'] },
-          { title: 'Web Development', list: ['Company Profile', 'E-Commerce Website', 'Custom Web Application'] },
-          { title: 'Apps Development', list: ['Android Native', 'iOS Native', 'Hybrid Mobile Apps'] }
+          { title: 'Digital Marketing', description: 'Strategi pemasaran digital menyeluruh untuk menjangkau target audiens dan meningkatkan penjualan produk secara efektif.', list: ['Social Media Management', 'Content Creation & SEO', 'E-Commerce Handling'] },
+          { title: 'Branding & Graphic Design', description: 'Perancangan identitas visual dan elemen brand profesional untuk membangun citra bisnis yang kuat dan berkarakter.', list: ['Brand Identity', 'Key Visual Design', 'Packaging & Label'] },
+          { title: 'UI/UX Design', description: 'Desain antarmuka dan pengalaman pengguna yang intuitif, estetis, serta ramah pengguna untuk aplikasi dan web.', list: ['Website & Mobile App Design', 'Dashboard Design', 'UX Audit & Testing'] },
+          { title: 'Web Development', description: 'Pengembangan website cepat, responsif, dan aman sesuai kebutuhan bisnis dari company profile hingga web app khusus.', list: ['Company Profile', 'E-Commerce Website', 'Custom Web Application'] },
+          { title: 'Apps Development', description: 'Pengembangan aplikasi mobile iOS dan Android yang stabil, performa tinggi, dan siap rilis di app store.', list: ['Android Native', 'iOS Native', 'Hybrid Mobile Apps'] }
         ]
       },
       academy: {
@@ -730,12 +863,12 @@ export default function ServicesPage({
         subtitle: 'LAYANAN INDIEKRAF',
         description: 'Laboratorium akademik nonformal untuk mencetak talenta unggul industri kreatif Indonesia melalui kurikulum adaptif berbasis kebutuhan industri nyata.',
         cards: [
-          { title: 'Program Activation', description: 'Penyelenggaraan event kreatif, bazaar, kompetisi, festival, & pameran berskala regional dan nasional.' },
-          { title: 'In House Training', description: 'Penyusunan kurikulum pelatihan dan pembinaan customized sesuai target transformasi kompetensi internal perusahaan.' },
-          { title: 'Praktisi Mengajar', description: 'Sesi kuliah tamu, pendampingan, mentorship, & kelas pemateri ahli dari ekosistem kreatif langsung ke institusi.' },
-          { title: 'Creative Tour', description: 'Kunjungan edukatif terarah langsung ke sentra industri, studio agensi kreatif, dan digital hub penunjang riset mandiri.' },
-          { title: 'Internship Program', description: 'Fasilitasi program magang industri intensif bersertifikat untuk siswa, mahasiswa, dan guru pembimbing vokasi.' },
-          { title: 'Sertifikasi BNSP', description: 'Workshop persiapan, pembekalan materi kompetensi profesi, dan fasilitasi uji kompetensi bersertifikat BNSP.' }
+          { title: 'Program Activation', description: 'Penyelenggaraan event kreatif, workshop, kompetisi, festival, & pameran berskala regional dan nasional.' },
+          { title: 'In House Training', description: 'Program pelatihan dan pembinaan kompetensi internal perusahaan yang disesuaikan dengan kebutuhan transformasi bisnis.' },
+          { title: 'Praktisi Mengajar', description: 'Sesi kuliah tamu, mentorship, dan kelas berbagi bersama praktisi ahli industri kreatif secara langsung ke institusi.' },
+          { title: 'Creative Tour', description: 'Kunjungan edukatif terarah langsung ke sentra industri, studio agensi kreatif, dan digital hub penunjang riset.' },
+          { title: 'Internship Program', description: 'Program magang industri intensif bersertifikat untuk siswa, mahasiswa, dan guru pembimbing vokasi.' },
+          { title: 'Sertifikasi BNSP', description: 'Pembekalan materi kompetensi profesi dan fasilitasi uji kompetensi bersertifikat BNSP.' }
         ]
       },
       insight: {
@@ -759,9 +892,9 @@ export default function ServicesPage({
         subtitle: 'INDIEKRAF SERVICES',
         description: 'Leading creative economy & industry media portal in Indonesia with a wide and targeted readership. Help your brand gain high-level credibility and visibility.',
         cards: [
-          { title: 'Advertisement', description: 'Strategic banner placements and promotional contents on the main Indiekraf website.' },
-          { title: 'Media Placement', description: 'Publication of review articles, business profiles, and press releases integrated on our media platform.' },
-          { title: 'Press Release', description: 'Distribution of official company updates, new product launches, and press releases to the public.' }
+          { title: 'Advertisement', description: 'Strategic banner placement and promotional content positioning on the main Indiekraf website to maximize your brand exposure.' },
+          { title: 'Media Placement', description: 'Publication of review articles, business profiles, and press releases integrated on Indiekraf media platforms to boost credibility.' },
+          { title: 'Press Release', description: 'Distribution of official company updates, new product launches, and strategic press releases to public media networks.' }
         ]
       },
       studio: {
@@ -770,11 +903,11 @@ export default function ServicesPage({
         subtitle: 'INDIEKRAF SERVICES',
         description: 'Full creative result-oriented solutions designed to guide your business digital transformation journey, from brand strategy development to cutting-edge tech integration.',
         cards: [
-          { title: 'Digital Marketing', list: ['Social Media Management', 'Content Creation & SEO', 'E-Commerce Handling'] },
-          { title: 'Branding & Graphic Design', list: ['Brand Identity', 'Key Visual Design', 'Packaging & Label'] },
-          { title: 'UI/UX Design', list: ['Website & Mobile App Design', 'Dashboard Design', 'UX Audit & Testing'] },
-          { title: 'Web Development', list: ['Company Profile', 'E-Commerce Website', 'Custom Web Application'] },
-          { title: 'Apps Development', list: ['Android Native', 'iOS Native', 'Hybrid Mobile Apps'] }
+          { title: 'Digital Marketing', description: 'Comprehensive digital marketing strategies to reach target audience and effectively grow product sales.', list: ['Social Media Management', 'Content Creation & SEO', 'E-Commerce Handling'] },
+          { title: 'Branding & Graphic Design', description: 'Professional visual identity and brand element design to build a strong, distinct brand image.', list: ['Brand Identity', 'Key Visual Design', 'Packaging & Label'] },
+          { title: 'UI/UX Design', description: 'Intuitive, aesthetic, and user-friendly interface and experience design for web and mobile applications.', list: ['Website & Mobile App Design', 'Dashboard Design', 'UX Audit & Testing'] },
+          { title: 'Web Development', description: 'Fast, responsive, and secure web development tailored to your business from company profiles to custom web apps.', list: ['Company Profile', 'E-Commerce Website', 'Custom Web Application'] },
+          { title: 'Apps Development', description: 'Stable, high-performance iOS and Android mobile app development ready for store deployment.', list: ['Android Native', 'iOS Native', 'Hybrid Mobile Apps'] }
         ]
       },
       academy: {
@@ -783,11 +916,12 @@ export default function ServicesPage({
         subtitle: 'INDIEKRAF SERVICES',
         description: 'Nonformal academic laboratory designed to foster outstanding creative industry talents in Indonesia through industry-aligned, adaptive curriculums.',
         cards: [
-          { title: 'Program Activation', description: 'Collaborative creative workshops and community activations.' },
-          { title: 'In-house Training', description: 'Customized corporate training programs for team capability enhancement.' },
-          { title: 'Practitioner Teaching', description: 'Industry expert sharing sessions and hands-on masterclasses.' },
-          { title: 'Creative Tour', description: 'Industrial visits and ecosystem field exposure programs.' },
-          { title: 'BNSP Certification', description: 'Official national competency certification for creative professionals.' }
+          { title: 'Program Activation', description: 'Organization of creative events, workshops, competitions, festivals, & regional/national exhibitions.' },
+          { title: 'In House Training', description: 'Customized corporate training and internal competency development programs aligned to business transformation.' },
+          { title: 'Practitioner Teaching', description: 'Guest lectures, mentoring sessions, and expert practitioner masterclasses directly for educational institutions.' },
+          { title: 'Creative Tour', description: 'Educational tours directly to major creative hubs, agency studios, and digital research centers.' },
+          { title: 'Internship Program', description: 'Structured certified apprenticeship programs for students, academics, and vocational educators.' },
+          { title: 'BNSP Certification', description: 'Professional competency preparation and official coordination for national BNSP certification.' }
         ]
       },
       insight: {
@@ -796,10 +930,10 @@ export default function ServicesPage({
         subtitle: 'INDIEKRAF SERVICES',
         description: 'A strategic market intelligence center providing primary creative sector insights, enabling accurate digital transformation strategies and policy formations.',
         cards: [
-          { title: 'Product & Digital Research', description: 'Comprehensive market segmentation analysis, target user research mapping, feasibility analysis, & digital product blueprinting.' },
-          { title: 'Public Policy', description: 'Academic policy writing, mapping industry impact assessments, and formulating data-driven research for governments or key agencies.' },
-          { title: 'Community Development', description: 'Mapping structural networks, organizing local community collaborations, & formulating frameworks for sustainable sector growth.' },
-          { title: 'Creative City', description: 'Consulting roadmaps for local creative cities, analyzing local development indices, and assisting in regional certification processes.' }
+          { title: 'Product & Digital Research', description: 'Market segmentation research, user behavior analysis, business feasibility studies, & digital product blueprinting.' },
+          { title: 'Public Policy', description: 'Academic policy writing, mapping industry impact assessments, and formulating research for government and institutions.' },
+          { title: 'Community Development', description: 'Structural network studies, organizing local community collaborations, & formulating frameworks for ecosystem growth.' },
+          { title: 'Creative City', description: 'Roadmap development for local creative cities, analyzing local development potential, and regional certification assistance.' }
         ]
       }
     };
@@ -809,12 +943,22 @@ export default function ServicesPage({
         const parsed = JSON.parse(settings['services_pillars_list']);
         if (Array.isArray(parsed) && parsed.length > 0) {
           return parsed.map((p: any) => {
-            const pillarId = p.id || 'media';
+            const pillarId = (p.id && (defaultIdPillars[p.id] || defaultEnPillars[p.id])) 
+              ? p.id 
+              : (p.title ? (
+                  p.title.toLowerCase().includes('media') ? 'media' :
+                  p.title.toLowerCase().includes('studio') ? 'studio' :
+                  p.title.toLowerCase().includes('academy') || p.title.toLowerCase().includes('akademi') ? 'academy' :
+                  p.title.toLowerCase().includes('insight') || p.title.toLowerCase().includes('riset') ? 'insight' : 'media'
+                ) : 'media');
+
             const fallbackId = defaultIdPillars[pillarId] || defaultIdPillars['media'];
             const fallbackEn = defaultEnPillars[pillarId] || defaultEnPillars['media'];
 
             const descId = (p.description_id && p.description_id.trim() !== '') ? p.description_id : ((p.description && p.description.trim() !== '') ? p.description : fallbackId.description);
             const descEn = (p.description_en && p.description_en.trim() !== '') ? p.description_en : (fallbackEn.description || descId);
+
+            const cardsSource = (Array.isArray(p.cards) && p.cards.length > 0) ? p.cards : (isEn ? fallbackEn.cards : fallbackId.cards);
 
             return {
               id: pillarId,
@@ -831,20 +975,40 @@ export default function ServicesPage({
               shadowHover: `hover:shadow-${p.color}-500/5`,
               textAccent: `group-hover:text-${p.color}-600`,
               image_url: p.image_url || '/gambar.jpg',
-              cards: Array.isArray(p.cards) ? p.cards.map((c: any, cIdx: number) => {
-                const cardFbId = (fallbackId.cards && fallbackId.cards[cIdx]) || {};
-                const cardFbEn = (fallbackEn.cards && fallbackEn.cards[cIdx]) || {};
+              cards: cardsSource.map((c: any, cIdx: number) => {
+                const cardTitleId = c.title_id || c.title || '';
+                const cardTitleEn = c.title_en || c.title || cardTitleId;
 
-                const cardDescId = (c.description_id && c.description_id.trim() !== '') ? c.description_id : ((c.description && c.description.trim() !== '') ? c.description : '');
-                const cardDescEn = (c.description_en && c.description_en.trim() !== '') ? c.description_en : ((c.description && c.description.trim() !== '') ? c.description : '');
+                const foundFbCardId = (fallbackId.cards || []).find((fc: any) => 
+                  fc.title && cardTitleId && fc.title.toLowerCase().trim() === cardTitleId.toLowerCase().trim()
+                ) || (fallbackId.cards && fallbackId.cards[cIdx]) || {};
+
+                const foundFbCardEn = (fallbackEn.cards || []).find((fc: any) => 
+                  fc.title && cardTitleEn && fc.title.toLowerCase().trim() === cardTitleEn.toLowerCase().trim()
+                ) || (fallbackEn.cards && fallbackEn.cards[cIdx]) || {};
+
+                const finalTitleId = cardTitleId || foundFbCardId.title || `Layanan ${cIdx + 1}`;
+                const finalTitleEn = cardTitleEn || foundFbCardEn.title || finalTitleId;
+
+                const cardDescId = (c.description_id && c.description_id.trim() !== '') 
+                  ? c.description_id 
+                  : ((c.description && c.description.trim() !== '') 
+                    ? c.description 
+                    : (foundFbCardId.description || resolveCardDescription(finalTitleId, false)));
+
+                const cardDescEn = (c.description_en && c.description_en.trim() !== '') 
+                  ? c.description_en 
+                  : ((c.description && c.description.trim() !== '') 
+                    ? c.description 
+                    : (foundFbCardEn.description || resolveCardDescription(finalTitleEn, true)));
 
                 return {
-                  title: isEn ? (c.title_en || cardFbEn.title || c.title) : (c.title_id || c.title || cardFbId.title),
-                  title_en: c.title_en || cardFbEn.title || c.title,
+                  title: isEn ? finalTitleEn : finalTitleId,
+                  title_en: finalTitleEn,
                   description: isEn ? cardDescEn : cardDescId,
-                  list: Array.isArray(c.list) ? c.list : (isEn ? cardFbEn.list : (cardFbId.list || undefined))
+                  list: Array.isArray(c.list) ? c.list : (isEn ? foundFbCardEn.list : (foundFbCardId.list || undefined))
                 };
-              }) : (isEn ? fallbackEn.cards : fallbackId.cards)
+              })
             };
           });
         }
@@ -896,10 +1060,16 @@ export default function ServicesPage({
             {floatingIcons.map(({ src, alt, className }, index) => (
               <motion.div
                 key={index}
-                animate={{
+                animate={index === 1 ? {
+                  y: [0, -20, 0],
+                  rotateX: [0, -10, 0],
+                  rotateY: [0, -15, 0],
+                  rotateZ: [0, -8, 0],
+                } : {
                   y: [0, -20, 0],
                   rotateX: [0, 10, 0],
                   rotateY: [0, 15, 0],
+                  rotateZ: [0, 5, 0],
                 }}
                 transition={{
                   duration: 5,
@@ -932,7 +1102,7 @@ export default function ServicesPage({
           {/* Pill Badge */}
           <motion.div 
             variants={cardEntrance}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-[10px] text-[10px] font-bold tracking-widest bg-blue-50 text-[#0A2472] border border-blue-100 mb-8"
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase bg-blue-50 text-[#0A2472] border border-blue-100 mb-8"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-[#0A2472] animate-pulse" />
             <span>{currentT.badge}</span>

@@ -211,6 +211,9 @@ export const ContactPage: React.FC = () => {
     ? (settings['contact_hero_subtitle_en'] || current.subtitle)
     : (settings['contact_hero_subtitle_id'] || settings['contact_hero_subtitle'] || current.subtitle);
 
+  const contactIconLeft = settings['contact_hero_image_left'] || settings['contact_icon_left'] || settings['contact_hero_icon_left'] || '/icon-kiri.png';
+  const contactIconRight = settings['contact_hero_image_right'] || settings['contact_icon_right'] || settings['contact_hero_icon_right'] || '/icon-kanan.png';
+
   const repLabel = isEn ? (settings['contact_rep_label_en'] || "REPRESENTATIVE HUB") : (settings['contact_rep_label_id'] || "REPRESENTATIVE HUB");
   const repTitle = isEn ? (settings['contact_rep_title_en'] || current.repTitle) : (settings['contact_rep_title_id'] || current.repTitle);
   const repSubtitle = isEn ? (settings['contact_rep_subtitle_en'] || current.repSubtitle) : (settings['contact_rep_subtitle_id'] || current.repSubtitle);
@@ -268,15 +271,21 @@ export const ContactPage: React.FC = () => {
         {/* Floating Icons */}
         <div className="absolute inset-0 z-10 pointer-events-none hidden md:block" style={{ perspective: '1000px' }}>
           {[
-            { src: '/icon-kiri.png', alt: 'Icon Kiri', className: 'top-[35%] left-[5%] lg:left-[10%]' },
-            { src: '/icon-kanan.png', alt: 'Icon Kanan', className: 'top-[30%] right-[5%] lg:right-[10%]' }
+            { src: contactIconLeft, alt: 'Icon Kiri', className: 'top-[35%] left-[5%] lg:left-[10%]' },
+            { src: contactIconRight, alt: 'Icon Kanan', className: 'top-[30%] right-[5%] lg:right-[10%]' }
           ].map(({ src, alt, className }, index) => (
             <motion.div
               key={index}
-              animate={{
+              animate={index === 1 ? {
+                y: [0, -20, 0],
+                rotateX: [0, -10, 0],
+                rotateY: [0, -15, 0],
+                rotateZ: [0, -8, 0],
+              } : {
                 y: [0, -20, 0],
                 rotateX: [0, 10, 0],
                 rotateY: [0, 15, 0],
+                rotateZ: [0, 5, 0],
               }}
               transition={{
                 duration: 5,

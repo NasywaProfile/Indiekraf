@@ -14,12 +14,20 @@ class AdminUser extends Authenticatable
 
     protected $fillable = [
         'username',
+        'email',
         'password_hash',
         'name',
+        'reset_token',
+        'reset_token_expires_at',
     ];
 
     protected $hidden = [
         'password_hash',
+        'reset_token',
+    ];
+
+    protected $casts = [
+        'reset_token_expires_at' => 'datetime',
     ];
 
     public function getAuthPassword()

@@ -5,6 +5,119 @@ import { useToast } from '../context/ToastContext';
 
 const COLOR_THEMES = ['blue', 'purple', 'green', 'orange'];
 
+const resolveCardDescription = (cardTitle: string, isEn: boolean = false): string => {
+  if (!cardTitle) return '';
+  const titleLower = cardTitle.toLowerCase().trim();
+
+  // 1. Indiekraf Media
+  if (titleLower.includes('adver') || titleLower.includes('iklan')) {
+    return isEn
+      ? 'Strategic banner placement and promotional content positioning on the main Indiekraf website to maximize your brand exposure.'
+      : 'Pemasangan banner strategis dan penempatan konten promosi di situs web utama Indiekraf untuk memaksimalkan eksposur brand Anda.';
+  }
+  if (titleLower.includes('placement') || titleLower.includes('penempatan')) {
+    return isEn
+      ? 'Publication of review articles, business profiles, and press releases integrated on Indiekraf media platforms to boost credibility.'
+      : 'Publikasi artikel review, profil bisnis, dan press release terintegrasi di platform media Indiekraf untuk meningkatkan kredibilitas.';
+  }
+  if (titleLower.includes('press') || titleLower.includes('rilis')) {
+    return isEn
+      ? 'Distribution of official company updates, new product launches, and strategic press releases to public media networks.'
+      : 'Distribusi berita resmi perkembangan perusahaan, peluncuran produk baru, dan pengumuman strategis ke jaringan media publik.';
+  }
+
+  // 2. Indiekraf Studio
+  if (titleLower.includes('digital marketing') || titleLower.includes('pemasaran digital')) {
+    return isEn
+      ? 'Comprehensive digital marketing strategies to reach target audience and effectively grow product sales.'
+      : 'Strategi pemasaran digital menyeluruh untuk menjangkau target audiens dan meningkatkan penjualan produk secara efektif.';
+  }
+  if (titleLower.includes('branding') || titleLower.includes('graphic')) {
+    return isEn
+      ? 'Professional visual identity and brand element design to build a strong, distinct brand image.'
+      : 'Perancangan identitas visual dan elemen brand profesional untuk membangun citra bisnis yang kuat dan berkarakter.';
+  }
+  if (titleLower.includes('ui') || titleLower.includes('ux')) {
+    return isEn
+      ? 'Intuitive, aesthetic, and user-friendly interface and experience design for web and mobile applications.'
+      : 'Desain antarmuka dan pengalaman pengguna yang intuitif, estetis, serta ramah pengguna untuk aplikasi dan web.';
+  }
+  if (titleLower.includes('web') && titleLower.includes('dev')) {
+    return isEn
+      ? 'Fast, responsive, and secure web development tailored to your business from company profiles to custom web apps.'
+      : 'Pengembangan website cepat, responsif, dan aman sesuai kebutuhan bisnis dari company profile hingga web app khusus.';
+  }
+  if (titleLower.includes('app') && titleLower.includes('dev')) {
+    return isEn
+      ? 'Stable, high-performance iOS and Android mobile app development ready for store deployment.'
+      : 'Pengembangan aplikasi mobile iOS dan Android yang stabil, performa tinggi, dan siap rilis di app store.';
+  }
+
+  // 3. Indiekraf Academy
+  if (titleLower.includes('activation') || titleLower.includes('aktivasi')) {
+    return isEn
+      ? 'Organization of creative events, workshops, competitions, festivals, & regional/national exhibitions.'
+      : 'Penyelenggaraan event kreatif, workshop, kompetisi, festival, & pameran berskala regional dan nasional.';
+  }
+  if (titleLower.includes('in house') || titleLower.includes('in-house')) {
+    return isEn
+      ? 'Customized corporate training and internal competency development programs aligned to business transformation.'
+      : 'Program pelatihan dan pembinaan kompetensi internal perusahaan yang disesuaikan dengan kebutuhan transformasi bisnis.';
+  }
+  if (titleLower.includes('praktisi') || titleLower.includes('teaching') || titleLower.includes('mengajar')) {
+    return isEn
+      ? 'Guest lectures, mentoring sessions, and expert practitioner masterclasses directly for educational institutions.'
+      : 'Sesi kuliah tamu, mentorship, dan kelas berbagi bersama praktisi ahli industri kreatif secara langsung ke institusi.';
+  }
+  if (titleLower.includes('tour')) {
+    return isEn
+      ? 'Educational tours directly to major creative hubs, agency studios, and digital research centers.'
+      : 'Kunjungan edukatif terarah langsung ke sentra industri, studio agensi kreatif, dan digital hub penunjang riset.';
+  }
+  if (titleLower.includes('intern') || titleLower.includes('magang')) {
+    return isEn
+      ? 'Structured certified apprenticeship programs for students, academics, and vocational educators.'
+      : 'Program magang industri intensif bersertifikat untuk siswa, mahasiswa, dan guru pembimbing vokasi.';
+  }
+  if (titleLower.includes('bootcamp') || titleLower.includes('mentorship')) {
+    return isEn
+      ? 'Intensive mentoring and skill acceleration bootcamps with experienced practitioners for workforce readiness.'
+      : 'Pendampingan intensif dan kelas akselerasi keterampilan bersama praktisi berpengalaman untuk mencetak SDM siap kerja.';
+  }
+  if (titleLower.includes('bnsp') || titleLower.includes('sertifikasi')) {
+    return isEn
+      ? 'Professional competency preparation and official coordination for national BNSP certification.'
+      : 'Pembekalan materi kompetensi profesi dan fasilitasi uji kompetensi bersertifikat nasional BNSP.';
+  }
+
+  // 4. Indiekraf Insight Center
+  if (titleLower.includes('riset produk') || titleLower.includes('product') || titleLower.includes('digital research')) {
+    return isEn
+      ? 'Market segmentation research, user behavior analysis, business feasibility studies, & digital product blueprinting.'
+      : 'Analisis segmentasi pasar mendalam, pemetaan riset pengguna sasaran, uji kelayakan bisnis, & blueprint produk digital.';
+  }
+  if (titleLower.includes('kebijakan') || titleLower.includes('policy')) {
+    return isEn
+      ? 'Academic policy writing, mapping industry impact assessments, and formulating research for government and institutions.'
+      : 'Penyusunan naskah akademik kebijakan, pemetaan kajian dampak industri, dan perumusan riset berbasis data untuk pemerintah.';
+  }
+  if (titleLower.includes('komunitas') || titleLower.includes('community')) {
+    return isEn
+      ? 'Structural network studies, organizing local community collaborations, & formulating frameworks for ecosystem growth.'
+      : 'Pemetaan jejaring struktural, pengorganisasian kolaborasi komunitas lokal, & perumusan framework pertumbuhan sektor.';
+  }
+  if (titleLower.includes('kota') || titleLower.includes('city')) {
+    return isEn
+      ? 'Roadmap development for local creative cities, analyzing local development potential, and regional certification assistance.'
+      : 'Konsultasi roadmap kota kreatif daerah, analisis indeks pengembangan lokal, serta pendampingan proses sertifikasi wilayah.';
+  }
+
+  // Fallback default
+  return isEn
+    ? `Tailored ${cardTitle} solutions to support your creative & business growth.`
+    : `Layanan ${cardTitle} profesional yang dirancang khusus untuk mendukung pertumbuhan bisnis dan ekosistem kreatif Anda.`;
+};
+
 export default function ServicesManager() {
   const { toast, confirmDialog } = useToast();
     const [isLoading, setIsLoading] = useState(true);
@@ -66,6 +179,165 @@ export default function ServicesManager() {
   };
 
   
+const DEFAULT_PILLARS = [
+  {
+    id: 'media',
+    title: 'Indiekraf Media',
+    tagline_id: 'PUBLISHING UNTUK KREDIBILITAS BRAND',
+    tagline_en: 'PUBLISHING FOR BRAND CREDIBILITY',
+    icon: 'Newspaper',
+    color: 'blue',
+    description_id: 'Portal media ekonomi & industri kreatif terdepan di Indonesia dengan pembaca luas dan tertarget.',
+    description_en: 'Leading creative economy & industry media portal in Indonesia with a wide and targeted readership.',
+    cards: [
+      {
+        title: 'Iklan',
+        title_en: 'Advertisement',
+        description_id: 'Pemasangan banner strategis dan penempatan konten promosi di situs web utama Indiekraf untuk memaksimalkan eksposur brand Anda.',
+        description_en: 'Strategic banner placement and promotional content positioning on the main Indiekraf website to maximize your brand exposure.'
+      },
+      {
+        title: 'Penempatan Media',
+        title_en: 'Media Placement',
+        description_id: 'Publikasi artikel review, profil bisnis, dan press release terintegrasi di platform media Indiekraf untuk meningkatkan kredibilitas.',
+        description_en: 'Publication of review articles, business profiles, and press releases integrated on Indiekraf media platforms to boost credibility.'
+      },
+      {
+        title: 'Siaran Pers',
+        title_en: 'Press Release',
+        description_id: 'Distribusi berita resmi perkembangan perusahaan, peluncuran produk baru, dan pengumuman strategis ke jaringan media publik.',
+        description_en: 'Distribution of official company updates, new product launches, and strategic press releases to public media networks.'
+      }
+    ]
+  },
+  {
+    id: 'studio',
+    title: 'Indiekraf Studio',
+    tagline_id: 'CREATIVE AGENCY BERBASIS PROYEK',
+    tagline_en: 'PROJECT-BASED CREATIVE AGENCY',
+    icon: 'Layers',
+    color: 'purple',
+    description_id: 'Solusi kreatif menyeluruh berorientasi hasil yang dirancang untuk mengawal perjalanan transformasi digital bisnis Anda.',
+    description_en: 'Full creative result-oriented solutions designed to guide your business digital transformation journey.',
+    cards: [
+      {
+        title: 'Digital Marketing',
+        title_en: 'Digital Marketing',
+        description_id: 'Strategi pemasaran digital menyeluruh untuk menjangkau target audiens dan meningkatkan penjualan produk secara efektif.',
+        description_en: 'Comprehensive digital marketing strategies to reach target audience and effectively grow product sales.'
+      },
+      {
+        title: 'Branding & Graphic Design',
+        title_en: 'Branding & Graphic Design',
+        description_id: 'Perancangan identitas visual dan elemen brand profesional untuk membangun citra bisnis yang kuat dan berkarakter.',
+        description_en: 'Professional visual identity and brand element design to build a strong, distinct brand image.'
+      },
+      {
+        title: 'UI/UX Design',
+        title_en: 'UI/UX Design',
+        description_id: 'Desain antarmuka dan pengalaman pengguna yang intuitif, estetis, serta ramah pengguna untuk aplikasi dan web.',
+        description_en: 'Intuitive, aesthetic, and user-friendly interface and experience design for web and mobile applications.'
+      },
+      {
+        title: 'Web Development',
+        title_en: 'Web Development',
+        description_id: 'Pengembangan website cepat, responsif, dan aman sesuai kebutuhan bisnis dari company profile hingga web app khusus.',
+        description_en: 'Fast, responsive, and secure web development tailored to your business from company profiles to custom web apps.'
+      },
+      {
+        title: 'Apps Development',
+        title_en: 'Apps Development',
+        description_id: 'Pengembangan aplikasi mobile iOS dan Android yang stabil, performa tinggi, dan siap rilis di app store.',
+        description_en: 'Stable, high-performance iOS and Android mobile app development ready for store deployment.'
+      }
+    ]
+  },
+  {
+    id: 'academy',
+    title: 'Indiekraf Academy',
+    tagline_id: 'AKADEMI KREATIF UNTUK SDM UNGGUL',
+    tagline_en: 'CREATIVE ACADEMY FOR EXCELLENT TALENT',
+    icon: 'GraduationCap',
+    color: 'green',
+    description_id: 'Laboratorium akademik nonformal untuk mencetak talenta unggul industri kreatif Indonesia melalui kurikulum adaptif.',
+    description_en: 'Nonformal academic laboratory designed to foster outstanding creative industry talents in Indonesia.',
+    cards: [
+      {
+        title: 'Program Activation',
+        title_en: 'Program Activation',
+        description_id: 'Penyelenggaraan event kreatif, workshop, kompetisi, festival, & pameran berskala regional dan nasional.',
+        description_en: 'Organization of creative events, workshops, competitions, festivals, & regional/national exhibitions.'
+      },
+      {
+        title: 'In House Training',
+        title_en: 'In House Training',
+        description_id: 'Program pelatihan dan pembinaan kompetensi internal perusahaan yang disesuaikan dengan kebutuhan transformasi bisnis.',
+        description_en: 'Customized corporate training and internal competency development programs aligned to business transformation.'
+      },
+      {
+        title: 'Praktisi Mengajar',
+        title_en: 'Practitioner Teaching',
+        description_id: 'Sesi kuliah tamu, mentorship, dan kelas berbagi bersama praktisi ahli industri kreatif secara langsung ke institusi.',
+        description_en: 'Guest lectures, mentoring sessions, and expert practitioner masterclasses directly for educational institutions.'
+      },
+      {
+        title: 'Creative Tour',
+        title_en: 'Creative Tour',
+        description_id: 'Kunjungan edukatif terarah langsung ke sentra industri, studio agensi kreatif, dan digital hub penunjang riset.',
+        description_en: 'Educational tours directly to major creative hubs, agency studios, and digital research centers.'
+      },
+      {
+        title: 'Internship Program',
+        title_en: 'Internship Program',
+        description_id: 'Program magang industri intensif bersertifikat untuk siswa, mahasiswa, dan guru pembimbing vokasi.',
+        description_en: 'Structured certified apprenticeship programs for students, academics, and vocational educators.'
+      },
+      {
+        title: 'Sertifikasi BNSP',
+        title_en: 'BNSP Certification',
+        description_id: 'Pembekalan materi kompetensi profesi dan fasilitasi uji kompetensi bersertifikat nasional BNSP.',
+        description_en: 'Professional competency preparation and official coordination for national BNSP certification.'
+      }
+    ]
+  },
+  {
+    id: 'insight',
+    title: 'Indiekraf Insight Center',
+    tagline_id: 'RISET INDUSTRI KREATIF BERBASIS DATA',
+    tagline_en: 'DATA-DRIVEN CREATIVE INDUSTRY RESEARCH',
+    icon: 'BarChart2',
+    color: 'orange',
+    description_id: 'Pusat riset strategis penyedia data primer komprehensif ekonomi kreatif dan pariwisata guna penyusunan strategi bisnis dan kebijakan publik.',
+    description_en: 'A strategic market intelligence center providing primary creative sector insights, enabling accurate digital transformation strategies and policy formations.',
+    cards: [
+      {
+        title: 'Riset Produk & Digital',
+        title_en: 'Product & Digital Research',
+        description_id: 'Analisis segmentasi pasar mendalam, pemetaan riset pengguna sasaran, uji kelayakan bisnis, & blueprint produk digital.',
+        description_en: 'Market segmentation research, user behavior analysis, business feasibility studies, & digital product blueprinting.'
+      },
+      {
+        title: 'Kebijakan Publik',
+        title_en: 'Public Policy',
+        description_id: 'Penyusunan naskah akademik kebijakan, pemetaan kajian dampak industri, dan perumusan riset berbasis data untuk pemerintah.',
+        description_en: 'Academic policy writing, mapping industry impact assessments, and formulating research for government and institutions.'
+      },
+      {
+        title: 'Pengembangan Komunitas',
+        title_en: 'Community Development',
+        description_id: 'Pemetaan jejaring struktural, pengorganisasian kolaborasi komunitas lokal, & perumusan framework pertumbuhan sektor.',
+        description_en: 'Structural network studies, organizing local community collaborations, & formulating frameworks for ecosystem growth.'
+      },
+      {
+        title: 'Kota Kreatif',
+        title_en: 'Creative City',
+        description_id: 'Konsultasi roadmap kota kreatif daerah, analisis indeks pengembangan lokal, serta pendampingan proses sertifikasi wilayah.',
+        description_en: 'Roadmap development for local creative cities, analyzing local development potential, and regional certification assistance.'
+      }
+    ]
+  }
+];
+
   // Pillar Modal CRUD
   const [isPillarModalOpen, setIsPillarModalOpen] = useState(false);
   const [editingPillarIndex, setEditingPillarIndex] = useState<number | null>(null);
@@ -75,10 +347,10 @@ export default function ServicesManager() {
     if (settings['services_pillars_list']) {
       try {
         const parsed = JSON.parse(settings['services_pillars_list']);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       } catch (e) {}
     }
-    return [];
+    return DEFAULT_PILLARS;
   };
 
   const handleOpenPillarModal = (idx?: number) => {
@@ -113,6 +385,18 @@ export default function ServicesManager() {
     }
     handleChangeSetting('services_pillars_list', JSON.stringify(pillars));
     setIsPillarModalOpen(false);
+  };
+
+  const handleResetDefaultPillars = () => {
+    confirmDialog({
+      title: 'Muat Default Pilar & Sub-Cards',
+      message: 'Apakah Anda yakin ingin memuat ulang 4 pilar standar (Indiekraf Media, Studio, Academy, Insight Center) beserta seluruh sub-cards & deskripsinya?',
+      confirmText: 'Ya, Muat Default',
+      onConfirm: () => {
+        handleChangeSetting('services_pillars_list', JSON.stringify(DEFAULT_PILLARS));
+        toast.success('Default 4 pilar & sub-cards berhasil dimuat! Klik Simpan Perubahan untuk mengaktifkan.');
+      }
+    });
   };
 
   const handleDeletePillar = (idx: number) => {
@@ -513,13 +797,22 @@ export default function ServicesManager() {
               <span className="text-sm font-bold text-[#0A2472]">Daftar Pilar Layanan Utama</span>
               <p className="text-xs text-slate-500 mt-0.5">Pilar layanan aktif yang ditampilkan langsung di Beranda & Halaman Layanan.</p>
             </div>
-            <button
-              type="button"
-              onClick={() => handleOpenPillarModal()}
-              className="flex items-center justify-center gap-2 px-4 py-2 bg-[#0A2472] text-white text-xs font-bold rounded-xl hover:bg-[#071d5a] transition-all shadow-md active:scale-95 cursor-pointer shrink-0"
-            >
-              <Plus className="w-4 h-4" /> Tambah Pilar
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleResetDefaultPillars}
+                className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold rounded-xl transition-all active:scale-95 cursor-pointer"
+              >
+                Muat Default 4 Pilar Lengkap
+              </button>
+              <button
+                type="button"
+                onClick={() => handleOpenPillarModal()}
+                className="flex items-center justify-center gap-2 px-4 py-2 bg-[#0A2472] text-white text-xs font-bold rounded-xl hover:bg-[#071d5a] transition-all shadow-md active:scale-95 cursor-pointer"
+              >
+                <Plus className="w-4 h-4" /> Tambah Pilar
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4">
@@ -682,12 +975,35 @@ export default function ServicesManager() {
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Deskripsi (ID)</label>
-                          <textarea rows={2} value={card.description_id || ''} onChange={e => updateCardInPillar(cIdx, 'description_id', e.target.value)} className="w-full px-2 py-1.5 border rounded-lg text-xs" />
+                          <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Deskripsi Card (ID)</label>
+                          <textarea
+                            rows={2}
+                            value={card.description_id !== undefined && card.description_id !== '' 
+                              ? card.description_id 
+                              : (card.description && card.description !== '' 
+                                ? card.description 
+                                : resolveCardDescription(card.title_id || card.title || '', false))}
+                            onChange={e => {
+                              updateCardInPillar(cIdx, 'description_id', e.target.value);
+                              updateCardInPillar(cIdx, 'description', e.target.value);
+                            }}
+                            className="w-full px-2.5 py-2 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-blue-100 bg-white"
+                            placeholder="Deskripsi ringkas yang sesuai dengan judul card..."
+                          />
                         </div>
                         <div>
-                          <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Deskripsi (EN)</label>
-                          <textarea rows={2} value={card.description_en || ''} onChange={e => updateCardInPillar(cIdx, 'description_en', e.target.value)} className="w-full px-2 py-1.5 border rounded-lg text-xs" />
+                          <label className="block text-[9px] font-bold text-slate-500 uppercase mb-1">Deskripsi Card (EN)</label>
+                          <textarea
+                            rows={2}
+                            value={card.description_en !== undefined && card.description_en !== '' 
+                              ? card.description_en 
+                              : (card.description && card.description !== '' 
+                                ? card.description 
+                                : resolveCardDescription(card.title_en || card.title || '', true))}
+                            onChange={e => updateCardInPillar(cIdx, 'description_en', e.target.value)}
+                            className="w-full px-2.5 py-2 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-blue-100 bg-white"
+                            placeholder="Short description matching the card title in English..."
+                          />
                         </div>
                       </div>
                     </div>

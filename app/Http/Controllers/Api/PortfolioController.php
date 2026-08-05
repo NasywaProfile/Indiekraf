@@ -56,6 +56,8 @@ class PortfolioController extends Controller
         $data['btn_text_id'] = $data['btn_text_id'] ?? '';
         $data['btn_text_en'] = $data['btn_text_en'] ?? '';
         $data['link_url'] = $data['link_url'] ?? '';
+        $data['action_type'] = (isset($data['action_type']) && in_array($data['action_type'], ['link', 'popup'])) ? $data['action_type'] : 'link';
+        $data['popup_image_url'] = $data['popup_image_url'] ?? ($data['image_url'] ?? '');
         $data['sort_order'] = (int)($data['sort_order'] ?? 0);
         $data['is_active'] = isset($data['is_active']) ? (int)$data['is_active'] : 1;
 
