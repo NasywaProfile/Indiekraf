@@ -1,9 +1,10 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
+import SiteLink from './SiteLink';
 import { useLanguage } from '../context/LanguageContext';
 import FeaturedPillars from './FeaturedPillars';
+import { HeroHeading } from './PageHeader';
 
 interface HeroProps {
   onScrollTo: (id: string) => void;
@@ -152,8 +153,26 @@ const BulbGearIcon = () => (
   </svg>
 );
 
+// Ikon empat layanan di kiri-kanan judul: Insight dan Media di kiri, Academy dan Studio di kanan.
+const HERO_SIDES = [
+  {
+    name: 'left',
+    icons: [
+      { key: 'insight', path: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
+      { key: 'media', path: 'M3 11v3l11 4V6L3 10zM14 8c3 0 5 1.600 5 4s-2 4-5 4M6 15l1 5h3l-1-4' },
+    ],
+  },
+  {
+    name: 'right',
+    icons: [
+      { key: 'academy', path: 'M12 4 2 9l10 5 10-5zM6 11v5c3 3 9 3 12 0v-5M22 9v6' },
+      { key: 'studio', path: 'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4' },
+    ],
+  },
+] as const;
+
 export default function Hero({ onScrollTo }: HeroProps) {
-  const { style, accent } = useTheme();
+  const { style } = useTheme();
   const { t, language, settings } = useLanguage();
 
   const heroBadge = language === 'id'
@@ -176,67 +195,11 @@ export default function Hero({ onScrollTo }: HeroProps) {
     ? (settings['hero_cta_secondary_id'] || settings['hero_cta_secondary'] || t('hero.btnSecondary'))
     : (settings['hero_cta_secondary_en'] || 'About Us');
 
-  // Floating custom icons configuration (positioned safely on sides, hidden on mobile)
-  const floatingIcons = [
-    { src: settings['hero_icon_left'] || settings['hero.icon_left'] || '/icon-kiri.png', alt: 'Icon Kiri (Roket)', className: 'top-[20%] left-[3%] lg:left-[6%]' },
-    { src: settings['hero_icon_right'] || settings['hero.icon_right'] || '/icon-kanan.png', alt: 'Icon Kanan (Laptop)', className: 'top-[18%] right-[3%] lg:right-[6%]' },
-  ];
-
-  // Dynamic Styles Lookup Maps
-  const accentGradients = {
-    blue: 'from-[#0A2472] via-[#0A2472] to-[#0A2472]',
-    indigo: 'from-[#0A2472] via-[#0A2472] to-[#0A2472]',
-    emerald: 'from-emerald-600 via-teal-600 to-cyan-600',
-    amber: 'from-amber-500 via-orange-500 to-rose-500',
-  };
-
-  const primaryBtnColors = {
-    blue: 'bg-[#0A2472] hover:bg-[#0A2472]/90 text-white',
-    indigo: 'bg-[#0A2472] hover:bg-[#0A2472]/90 text-white',
-    emerald: 'bg-emerald-600 hover:bg-emerald-700 text-white',
-    amber: 'bg-amber-500 hover:bg-amber-600 text-white',
-  };
-
-  const badgeStyles = {
-    blue: 'bg-blue-50 text-[#0A2472] border-blue-100',
-    indigo: 'bg-blue-50 text-[#0A2472] border-blue-100',
-    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-    amber: 'bg-amber-50 text-amber-800 border-amber-100',
-  };
-
-  const badgeDotColors = {
-    blue: 'bg-[#0A2472]',
-    indigo: 'bg-[#0A2472]',
-    emerald: 'bg-emerald-600',
-    amber: 'bg-amber-600',
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20, filter: "blur(8px)" },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      filter: "blur(0px)",
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
-    }
-  };
-
   return (
     <section 
       id="home" 
       // Elite single page section matching user design requirements with optimized heights and paddings
-      className="relative pt-6 pb-10 lg:pt-8 lg:pb-16 lg:h-[calc(100vh-80px)] lg:min-h-[530px] lg:max-h-[810px] flex flex-col justify-between items-center overflow-hidden bg-radial from-slate-50/30 via-white to-white"
+      className="relative pt-6 pb-10 lg:pt-6 lg:pb-12 lg:min-h-[min(calc(100vh-80px),620px)] flex flex-col justify-between items-center overflow-hidden site-hero"
     >
       {/* Background Ornament Handler */}
       {style === 'dots' && (
@@ -280,112 +243,50 @@ export default function Hero({ onScrollTo }: HeroProps) {
         </div>
       )}
 
-      {style === 'glow' && (
-        <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-          <div className="absolute top-[10%] left-[15%] w-72 h-72 bg-blue-400/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-[15%] right-[20%] w-96 h-96 bg-purple-400/10 rounded-full blur-3xl" />
-        </div>
-      )}
-
-      {/* Floating Decorative 3D Images */}
+      {/* Area judul. Ikon layanan diletakkan di kiri-kanannya dan disembunyikan di bawah 1200px supaya tidak menutupi judul. */}
+      <div className="relative w-full flex-1 flex flex-col">
       {style !== 'clean' && (
-        <div className="absolute inset-0 z-10 pointer-events-none hidden md:block" style={{ perspective: '1000px' }}>
-          {floatingIcons.map(({ src, alt, className }, index) => (
-            <motion.div
-              key={index}
-              animate={index === 1 ? {
-                y: [0, -20, 0],
-                rotateX: [0, -10, 0],
-                rotateY: [0, -15, 0],
-                rotateZ: [0, -8, 0],
-              } : {
-                y: [0, -20, 0],
-                rotateX: [0, 10, 0],
-                rotateY: [0, 15, 0],
-                rotateZ: [0, 5, 0],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: index * 1.5
-              }}
-              className={`absolute w-28 h-28 lg:w-36 lg:h-36 flex items-center justify-center drop-shadow-[0_20px_20px_rgba(0,0,0,0.15)] ${className}`}
-              id={`floating-icon-${index}`}
-            >
-              <img 
-                src={src} 
-                alt={alt} 
-                className="w-full h-full object-contain"
-                onError={(e) => {
-                  // Fallback if image not found
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
-              />
-            </motion.div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 hidden min-[1200px]:block">
+          {HERO_SIDES.map(side => (
+            <div key={side.name} className={`absolute top-1/2 h-[220px] w-[230px] -mt-[110px] ${side.name === 'left' ? 'left-[max(0px,calc(50%-634px))]' : 'right-[max(0px,calc(50%-634px))]'}`}>
+              {side.icons.map((icon, i) => (
+                <span
+                  key={icon.key}
+                  id={`hero-icon-${icon.key}`}
+                  className={`absolute grid h-[68px] w-[68px] place-items-center site-card ${i === 0 ? `top-[14px] ${side.name === 'left' ? 'left-5' : 'right-5'}` : `bottom-[14px] ${side.name === 'left' ? 'left-24' : 'right-24'}`}`}
+                >
+                  <svg viewBox="0 0 24 24" className="w-[30px]" fill="none" stroke="#0A2472" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={icon.path} />
+                  </svg>
+                </span>
+              ))}
+            </div>
           ))}
         </div>
       )}
 
-      {/* Main Copy Wrapper - takes upper center space dynamically */}
-      <motion.div 
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: false }}
-        variants={staggerContainer}
-        className="flex-1 flex flex-col justify-center items-center max-w-5xl mx-auto px-4 sm:px-6 relative z-20 text-center pt-3 sm:pt-4 lg:pt-6 pb-2"
-      >
-        {/* Badge */}
-        <motion.div
-          variants={itemVariants}
-          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase border transition-colors duration-300 mb-3 sm:mb-4 ${badgeStyles[accent]}`}
-          id="hero-badge"
-        >
-          <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${badgeDotColors[accent]}`} />
-          <span>{heroBadge}</span>
-        </motion.div>
-
-        {/* Headline */}
-        <motion.h1
-          variants={itemVariants}
-          className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-[40px] font-sans font-extrabold text-[#0A2472] tracking-tight leading-[1.2] max-w-3xl mx-auto"
-          id="hero-headline"
-        >
-          {heroTitle}
-        </motion.h1>
-
-        {/* Subheading */}
-        <motion.p
-          variants={itemVariants}
-          className="mt-3 text-[10px] sm:text-xs md:text-[13px] text-slate-500 max-w-xl mx-auto leading-relaxed font-normal opacity-90"
-          id="hero-subheading"
-        >
-          {heroSubtitle}
-        </motion.p>
-
-        {/* Buttons */}
-        <motion.div
-          variants={itemVariants}
-          className="mt-6 flex flex-row gap-3.5 justify-center items-center w-full max-w-xs sm:max-w-md mx-auto"
-          id="hero-buttons"
-        >
-          <button
-            onClick={() => onScrollTo(settings['hero_cta_primary_link'] || 'services')}
-            className={`w-auto inline-flex items-center justify-center px-6 py-2.5 text-xs sm:text-sm md:text-base font-extrabold rounded-[10px] shadow-lg shadow-[#0A2472]/15 hover:shadow-xl hover:shadow-[#0A2472]/20 transition-all duration-300 cursor-pointer group hover:-translate-y-1 ${primaryBtnColors[accent]}`}
+      <div className="flex-1 flex flex-col justify-center pt-6 pb-2">
+        <HeroHeading badge={heroBadge} title={heroTitle} subtitle={heroSubtitle}>
+          <SiteLink
+            to={settings['hero_cta_primary_link'] || 'services'}
+            onNavigate={() => onScrollTo(settings['hero_cta_primary_link'] || 'services')}
+            className="site-btn whitespace-nowrap"
             id="hero-cta-primary"
           >
             {heroBtnPrimary}
-            <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
-          <button
-            onClick={() => onScrollTo(settings['hero_cta_secondary_link'] || 'about')}
-            className="w-auto inline-flex items-center justify-center px-6 py-2.5 text-xs sm:text-sm md:text-base font-bold rounded-[10px] text-[#0A2472] bg-white hover:bg-slate-50 border border-slate-300 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+            <ArrowRight className="w-4 h-4" />
+          </SiteLink>
+          <SiteLink
+            to={settings['hero_cta_secondary_link'] || 'about'}
+            onNavigate={() => onScrollTo(settings['hero_cta_secondary_link'] || 'about')}
+            className="site-btn site-btn-alt whitespace-nowrap"
             id="hero-cta-secondary"
           >
             {heroBtnSecondary}
-          </button>
-        </motion.div>
-      </motion.div>
+          </SiteLink>
+        </HeroHeading>
+      </div>
+      </div>
 
       {/* FeaturedPillars infinite marquee embedded directly inside the Hero container at bottom */}
       <div className="relative z-30 w-full mt-6 sm:mt-8 lg:mt-10">

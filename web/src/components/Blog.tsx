@@ -31,13 +31,13 @@ export default function Blog({ isModal = false }: BlogProps) {
       {/* Header */}
       {!isModal && (
         <div className="text-center max-w-3xl mx-auto mb-16" id="blog-header">
-          <div className="inline-flex items-center px-3 py-1 rounded-[10px] text-xs font-bold bg-[#0A2472]/5 text-[#0A2472] tracking-wider uppercase font-mono mb-4">
+          <div className="inline-flex items-center px-3 py-1 rounded-box text-xs font-bold bg-[#0A2472]/5 text-[#0A2472] tracking-wider uppercase font-mono mb-4">
             {t('blog.badge')}
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
+          <h2 className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
             {t('blog.title')}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-500 leading-relaxed font-medium">
+          <p className="mt-4 text-sm text-slate-600 leading-relaxed">
             {t('blog.subtitle')}
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function Blog({ isModal = false }: BlogProps) {
             <motion.article
               key={i}
               whileHover={{ y: -8, shadow: "0 25px 50px -12px rgba(10, 36, 114, 0.15)" }}
-              className="bg-white rounded-[10px] overflow-hidden border border-[#0A2472]/30 group shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col"
+              className="site-card overflow-hidden group flex flex-col"
               id={`blog-post-${i}`}
             >
               {/* Image with Picsum seed & referrer policy */}
@@ -76,17 +76,17 @@ export default function Blog({ isModal = false }: BlogProps) {
                   </div>
                 </div>
 
-                <h3 className="text-lg font-sans font-bold text-[#0A2472] group-hover:text-[#0A2472] transition-colors line-clamp-2 leading-snug">
+                <h3 className="text-sub font-sans font-bold text-[#0A2472] group-hover:text-[#0A2472] transition-colors line-clamp-2 leading-snug">
                   {t(`blog.post.${post.id}.title`)}
                 </h3>
                 
-                <p className="mt-3 text-sm text-slate-500 line-clamp-2 leading-relaxed">
+                <p className="mt-3 text-sm text-slate-600 line-clamp-2 leading-relaxed">
                   {t(`blog.post.${post.id}.excerpt`)}
                 </p>
 
                 {/* Read more action */}
                 <div className="mt-6 pt-4 border-t border-slate-50 flex justify-start items-center">
-                  <span className="text-sm font-extrabold text-[#0A2472] group-hover:text-[#0A2472]/90 flex items-center transition-colors">
+                  <span className="text-sm font-bold text-[#0A2472] group-hover:text-[#0A2472]/90 flex items-center transition-colors">
                     {t('blog.readMore')}
                     <ArrowRight className="ml-2 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { Eye, EyeOff, LogIn, Shield, KeyRound, ArrowLeft, CheckCircle2, UserCheck, Save, Lock } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import Logo from '../../../web/src/components/Logo';
 import type { AdminUser } from '../AdminApp';
+import PasswordField from '../components/PasswordField';
 
 interface LoginPageProps {
   onLogin: (token: string, user: AdminUser) => void;
@@ -56,12 +58,12 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         throw new Error(`Server status ${res.status}`);
       }
       if (!res.ok) {
-        setError(data.error || 'Login gagal');
+        setError(data.error || (res.status === 429 ? 'Terlalu banyak percobaan. Coba lagi dalam satu menit.' : 'Username atau password salah.'));
         return;
       }
       onLogin(data.token, data.user);
     } catch {
-      setError('Tidak dapat terhubung ke server. Pastikan server berjalan.');
+      setError('Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.');
     } finally {
       setIsLoading(false);
     }
@@ -83,17 +85,17 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.message || 'Security Master Key salah! Akses ditolak.');
+        setError(data.message || 'Kunci cadangannya salah.');
         return;
       }
-      setSuccessMsg(data.message || 'Master Key terverifikasi!');
+      setSuccessMsg('Kuncinya benar. Sekarang buat username dan password baru.');
       setResetToken(data.token);
       if (data.current_username) {
         setNewUsername(data.current_username);
       }
       setMode('update_account');
     } catch {
-      setError('Gagal menghubungi server.');
+      setError('Tidak bisa terhubung ke server. Periksa internet lalu coba lagi.');
     } finally {
       setIsLoading(false);
     }
@@ -119,7 +121,7 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setError(data.message || 'Gagal memperbarui username & password');
+        setError(data.message || 'Username dan password belum tersimpan.');
         return;
       }
       if (data.token && data.user) {
@@ -128,261 +130,71 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         setUsername(newUsername);
         setPassword(newPassword);
         setMasterKey('');
-        setSuccessMsg('Username & Password berhasil diperbarui! Silakan klik Masuk.');
+        setSuccessMsg('Sudah tersimpan. Silakan masuk.');
         setMode('login');
       }
     } catch {
-      setError('Gagal memperbarui akun. Silakan coba lagi.');
+      setError('Belum tersimpan. Coba lagi.');
     } finally {
       setIsLoading(false);
     }
   };
 
+  const titles = {
+    login: ['Masuk ke CMS Indiekraf', 'Tempat mengubah isi website.'],
+    master_key: ['Lupa password', 'Masukkan kunci cadangan untuk membuat password baru.'],
+    update_account: ['Buat password baru', 'Dipakai untuk masuk mulai sekarang.'],
+  } as const;
+  const [title, intro] = titles[mode];
+
   return (
-    <div className="min-h-screen bg-[#0A2472] flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-400/5 rounded-full blur-3xl" />
-      </div>
+    <main className="flex min-h-screen items-center justify-center bg-[#0A2472] p-4">
+      <div className="w-full max-w-md">
+        <Logo onDark className="mx-auto mb-6 h-9 w-auto" />
+        <div className="rounded-2xl bg-white p-6 shadow-xl sm:p-8">
+          <h1 className="text-2xl font-bold tracking-tight text-[#0A2472]">{title}</h1>
+          <p className="mt-1 mb-6 text-[15px] text-slate-600">{intro}</p>
 
-      <div className="relative w-full max-w-md">
-        {/* Logo & Brand Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 mb-4 shadow-xl">
-            {mode === 'login' && <Shield className="w-8 h-8 text-white" />}
-            {mode === 'master_key' && <Lock className="w-8 h-8 text-white" />}
-            {mode === 'update_account' && <UserCheck className="w-8 h-8 text-white" />}
-          </div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight mb-2">
-            Indiekraf CMS
-          </h1>
-          <p className="text-blue-200/70 text-sm font-medium">
-            {mode === 'login' && 'Admin Panel — Kelola Konten Website'}
-            {mode === 'master_key' && 'Pemulihan Akun via Master Key Admin'}
-            {mode === 'update_account' && 'Update Username & Password Baru'}
-          </p>
-        </div>
+          {error && <p role="alert" className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{error}</p>}
+          {successMsg && <p role="status" className="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900">{successMsg}</p>}
 
-        {/* Auth Card Container */}
-        <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl">
-          {/* Notifications */}
-          {error && (
-            <div className="mb-5 bg-red-500/20 border border-red-400/30 rounded-xl px-4 py-3 text-red-200 text-sm font-medium">
-              ⚠️ {error}
-            </div>
-          )}
-
-          {successMsg && (
-            <div className="mb-5 bg-emerald-500/20 border border-emerald-400/30 rounded-xl px-4 py-3 text-emerald-200 text-sm font-medium flex items-start gap-2">
-              <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-300 mt-0.5" />
-              <span>{successMsg}</span>
-            </div>
-          )}
-
-          {/* ── 1. LOGIN MODE ─────────────────────────────────── */}
           {mode === 'login' && (
             <form onSubmit={handleLoginSubmit} className="space-y-5">
               <div>
-                <label className="block text-white/80 text-xs font-bold uppercase tracking-widest mb-2">
-                  Username
-                </label>
-                <input
-                  type="text"
-                  id="admin-username"
-                  value={username}
-                  onChange={e => setUsername(e.target.value)}
-                  required
-                  autoFocus
-                  placeholder="Masukkan username..."
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/30 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-300/50 focus:border-blue-300/50 transition-all"
-                />
+                <label htmlFor="admin-username" className="cms-label">Username</label>
+                <input id="admin-username" className="cms-input" type="text" autoComplete="username" value={username} onChange={e => setUsername(e.target.value)} required autoFocus />
               </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="block text-white/80 text-xs font-bold uppercase tracking-widest">
-                    Password
-                  </label>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      resetFeedback();
-                      setMode('master_key');
-                    }}
-                    className="text-xs text-blue-200 hover:text-white font-medium hover:underline transition-colors"
-                  >
-                    Lupa Password?
-                  </button>
-                </div>
-                <div className="relative">
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    id="admin-password"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    required
-                    placeholder="Masukkan password..."
-                    className="w-full px-4 py-3 pr-12 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/30 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-300/50 focus:border-blue-300/50 transition-all"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition-all cursor-pointer z-10 border border-white/20"
-                    title={showPassword ? 'Sembunyikan Password' : 'Tampilkan Password'}
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                id="admin-login-btn"
-                disabled={isLoading}
-                className="w-full py-3.5 bg-white text-[#0A2472] font-extrabold text-sm rounded-xl hover:bg-blue-50 active:scale-95 transition-all duration-200 flex items-center justify-center gap-3 shadow-lg disabled:opacity-60 disabled:cursor-not-allowed mt-2"
-              >
-                {isLoading ? (
-                  <div className="w-4 h-4 border-2 border-[#0A2472]/30 border-t-[#0A2472] rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <LogIn className="w-4 h-4" />
-                    Masuk ke Dashboard
-                  </>
-                )}
+              <PasswordField id="admin-password" label="Password" autoComplete="current-password" value={password} onChange={setPassword} shown={showPassword} onToggle={() => setShowPassword(!showPassword)} />
+              <button type="submit" id="admin-login-btn" disabled={isLoading} className="cms-btn cms-btn-main w-full">{isLoading ? 'Memeriksa…' : 'Masuk'}</button>
+              <button type="button" onClick={() => { resetFeedback(); setMode('master_key'); }} className="mx-auto block min-h-10 cursor-pointer px-3 text-sm font-semibold text-blue-700 hover:underline">
+                Lupa password?
               </button>
             </form>
           )}
 
-          {/* ── 2. MASTER KEY RECOVERY MODE ─────────────────────── */}
           {mode === 'master_key' && (
             <form onSubmit={handleMasterKeySubmit} className="space-y-5">
-              <p className="text-white/70 text-xs leading-relaxed">
-                Masukkan <strong>Security Master Key Admin</strong> (Kunci Pemulihan Rahasia) untuk mengakses form pembaruan akun.
-              </p>
-
-              <div>
-                <label className="block text-white/80 text-xs font-bold uppercase tracking-widest mb-2">
-                  Security Master Key Admin
-                </label>
-                <div className="relative">
-                  <input
-                    type={showMasterKey ? 'text' : 'password'}
-                    value={masterKey}
-                    onChange={e => setMasterKey(e.target.value)}
-                    required
-                    autoFocus
-                    placeholder="Masukkan Master Key Admin..."
-                    className="w-full px-4 py-3 pr-12 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/30 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-300/50 focus:border-blue-300/50 transition-all"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowMasterKey(!showMasterKey)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition-all cursor-pointer z-10 border border-white/20"
-                    title={showMasterKey ? 'Sembunyikan Master Key' : 'Tampilkan Master Key'}
-                  >
-                    {showMasterKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full py-3.5 bg-white text-[#0A2472] font-extrabold text-sm rounded-xl hover:bg-blue-50 active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                {isLoading ? (
-                  <div className="w-4 h-4 border-2 border-[#0A2472]/30 border-t-[#0A2472] rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <KeyRound className="w-4 h-4" />
-                    Verifikasi Master Key Admin
-                  </>
-                )}
+              <PasswordField id="master-key" label="Kunci cadangan" autoComplete="off" value={masterKey} onChange={setMasterKey} shown={showMasterKey} onToggle={() => setShowMasterKey(!showMasterKey)} autoFocus />
+              <button type="submit" disabled={isLoading} className="cms-btn cms-btn-main w-full">{isLoading ? 'Memeriksa…' : 'Lanjut'}</button>
+              <button type="button" onClick={() => { resetFeedback(); setMode('login'); }} className="mx-auto flex min-h-10 cursor-pointer items-center gap-2 px-3 text-sm font-semibold text-blue-700 hover:underline">
+                <ArrowLeft className="size-4" />
+                Kembali ke halaman masuk
               </button>
-
-              <div className="pt-2 text-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    resetFeedback();
-                    setMode('login');
-                  }}
-                  className="inline-flex items-center gap-2 text-xs text-blue-200 hover:text-white font-medium transition-colors"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  Batal & Kembali ke Login
-                </button>
-              </div>
             </form>
           )}
 
-          {/* ── 3. UPDATE ACCOUNT MODE (Username & Password Baru) ── */}
           {mode === 'update_account' && (
             <form onSubmit={handleUpdateAccountSubmit} className="space-y-5">
-              <p className="text-white/70 text-xs leading-relaxed">
-                Master Key terverifikasi! Silakan perbarui <strong>Username</strong> dan <strong>Password Baru</strong> Anda, lalu klik <strong>Save</strong>.
-              </p>
-
               <div>
-                <label className="block text-white/80 text-xs font-bold uppercase tracking-widest mb-2">
-                  Username Baru
-                </label>
-                <input
-                  type="text"
-                  value={newUsername}
-                  onChange={e => setNewUsername(e.target.value)}
-                  required
-                  autoFocus
-                  placeholder="Masukkan username baru..."
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/30 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-300/50 focus:border-blue-300/50 transition-all"
-                />
+                <label htmlFor="new-username" className="cms-label">Username baru</label>
+                <input id="new-username" className="cms-input" type="text" autoComplete="username" value={newUsername} onChange={e => setNewUsername(e.target.value)} required autoFocus />
               </div>
-
-              <div>
-                <label className="block text-white/80 text-xs font-bold uppercase tracking-widest mb-2">
-                  Password Baru
-                </label>
-                <div className="relative">
-                  <input
-                    type={showNewPassword ? 'text' : 'password'}
-                    value={newPassword}
-                    onChange={e => setNewPassword(e.target.value)}
-                    required
-                    minLength={6}
-                    placeholder="Masukkan password baru (min 6 karakter)..."
-                    className="w-full px-4 py-3 pr-12 bg-white/10 border border-white/20 rounded-xl text-white placeholder-white/30 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-300/50 focus:border-blue-300/50 transition-all"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowNewPassword(!showNewPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-white/20 hover:bg-white/30 text-white transition-all cursor-pointer z-10 border border-white/20"
-                    title={showNewPassword ? 'Sembunyikan Password' : 'Tampilkan Password'}
-                  >
-                    {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full py-3.5 bg-emerald-400 hover:bg-emerald-300 text-[#0A2472] font-extrabold text-sm rounded-xl active:scale-95 transition-all duration-200 flex items-center justify-center gap-2 shadow-lg disabled:opacity-60 disabled:cursor-not-allowed"
-              >
-                {isLoading ? (
-                  <div className="w-4 h-4 border-2 border-[#0A2472]/30 border-t-[#0A2472] rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <Save className="w-4 h-4" />
-                    Save / Simpan Perubahan Akun
-                  </>
-                )}
-              </button>
+              <PasswordField id="new-password" label="Password baru" autoComplete="new-password" help="Minimal 8 karakter." minLength={8} value={newPassword} onChange={setNewPassword} shown={showNewPassword} onToggle={() => setShowNewPassword(!showNewPassword)} />
+              <button type="submit" disabled={isLoading} className="cms-btn cms-btn-main w-full">{isLoading ? 'Menyimpan…' : 'Simpan'}</button>
             </form>
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 }

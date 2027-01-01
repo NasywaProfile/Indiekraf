@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import AdminApp from './AdminApp';
 import '../../web/src/index.css';
+import './cms.css';
 
 class ErrorBoundary extends React.Component<
   { children: React.ReactNode },
@@ -28,12 +29,11 @@ class ErrorBoundary extends React.Component<
           justifyContent: 'center', minHeight: '100vh', background: '#0A2472',
           color: 'white', fontFamily: 'system-ui, sans-serif', padding: '2rem', textAlign: 'center'
         }}>
-          <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⚠️</div>
           <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
-            Terjadi Kesalahan pada CMS Admin
+            Halaman CMS ini bermasalah
           </h1>
           <p style={{ color: '#93c5fd', fontSize: '0.9rem', marginBottom: '1.5rem', maxWidth: '500px' }}>
-            {this.state.error?.message || 'Error tidak diketahui'}
+            Muat ulang halamannya. Kalau tetap begini, kirim pesan ini ke pengembang website: {this.state.error?.message || 'tidak ada keterangan'}
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -42,7 +42,7 @@ class ErrorBoundary extends React.Component<
               fontWeight: 'bold', border: 'none', borderRadius: '12px', cursor: 'pointer', fontSize: '0.9rem'
             }}
           >
-            🔄 Muat Ulang Halaman
+            Muat ulang
           </button>
         </div>
       );

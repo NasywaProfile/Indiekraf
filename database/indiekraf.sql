@@ -181,7 +181,5 @@ CREATE TABLE IF NOT EXISTS `admin_users` (
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Seed default admin credential: username="indiekraf", password="indiekrafkreatifdanmenyenangkan"
-INSERT INTO `admin_users` (`username`, `password_hash`, `name`) VALUES
-('indiekraf', '$2a$10$t71YR/InN05tdBDUUb/Mvet5Hc6zlOJ8nAohZU/iX1WWjI3muLKou', 'Indiekraf Creative')
-ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+-- Akun admin sengaja tidak disertakan karena repo ini publik.
+-- Isi ADMIN_PASSWORD di .env, lalu: php artisan db:seed --class=AdminUserSeeder

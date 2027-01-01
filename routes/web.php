@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\BlogPost;
+use App\Support\Seo;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Route;
 
@@ -67,17 +69,37 @@ $serveCms = function () {
 Route::get('/cms/{any?}', $serveCms)->where('any', '.*');
 Route::get('/admin/{any?}', $serveCms)->where('any', '.*');
 
+// SEO: robots.txt & sitemap.xml
+Route::get('/robots.txt', fn (Seo $seo) => response($seo->robots(), 200, ['Content-Type' => 'text/plain; charset=UTF-8']));
+Route::get('/sitemap.xml', fn (Seo $seo) => response($seo->sitemap(), 200, ['Content-Type' => 'application/xml; charset=UTF-8']));
+
 // Serve Main Website SPA
-Route::get('/{any?}', function () {
-    $path = base_path('dist/web/index.html');
-    if (!File::exists($path)) {
-        $path = public_path('dist/web/index.html');
-    }
-    if (!File::exists($path)) {
-        $path = base_path('web/index.html');
-    }
-    if (File::exists($path) && is_file($path)) {
-        return response(File::get($path), 200, ['Content-Type' => 'text/html']);
+$serveSite = function (Seo $seo, array $page, int $status = 200) {
+    foreach ([base_path('dist/web/index.html'), public_path('dist/web/index.html'), base_path('web/index.html')] as $path) {
+        if (File::exists($path) && is_file($path)) {
+            return response($seo->render(File::get($path), $page), $status, ['Content-Type' => 'text/html']);
+        }
     }
     return response('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Indiekraf</title></head><body style="font-family:sans-serif;text-align:center;padding:50px;"><h2>Sistem sedang memperbarui aset...</h2><p>Silakan muat ulang halaman ini dalam beberapa detik.</p></body></html>', 503, ['Content-Type' => 'text/html']);
-})->where('any', '.*');
+};
+
+foreach (config('seo.pages') as $key => $page) {
+    Route::get($page['path'], fn (Seo $seo) => $serveSite($seo, $seo->page($key)));
+}
+foreach (config('seo.aliases') as $alias => $key) {
+    Route::permanentRedirect($alias, config("seo.pages.$key.path"));
+}
+
+Route::get('/blog/{slug}', function (Seo $seo, string $slug) use ($serveSite) {
+    $post = BlogPost::where('is_published', true)->find((int) $slug);
+    if (!$post) {
+        return $serveSite($seo, $seo->notFound(), 404);
+    }
+    if ('/blog/' . $slug !== $post->path) {
+        return redirect($post->path, 301);
+    }
+    return $serveSite($seo, $seo->article($post));
+})->where('slug', '[0-9]+(-[^/]*)?');
+
+// Alamat yang tidak dikenal harus berstatus 404, bukan salinan beranda.
+Route::get('/{any?}', fn (Seo $seo) => $serveSite($seo, $seo->notFound(), 404))->where('any', '.*');

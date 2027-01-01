@@ -1,23 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Target, ShieldCheck, Cpu, Zap, Presentation, Award, Sparkles, CheckCircle2, Star, Layers, Tag } from "lucide-react";
-import * as LucideIcons from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
-
-const iconMap: Record<string, any> = {
-  Target,
-  ShieldCheck,
-  Cpu,
-  Zap,
-  Award,
-  Presentation,
-  Sparkles,
-  CheckCircle2,
-  Star,
-  Layers,
-  Tag
-};
 
 export default function About() {
   const { style, accent } = useTheme();
@@ -37,84 +21,16 @@ export default function About() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
+    if (aboutImages.length < 2) return;
+    // Muat semua foto lebih dulu supaya bingkai tidak kosong saat berganti.
+    aboutImages.forEach((src: string) => {
+      new Image().src = src;
+    });
     const timer = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % aboutImages.length);
-    }, 3000);
+    }, 4000);
     return () => clearInterval(timer);
   }, [aboutImages.length]);
-
-  const pills = useMemo(() => {
-    const rawPills = settings.about_pills_list || settings['about_pills_list'];
-    
-    const indonesianToEnglishMap: Record<string, string> = {
-      'solusi terintegrasi': 'Integrated Solutions',
-      'branding & identitas': 'Branding & Identity',
-      'branding & identity': 'Branding & Identity',
-      'pendekatan berbasis data': 'Data-Driven Approach',
-      'rekam jejak terbukti': 'Proven Track Record',
-      'rekam jejak teruji': 'Proven Track Record',
-    };
-
-    if (rawPills) {
-      try {
-        const parsed = JSON.parse(rawPills);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const defaultEnMap: Record<string, string> = {
-            integrated: 'Integrated Solutions',
-            branding: 'Branding & Identity',
-            datadriven: 'Data-Driven Approach',
-            trackrecord: 'Proven Track Record',
-          };
-          const defaultEnList = ['Integrated Solutions', 'Branding & Identity', 'Data-Driven Approach', 'Proven Track Record'];
-
-          const isEn = (language || '').toLowerCase().startsWith('en');
-
-          return parsed.map((item: any, idx: number) => {
-            const IconComp = (LucideIcons as any)[item.iconName] || iconMap[item.iconName] || Target;
-            const rawLabelEn = (item.labelEn || item.label_en || '').trim();
-            const rawLabelId = (item.labelId || item.label_id || item.label || '').trim();
-            const translatedFromId = indonesianToEnglishMap[rawLabelId.toLowerCase()];
-            const fallbackEn = translatedFromId || defaultEnMap[item.id] || defaultEnList[idx] || rawLabelId;
-
-            const labelStr = isEn
-              ? (rawLabelEn || fallbackEn)
-              : (rawLabelId || rawLabelEn);
-
-            return {
-              label: labelStr,
-              icon: IconComp,
-              color: "bg-[#0A2472]/5 text-[#0A2472] border-[#0A2472]/15"
-            };
-          });
-        }
-      } catch (e) {}
-    }
-
-    const isEn = (language || '').toLowerCase().startsWith('en');
-
-    return [
-      {
-        label: isEn ? 'Integrated Solutions' : 'Solusi Terintegrasi',
-        icon: Target,
-        color: "bg-[#0A2472]/5 text-[#0A2472] border-[#0A2472]/15",
-      },
-      {
-        label: isEn ? 'Branding & Identity' : 'Branding & Identitas',
-        icon: ShieldCheck,
-        color: "bg-[#0A2472]/5 text-[#0A2472] border-[#0A2472]/15",
-      },
-      {
-        label: isEn ? 'Data-Driven Approach' : 'Pendekatan Berbasis Data',
-        icon: Cpu,
-        color: "bg-[#0A2472]/5 text-[#0A2472] border-[#0A2472]/15",
-      },
-      {
-        label: isEn ? 'Proven Track Record' : 'Rekam Jejak Teruji',
-        icon: Zap,
-        color: "bg-[#0A2472]/5 text-[#0A2472] border-[#0A2472]/15",
-      },
-    ];
-  }, [settings.about_pills_list, settings, language]);
 
   // Accent mappings for highlights and badges
   const textAccents = {
@@ -143,10 +59,25 @@ export default function About() {
     ? (settings['about_description_id'] || settings['about_description'] || t('about.content1'))
     : (settings['about_description_en'] || "Indiekraf is a creative & digital agency present since 2018 in Malang — helping Indonesian businesses, institutions, and brands grow sustainably in the digital era.");
 
+  // Teks panjang dibagi dua paragraf supaya enak dibaca; isi dari CMS tidak berubah.
+  const aboutParagraphs = useMemo(() => {
+    const text = String(aboutDesc1 || '').trim();
+    const lines = text.split(/\n+/).map(line => line.trim()).filter(Boolean);
+    if (lines.length > 1 || text.length < 320) return lines;
+    const sentences = text.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) || [text];
+    if (sentences.length < 2 || sentences.join('').length !== text.length) return [text];
+    let split = 1;
+    for (let i = 1; i < sentences.length; i++) {
+      const gap = (n: number) => Math.abs(sentences.slice(0, n).join('').length - text.length / 2);
+      if (gap(i) < gap(split)) split = i;
+    }
+    return [sentences.slice(0, split).join('').trim(), sentences.slice(split).join('').trim()];
+  }, [aboutDesc1]);
+
   return (
     <section
       id="about"
-      className="py-20 lg:py-0 bg-[#EEF3FF] relative overflow-hidden min-h-screen flex items-center"
+      className="py-12 md:py-16 bg-tint relative overflow-hidden"
     >
       {/* Background Ornaments based on style */}
       {style === "mesh" && (
@@ -164,70 +95,51 @@ export default function About() {
         </div>
       )}
 
-      <div className="max-w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-stretch">
           {/* Left Text Column */}
           <div
-            className="flex flex-col justify-center space-y-6 text-left items-start"
+            className="flex flex-col justify-center space-y-3 text-left items-start"
             id="about-text-container"
           >
             {/* Tagline / Badge */}
-            <span className="text-xs font-mono font-bold tracking-widest text-[#0A2472] uppercase px-3 py-1 bg-white border border-[#0A2472]/15 rounded-full">
+            <span className="site-eyebrow">
               {aboutBadge}
             </span>
 
             {/* Headline */}
             <h2
-              className="text-xl sm:text-2xl md:text-3xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight max-w-xl"
+              className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight max-w-xl"
               id="about-title"
             >
               {aboutTitle}
             </h2>
 
             {/* Descriptions */}
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans font-normal max-w-xl" id="about-description">
-              {aboutDesc1}
-            </p>
-
-            {/* Pills/Tags list */}
-            <div
-              className="pt-2 flex flex-wrap justify-start gap-2.5 max-w-xl"
-              id="about-pills"
-            >
-              {pills.map((pill, i) => {
-                const Icon = pill.icon;
-                return (
-                  <motion.div
-                    key={i}
-                    whileHover={{ scale: 1.05 }}
-                    className={`inline-flex items-center px-5 py-2.5 rounded-[10px] border font-bold text-[11px] sm:text-xs transition-all duration-300 ${pill.color} shadow-sm`}
-                  >
-                    <Icon className="w-4 h-4 mr-2" />
-                    <span className="uppercase tracking-widest">
-                      {pill.label}
-                    </span>
-                  </motion.div>
-                );
-              })}
+            <div className="space-y-4 text-sm text-slate-600 leading-relaxed font-sans" id="about-description">
+              {aboutParagraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
             </div>
+
           </div>
 
           {/* Right Image Column */}
-          <div className="flex justify-center lg:justify-end lg:items-center h-full">
+          <div className="h-full">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: false }}
-              className="relative w-full max-w-xl aspect-[5/4] lg:aspect-[4/3] group"
+              className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-full group"
             >
-              <div className="absolute inset-0 bg-[#0A2472]/10 rounded-[10px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-              <div className="relative h-full w-full overflow-hidden rounded-[10px] border-[10px] border-white shadow-2xl bg-slate-100">
-                <AnimatePresence mode="wait">
+              <div className="absolute inset-0 bg-[#0A2472]/10 rounded-box blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+              <div className="site-card relative h-full w-full overflow-hidden">
+                <AnimatePresence initial={false}>
                   <motion.img
                     key={currentImageIndex}
-                    initial={{ opacity: 0, scale: 1.1 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
                     transition={{ duration: 0.8, ease: "easeInOut" }}
                     src={aboutImages[currentImageIndex]}
                     alt="Indiekraf Creative Collaboration"

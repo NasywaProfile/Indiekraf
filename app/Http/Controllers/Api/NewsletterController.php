@@ -12,7 +12,7 @@ class NewsletterController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'email' => 'required|email',
+            'email' => 'required|email|max:254',
         ]);
 
         $destinationSetting = SiteSetting::where('key', 'email_destination_newsletter')->first();

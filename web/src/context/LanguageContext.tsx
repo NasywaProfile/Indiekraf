@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { fillContent, type Settings } from '../content';
+import { connectPreview, isPreview } from '../preview';
 
 export type LanguageType = 'id' | 'en';
 
@@ -6,7 +8,7 @@ interface LanguageContextType {
   language: LanguageType;
   setLanguage: (lang: LanguageType) => void;
   t: (key: string) => string;
-  settings: Record<string, string>;
+  settings: Settings;
   refreshSettings: () => Promise<void>;
 }
 
@@ -381,9 +383,9 @@ const translations: Record<LanguageType, Record<string, string>> = {
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLangState] = useState<LanguageType>(() => {
     const saved = localStorage.getItem('indiekraf-lang');
-    return (saved as LanguageType) || 'id';
+    return saved?.startsWith('en') ? 'en' : 'id';
   });
-  const [settings, setSettings] = useState<Record<string, string>>({});
+  const [settings, setSettings] = useState<Settings>(() => fillContent(null));
 
   const refreshSettings = async () => {
     try {
@@ -393,7 +395,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       const contentType = res.headers.get('content-type') || '';
       if (res.ok && contentType.includes('application/json')) {
         const data = await res.json();
-        setSettings(data);
+        setSettings(fillContent(data));
       }
     } catch (err) {
       console.error('Gagal memuat pengaturan:', err);
@@ -401,6 +403,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
+    if (isPreview) {
+      return connectPreview((draft, lang) => {
+        setSettings(fillContent(draft));
+        setLangState(lang);
+      });
+    }
+
     refreshSettings();
 
     const handleFocus = () => {

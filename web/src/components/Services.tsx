@@ -1,16 +1,10 @@
 import React from 'react';
-import { Newspaper, Layers, GraduationCap, BarChart2, Check, ArrowRight } from 'lucide-react';
-import { servicesData } from '../data';
+import { Newspaper, Check, ArrowRight } from 'lucide-react';
+import { readList } from '../content';
+import { siteIcon } from '../icons';
 import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
-
-const iconMap: Record<string, React.ComponentType<any>> = {
-  Newspaper,
-  Layers,
-  GraduationCap,
-  BarChart2,
-};
 
 const themeStyles: Record<string, {
   iconBg: string;
@@ -57,136 +51,17 @@ export default function Services({ onScrollTo }: ServicesProps) {
   const [activeId, setActiveId] = React.useState('media');
 
   const servicesList = React.useMemo(() => {
-    const defaultEnServices: Record<string, any> = {
-      media: {
-        title: 'Indiekraf Media',
-        tagline: 'PUBLISHING FOR BRAND CREDIBILITY',
-        subtitle: 'INDIEKRAF SERVICES',
-        description: 'Leading creative economy & industry media portal in Indonesia with a wide and targeted readership. Help your brand gain high-level credibility and visibility.',
-        bullets: ['Advertisement', 'Media Placement', 'Press Release'],
-        btnText: 'Explore Indiekraf Media',
-        img_tag: 'MEDIA PORTAL & PUBLICATION',
-        img_desc: 'Reaching a wide audience through our media partner network.'
-      },
-      studio: {
-        title: 'Indiekraf Studio',
-        tagline: 'PROJECT-BASED CREATIVE AGENCY',
-        subtitle: 'INDIEKRAF SERVICES',
-        description: 'Full creative result-oriented solutions designed to guide your business digital transformation journey, from brand strategy development to cutting-edge tech integration.',
-        bullets: ['Digital Marketing', 'Branding & Graphic Design', 'UI/UX Design', 'Web Development'],
-        btnText: 'Explore Indiekraf Studio',
-        img_tag: 'CREATIVE STUDIO & DEVELOPMENT',
-        img_desc: 'Brand identity design, modern UI/UX, and interactive web development.'
-      },
-      academy: {
-        title: 'Indiekraf Academy',
-        tagline: 'CREATIVE ACADEMY FOR EXCELLENT TALENT',
-        subtitle: 'INDIEKRAF SERVICES',
-        description: 'Nonformal academic laboratory designed to foster outstanding creative industry talents in Indonesia through industry-aligned, adaptive curriculums.',
-        bullets: ['Program Activation', 'In-house Training', 'Workshops & Certifications'],
-        btnText: 'Explore Indiekraf Academy',
-        img_tag: 'EDUCATION & WORKSHOP',
-        img_desc: 'Developing professional talents through workshops and structured guidance classes.'
-      },
-      insight: {
-        title: 'Indiekraf Insight Center',
-        tagline: 'DATA-DRIVEN CREATIVE INDUSTRY RESEARCH',
-        subtitle: 'INDIEKRAF SERVICES',
-        description: 'A strategic market intelligence center providing primary creative sector insights, enabling accurate digital transformation strategies and policy formations.',
-        bullets: ['Product & Digital Research', 'Public Policy', 'Community Development', 'Creative City'],
-        btnText: 'Explore Insight Center',
-        img_tag: 'DATA-DRIVEN CREATIVE INDUSTRY RESEARCH',
-        img_desc: 'Comprehensive market analysis to formulate measurable data-driven strategies.'
-      }
-    };
-
-    const isEn = (language || '').toLowerCase().startsWith('en');
-
-    if (settings && settings['services_pillars_list']) {
-      try {
-        const parsed = JSON.parse(settings['services_pillars_list']);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.map((p: any) => {
-            const pillarId = (p.id && defaultEnServices[p.id]) 
-              ? p.id 
-              : (p.title ? (
-                  p.title.toLowerCase().includes('media') ? 'media' :
-                  p.title.toLowerCase().includes('studio') ? 'studio' :
-                  p.title.toLowerCase().includes('academy') || p.title.toLowerCase().includes('akademi') ? 'academy' :
-                  p.title.toLowerCase().includes('insight') || p.title.toLowerCase().includes('riset') ? 'insight' : 'studio'
-                ) : 'studio');
-
-            const fallbackEn = defaultEnServices[pillarId] || defaultEnServices['insight'];
-            const defaultIdBullets = pillarId === 'insight'
-              ? ['Riset Produk & Digital', 'Kebijakan Publik', 'Pengembangan Komunitas', 'Kota Kreatif']
-              : (pillarId === 'academy' 
-                ? ['Program Activation', 'In House Training', 'Praktisi Mengajar', 'Creative Tour', 'Internship Program', 'Sertifikasi BNSP']
-                : (pillarId === 'media'
-                  ? ['Iklan', 'Penempatan Media', 'Siaran Pers']
-                  : ['Digital Marketing', 'Branding & Graphic Design', 'UI/UX Design', 'Web Development', 'Apps Development']));
-
-            return {
-              id: pillarId,
-              title: isEn ? (p.title_en || fallbackEn.title || p.title) : (p.title_id || p.title || ''),
-              tagline: isEn ? (p.tagline_en || fallbackEn.tagline) : (p.tagline_id || p.tagline),
-              subtitle: isEn ? (p.subtitle_en || fallbackEn.subtitle) : (p.subtitle_id || p.subtitle),
-              iconName: p.icon || 'Layers',
-              color: p.color || 'blue',
-              description: isEn 
-                ? (p.description_en || fallbackEn.description) 
-                : (p.description_id || p.description),
-              linkUrl: p.link ? (p.link.startsWith('#') || p.link.startsWith('/') ? p.link : `https://${p.link}`) : '#',
-              bullets: (Array.isArray(p.cards) && p.cards.length > 0) ? p.cards.map((c: any, cIdx: number) => {
-                const cardFbTitle = (fallbackEn.bullets && fallbackEn.bullets[cIdx]) || c.title;
-                return isEn ? (c.title_en || cardFbTitle) : (c.title_id || c.title);
-              }) : (isEn ? fallbackEn.bullets : defaultIdBullets),
-              image_url: p.image_url || '/gambar.jpg',
-              btnText: isEn ? (fallbackEn.btnText || `Explore ${p.title_en || p.title}`) : `Lihat ${p.title_id || p.title}`,
-              img_tag: isEn 
-                ? (p.img_tag_en || fallbackEn.img_tag || p.tagline_en) 
-                : (p.img_tag_id || p.tagline_id),
-              img_desc: isEn 
-                ? (p.img_desc_en || p.description_en || fallbackEn.img_desc || fallbackEn.description) 
-                : (p.img_desc_id || p.description_id || p.description),
-            };
-          });
-        }
-      } catch (e) {
-        console.error("Failed to parse services_pillars_list", e);
-      }
-    }
-
-    // Fallback to static servicesData
-    return servicesData.map(s => {
-      const fallbackEn = defaultEnServices[s.id] || defaultEnServices['studio'];
-      return {
-        id: s.id,
-        title: isEn ? fallbackEn.title : s.title,
-        tagline: !isEn ? (s.id === 'media' ? 'PUBLISHING UNTUK KREDIBILITAS BRAND' :
-                 s.id === 'studio' ? 'CREATIVE AGENCY BERBASIS PROJECT' :
-                 s.id === 'academy' ? 'AKADEMI KREATIF UNTUK SDM UNGGUL' :
-                 'RISET INDUSTRI KREATIF BERBASIS DATA') : fallbackEn.tagline,
-        subtitle: !isEn ? 'LAYANAN INDIEKRAF' : fallbackEn.subtitle,
-        iconName: s.iconName,
-        color: s.colorTheme,
-        description: !isEn ? s.description : fallbackEn.description,
-        linkUrl: s.linkUrl,
-        bullets: !isEn ? s.bullets : fallbackEn.bullets,
-        image_url: '/gambar.jpg',
-        btnText: !isEn ? (s.id === 'media' ? 'Lihat Indiekraf Media' :
-                 s.id === 'studio' ? 'Lihat Indiekraf Studio' :
-                 s.id === 'academy' ? 'Lihat Indiekraf Academy' :
-                 'Lihat Insight Center') : fallbackEn.btnText,
-        img_tag: !isEn ? (s.id === 'media' ? 'PORTAL MEDIA & PUBLIKASI' :
-                 s.id === 'studio' ? 'STUDIO KREATIF & DEVELOPMENT' :
-                 s.id === 'academy' ? 'EDUKASI & WORKSHOP' :
-                 'RISET INDUSTRI KREATIF BERBASIS DATA') : fallbackEn.img_tag,
-        img_desc: !isEn ? (s.id === 'media' ? 'Menjangkau khalayak luas melalui jaringan media partner kami.' :
-                 s.id === 'studio' ? 'Desain identitas brand, UI/UX modern, dan pengembangan website interaktif.' :
-                 s.id === 'academy' ? 'Mencetak SDM profesional melalui program workshop dan kelas bimbingan terarah.' :
-                 'Analisis pasar komprehensif untuk merumuskan kebijakan berbasis data terukur.') : fallbackEn.img_desc,
-      };
-    });
+    const lang = language === 'id' ? 'id' : 'en';
+    return readList(settings, 'services_pillars_list').map((p) => ({
+      id: p.id as string,
+      title: (lang === 'id' ? p.title : p.title_en) as string,
+      description: p[`description_${lang}`] as string,
+      iconName: p.icon as string,
+      bullets: p.cards.map((c: any) => (lang === 'id' ? c.title : c.title_en)) as string[],
+      image_url: p.image_url as string,
+      img_tag: p[`img_tag_${lang}`] as string,
+      img_desc: (p[`img_desc_${lang}`] || p[`description_${lang}`]) as string,
+    }));
   }, [settings, language]);
 
   // Ensure activeId points to a valid pillar when servicesList is ready
@@ -216,11 +91,15 @@ export default function Services({ onScrollTo }: ServicesProps) {
     description: ''
   };
 
+  // Keterangan di gambar hanya tampil kalau isinya beda dari teks di sebelahnya.
+  const activeService = servicesList.find(s => s.id === currentActiveId);
+  const showCaption = Boolean(currentVisual.description) && currentVisual.description.trim() !== (activeService?.description || '').trim();
+
   const containerRef = React.useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start center", "end 80%"]
+    offset: ["start center", "end 60%"]
   });
 
   const scaleY = useSpring(scrollYProgress, {
@@ -296,7 +175,7 @@ export default function Services({ onScrollTo }: ServicesProps) {
     : (settings['services.subtitle_en'] || settings['services_hero_subtitle_en'] || 'We present four main pillars to support your business digital transformation journey.');
 
   return (
-    <section id="services" className="py-20 md:py-28 bg-white relative min-h-screen flex items-center">
+    <section id="services" className="py-12 md:py-16 bg-white relative lg:min-h-screen flex items-center">
       {/* Background container that safely clips background glow without breaking position: sticky */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         {/* Background decorations with dynamic gradient matching active category */}
@@ -315,14 +194,14 @@ export default function Services({ onScrollTo }: ServicesProps) {
         />
       </div>
 
-      <div className="max-w-full px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative z-10 w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         
         {/* Section Header - Elegant Centered Layout (Mobile/Tablet Only) */}
-        <div className="text-center max-w-3xl mx-auto mb-16 md:mb-20 lg:hidden" id="services-header">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight mt-2">
+        <div className="max-w-3xl mb-8 md:mb-10 lg:hidden" id="services-header">
+          <h2 className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight mt-2">
             {servicesTitle}
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-500 leading-relaxed font-sans font-medium">
+          <p className="mt-3 text-sm text-slate-600 leading-relaxed font-sans">
             {servicesSubtitle}
           </p>
         </div>
@@ -334,16 +213,16 @@ export default function Services({ onScrollTo }: ServicesProps) {
           <div className="col-span-6 sticky top-[110px] self-start w-full z-10 space-y-6 pb-6" id="services-sticky-panel">
             {/* Header embedded inside sticky column above the image */}
             <div className="space-y-3 pr-4">
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
+              <h2 className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
                 {servicesTitle}
               </h2>
-              <p className="text-sm sm:text-base text-slate-500 leading-relaxed font-sans font-medium">
+              <p className="text-sm text-slate-600 leading-relaxed font-sans">
                 {servicesSubtitle}
               </p>
             </div>
 
             {/* Sticky Image Card */}
-            <div className="relative h-[340px] w-full rounded-[10px] overflow-hidden shadow-xl border border-slate-200/80 bg-slate-950">
+            <div className="relative h-[340px] w-full site-card overflow-hidden bg-slate-950">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={currentActiveId}
@@ -353,7 +232,7 @@ export default function Services({ onScrollTo }: ServicesProps) {
                   transition={{ duration: 0.25, ease: 'easeInOut' }}
                   className="absolute inset-0 w-full h-full"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={currentVisual.image || '/gambar.jpg'}
                     alt={currentVisual.tag || 'Layanan Indiekraf'}
                     referrerPolicy="no-referrer"
@@ -367,17 +246,19 @@ export default function Services({ onScrollTo }: ServicesProps) {
                   
                   {/* Floating Pillar Tag */}
                   <div className="absolute top-5 left-5">
-                    <span className="text-[10px] font-sans tracking-wider text-white uppercase font-bold bg-[#0A2472] px-3.5 py-2 rounded-[10px] border border-white/10 shadow-sm">
+                    <span className="text-xs font-sans tracking-wider text-white uppercase font-bold bg-[#0A2472] px-3.5 py-2 rounded-box border border-white/10 shadow-sm">
                       {currentVisual.tag}
                     </span>
                   </div>
 
                   {/* Caption description */}
-                  <div className="absolute bottom-6 inset-x-6 text-white">
-                    <p className="text-sm font-medium text-slate-200 leading-relaxed">
-                      {currentVisual.description}
-                    </p>
-                  </div>
+                  {showCaption && (
+                    <div className="absolute bottom-6 inset-x-6 text-white">
+                      <p className="text-sm text-slate-200 leading-relaxed">
+                        {currentVisual.description}
+                      </p>
+                    </div>
+                  )}
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -402,7 +283,7 @@ export default function Services({ onScrollTo }: ServicesProps) {
             <div className="hidden lg:block h-[70px] pointer-events-none" />
 
             {servicesList.map((service, idx) => {
-               const IconComponent = iconMap[service.iconName] || Newspaper;
+               const IconComponent = siteIcon(service.iconName, Newspaper);
                const theme = idx % 2 === 0 ? themeStyles.navy : themeStyles.ice;
                const isActive = currentActiveId === service.id;
 
@@ -410,10 +291,10 @@ export default function Services({ onScrollTo }: ServicesProps) {
                  <div
                    key={service.id}
                    id={`service-container-${service.id}`}
-                   className={`flex flex-col justify-start scroll-mt-48 transition-all duration-500 ease-out pl-12 relative h-[428px] pt-12 pb-10 ${
+                   className={`flex flex-col justify-start scroll-mt-48 transition-all duration-500 ease-out pl-12 relative min-h-[350px] last:min-h-0 pt-12 pb-6 ${
                      isActive 
                        ? 'opacity-100' 
-                       : 'opacity-25 hover:opacity-50'
+                       : 'opacity-50 hover:opacity-80'
                    }`}
                  >
                    {/* Outer left border wrapper with unified continuous track line and integrated layout */}
@@ -421,37 +302,33 @@ export default function Services({ onScrollTo }: ServicesProps) {
                      <div className="space-y-4">
                        {/* Number identifier with custom icon */}
                        <div className="flex items-center space-x-3">
-                         <span className={`text-3xl font-sans font-black tracking-wider transition-colors duration-500 ${
-                           isActive ? theme.textActive : 'text-slate-300'
+                         <span className={`text-section font-sans font-extrabold tracking-wider transition-colors duration-500 ${
+                           isActive ? 'text-[#0A2472]' : 'text-slate-300'
                          }`}>
                            {String(idx + 1).padStart(2, '0')}
                          </span>
                          <span className="h-px w-8 bg-slate-200" />
-                         <div className={`p-2 rounded-[10px] ${theme.iconBg} flex items-center justify-center shrink-0`}>
-                           <IconComponent className="w-4 h-4" />
+                         <div className={`site-icon`}>
+                           <IconComponent className="w-5 h-5" />
                          </div>
                        </div>
 
                        {/* Title */}
-                       <h3 className="text-sm sm:text-base md:text-lg font-sans font-extrabold text-[#0A2472] leading-tight">
+                       <h3 className="text-sub font-sans font-bold text-[#0A2472] leading-tight">
                          {service.title}
                        </h3>
 
                        {/* Description */}
-                       {service.id !== 'insight' && (
-                         <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-medium max-w-xl">
-                           {service.description}
-                         </p>
-                       )}
+                       <p className="text-sm text-slate-600 leading-relaxed max-w-xl">
+                         {service.description}
+                       </p>
 
                        {/* Bullet Points with clean custom card layouts */}
                        <div className="grid grid-cols-2 gap-2 max-w-xl">
                          {service.bullets.map((bullet, index) => (
                            <div 
                              key={index} 
-                             className={`flex items-center space-x-2.5 text-xs text-slate-700 font-medium p-2 rounded-[10px] border border-slate-100 transition-all duration-300 ${
-                               isActive ? 'bg-white shadow-xs border-slate-200/50' : 'bg-slate-50/50'
-                             }`}
+                             className={`flex items-center space-x-2.5 text-xs text-slate-700 font-medium p-2 rounded-box border border-[#0A2472]/10 bg-white`}
                            >
                              <div className={`p-1 rounded-full ${isActive ? theme.iconBg : 'bg-slate-100 text-slate-400'} shrink-0 transition-colors`}>
                                <Check className="w-3 h-3" />
@@ -472,19 +349,19 @@ export default function Services({ onScrollTo }: ServicesProps) {
         {/* 2. MOBILE LAYOUT (Responsive Stacked Cards with Beautiful Integrated Images) */}
         <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-8" id="services-mobile-layout">
           {servicesList.map((service, idx) => {
-            const IconComponent = iconMap[service.iconName] || Newspaper;
+            const IconComponent = siteIcon(service.iconName, Newspaper);
             const theme = idx % 2 === 0 ? themeStyles.navy : themeStyles.ice;
             const visual = serviceVisuals[service.id];
 
             return (
               <div
                 key={service.id}
-                className="bg-white rounded-[10px] border border-slate-100 shadow-sm overflow-hidden flex flex-col h-full hover:shadow-md transition-shadow duration-300"
+                className="site-card overflow-hidden flex flex-col h-full"
                 id={`service-mobile-card-${service.id}`}
               >
                 {/* Embed Image Above Content for Mobile */}
                 <div className="relative h-56 w-full bg-slate-950 overflow-hidden">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={visual?.image || '/gambar.jpg'}
                     alt={service.title}
                     referrerPolicy="no-referrer"
@@ -495,12 +372,12 @@ export default function Services({ onScrollTo }: ServicesProps) {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 to-transparent" />
                   <div className="absolute bottom-4 left-4">
-                    <span className="text-[9px] font-sans tracking-wider text-white uppercase font-bold bg-[#0A2472] px-2.5 py-1 rounded">
+                    <span className="text-xs font-sans tracking-wider text-white uppercase font-bold bg-[#0A2472] px-2.5 py-1 rounded-box">
                       {visual?.tag}
                     </span>
                   </div>
                   <div className="absolute top-4 right-4">
-                    <span className="text-xl font-sans font-black text-white/40 tracking-wider">
+                    <span className="text-sub font-sans font-bold text-white/40 tracking-wider">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
@@ -511,22 +388,22 @@ export default function Services({ onScrollTo }: ServicesProps) {
                   <div>
                     {/* Header with Icon */}
                     <div className="flex items-start justify-between mb-4">
-                      <h3 className="text-sm sm:text-base md:text-lg font-sans font-extrabold text-[#0A2472] leading-tight">
+                      <h3 className="text-sub font-sans font-bold text-[#0A2472] leading-tight">
                         {service.title}
                       </h3>
-                      <div className={`p-2 rounded-[10px] ${theme.iconBg} flex items-center justify-center shrink-0`}>
-                        <IconComponent className="w-4 h-4" />
+                      <div className={`site-icon`}>
+                        <IconComponent className="w-5 h-5" />
                       </div>
                     </div>
 
-                    <p className="text-xs text-slate-500 leading-relaxed font-medium mb-4">
+                    <p className="text-sm text-slate-600 leading-relaxed mb-4">
                       {service.description}
                     </p>
 
                     {/* Bullet Points */}
-                    <div className="grid grid-cols-1 gap-2 mb-6">
+                    <div className="grid grid-cols-1 gap-2">
                       {service.bullets.map((bullet, index) => (
-                        <div key={index} className="flex items-center space-x-2 text-xs text-slate-600 font-medium p-2 bg-slate-50/60 rounded-[10px] border border-slate-100/50">
+                        <div key={index} className="flex items-center space-x-2 text-xs text-slate-600 font-medium p-2 bg-white rounded-box border border-[#0A2472]/10">
                           <div className={`p-0.5 rounded-full ${theme.iconBg} shrink-0`}>
                             <Check className="w-3 h-3" />
                           </div>

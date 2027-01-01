@@ -27,12 +27,12 @@ export default function PageOnProgress({ onBackToPortfolio }: PageOnProgressProp
         </motion.div>
 
         {/* Title */}
-        <h1 className="text-2xl sm:text-3xl font-sans font-extrabold text-[#0A2472] mb-3 tracking-tight">
+        <h1 className="text-page font-sans font-extrabold text-[#0A2472] mb-3 tracking-tight">
           {language === 'id' ? 'Halaman Sedang Dalam Proses' : 'Page In Progress'}
         </h1>
 
         {/* Subtitle */}
-        <p className="text-sm text-slate-500 font-medium leading-relaxed mb-8">
+        <p className="text-sm text-slate-600 leading-relaxed mb-8">
           {language === 'id'
             ? 'Konten untuk halaman ini sedang kami siapkan. Silakan kembali lagi nanti!'
             : 'Content for this page is currently being prepared. Please check back soon!'}
@@ -41,7 +41,7 @@ export default function PageOnProgress({ onBackToPortfolio }: PageOnProgressProp
         {/* Back button */}
         <button
           onClick={onBackToPortfolio}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#0A2472] text-white text-sm font-bold rounded-[10px] hover:bg-[#071d5a] transition-all duration-300 active:scale-95 shadow-sm"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#0A2472] text-white text-sm font-bold rounded-box hover:bg-[#071d5a] transition-all duration-300 active:scale-95 shadow-sm"
         >
           ← {language === 'id' ? 'Kembali ke Portofolio' : 'Back to Portfolio'}
         </button>

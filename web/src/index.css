@@ -1,10 +1,34 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&family=Roboto+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+/* Rak buku dan popup buku di /riset */
+@import "./components/research-center.css";
 
 @theme {
   --font-display: "Roboto", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Roboto", ui-sans-serif, system-ui, sans-serif;
+
+  /* Standar ukuran tulisan: text-page (judul halaman), text-section (judul bagian),
+     text-sub (sub judul dan judul kartu), text-sm (teks), text-xs (keterangan kecil). */
+  --text-page: 28px;
+  --text-page--line-height: 1.2;
+  --text-section: 22px;
+  --text-section--line-height: 1.25;
+  --text-sub: 16px;
+  --text-sub--line-height: 1.4;
+
+  /* Standar sudut: rounded-box untuk kartu, gambar, tombol, dan kolom isian. Hanya lingkaran yang rounded-full. */
+  --radius-box: 12px;
+
+  /* Latar bagian yang berisi kartu: hampir putih */
+  --color-tint: #f7f9ff;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-page: 36px;
+    --text-section: 26px;
+  }
 }
 
 /* Custom scroll behavior and base font size reduction */
@@ -18,6 +42,12 @@ body {
   background-color: #ffffff;
   color: #1e293b;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Ukuran dasar situs 14px membuat teks kecil hanya 10-12px. Dinaikkan di website saja, bukan di CMS. */
+#app-root {
+  --text-xs: 12px;
+  --text-sm: 14px;
 }
 
 /* Smooth custom scrollbar */
@@ -176,3 +206,139 @@ input:-webkit-autofill:active {
   border-color: rgba(255, 255, 255, 0.2) !important;
 }
 
+/* Kartu layanan berjalan di pembuka Beranda */
+@keyframes pillar-run {
+  to { transform: translateX(var(--pillar-shift)); }
+}
+.pillar-track {
+  animation: pillar-run var(--pillar-duration) linear infinite;
+}
+.pillar-marquee:hover .pillar-track,
+.pillar-marquee:focus-within .pillar-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pillar-track { animation: none; }
+  .pillar-marquee { overflow-x: auto; }
+}
+
+/* Standar tampilan website. Ubah di sini, semua halaman ikut berubah. */
+@layer components {
+  /* Kartu: putih, garis tipis, bayangan lembut */
+  .site-card {
+    background-color: #fff;
+    border: 1px solid rgb(10 36 114 / 0.1);
+    border-radius: var(--radius-box);
+    box-shadow: 0 1px 2px rgb(10 36 114 / 0.05), 0 6px 20px rgb(10 36 114 / 0.08);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .site-card:hover {
+    border-color: rgb(10 36 114 / 0.22);
+    box-shadow: 0 2px 4px rgb(10 36 114 / 0.06), 0 12px 28px rgb(10 36 114 / 0.13);
+  }
+
+  /* Bagian judul semua halaman: putih dengan semburat biru tipis di kedua sudut atas */
+  .site-hero {
+    background:
+      radial-gradient(38% 62% at 14% 0%, rgb(56 189 248 / 0.09), transparent 100%),
+      radial-gradient(38% 62% at 86% 0%, rgb(37 99 235 / 0.07), transparent 100%),
+      #fff;
+  }
+  .site-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border: 1px solid rgb(10 36 114 / 0.14);
+    border-radius: 999px;
+    background-color: #fff;
+    color: #0a2472;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .site-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background-color: #2563eb;
+  }
+
+  /* Label kecil di atas judul */
+  .site-eyebrow {
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2563eb;
+  }
+
+  /* Kotak ikon */
+  .site-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-box);
+    background-color: rgb(37 99 235 / 0.1);
+    color: #0a2472;
+  }
+
+  /* Tombol utama, tombol kedua (site-btn-alt), dan tombol pilihan (site-chip) */
+  .site-btn,
+  .site-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #0a2472;
+    border-radius: var(--radius-box);
+    background-color: #0a2472;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .site-btn { padding: 11px 22px; }
+  .site-btn:hover { background-color: #1c398e; border-color: #1c398e; }
+  .site-btn:disabled { opacity: 0.5; cursor: default; }
+  .site-btn-alt {
+    background-color: #fff;
+    border-color: rgb(10 36 114 / 0.25);
+    color: #0a2472;
+  }
+  .site-btn-alt:hover { background-color: #0a2472; border-color: #0a2472; color: #fff; }
+
+  .site-chip {
+    padding: 8px 16px;
+    font-weight: 600;
+    background-color: #fff;
+    border-color: rgb(10 36 114 / 0.18);
+    color: #0a2472;
+  }
+  .site-chip:hover { border-color: #0a2472; }
+  .site-chip[aria-pressed="true"] { background-color: #0a2472; border-color: #0a2472; color: #fff; }
+
+  /* Kolom isian */
+  .site-input {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1px solid #9fb0c8;
+    border-radius: var(--radius-box);
+    background-color: #fff;
+    color: #1e293b;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .site-input::placeholder { color: #56647a; }
+  .site-input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.2); }
+}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Linkedin } from 'lucide-react';
+import { Linkedin } from './SocialIcons';
 import { useLanguage } from '../context/LanguageContext';
 
 interface Director {
@@ -77,7 +77,7 @@ export const BoardOfDirectors: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl lg:text-5xl font-black text-[#0A2472] tracking-tighter"
+            className="text-section font-black text-[#0A2472] tracking-tighter"
           >
             {title}
           </motion.h2>
@@ -86,7 +86,7 @@ export const BoardOfDirectors: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-slate-500 max-w-2xl mx-auto text-sm md:text-base leading-relaxed"
+            className="text-slate-500 max-w-2xl mx-auto text-sm leading-relaxed"
           >
             {subtitle}
           </motion.p>
@@ -136,10 +136,10 @@ export const BoardOfDirectors: React.FC = () => {
                   {/* Info Overlay */}
                   <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 bg-gradient-to-t from-black/40 via-transparent to-transparent">
                     <div className="space-y-1 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                      <h3 className="text-white font-black text-lg md:text-xl tracking-tight leading-tight">
+                      <h3 className="text-white font-black text-sub tracking-tight leading-tight">
                         {director.name}
                       </h3>
-                      <p className="text-white/80 text-[10px] md:text-xs font-bold uppercase tracking-widest">
+                      <p className="text-white/80 text-xs font-bold uppercase tracking-widest">
                         {roleStr}
                       </p>
                     </div>

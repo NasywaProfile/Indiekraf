@@ -103,7 +103,7 @@ export default function Loader({ onComplete, onStartReveal }: LoaderProps) {
                       delay: 0.05 
                     }}
                   >
-                    <Logo size={40} className="w-10 h-10 object-contain" />
+                    <Logo size={40} className="h-14 w-auto max-w-[80vw]" />
                   </motion.div>
                 </div>
 
@@ -113,7 +113,7 @@ export default function Loader({ onComplete, onStartReveal }: LoaderProps) {
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.45, duration: 0.4 }}
-                    className="text-xs sm:text-sm font-semibold text-slate-500 tracking-wider uppercase mt-1 text-center"
+                    className="text-sm font-semibold text-slate-500 tracking-wider uppercase mt-1 text-center"
                   >
                     {loaderSubtext}
                   </motion.p>

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Mail, MessageCircle, ArrowUpRight, MapPin, Building, Search, Briefcase, Users, Smartphone, BookOpen, PenTool, Layout, Target, Link as LinkIcon, Facebook, Instagram, Twitter, Youtube, Linkedin, MoveRight, ChevronRight } from 'lucide-react';
+import { Mail, MessageCircle, ArrowUpRight, MapPin, Building, Search, Briefcase, Users, Smartphone, BookOpen, PenTool, Layout, Target, Link as LinkIcon, MoveRight, ChevronRight } from 'lucide-react';
+import { Facebook, Instagram, Youtube, Linkedin } from './SocialIcons';
 import { motion } from 'motion/react';
 import { useTheme } from '../context/ThemeContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -8,7 +9,7 @@ interface CTAProps {
   isCombined?: boolean;
 }
 
-const XIcon = ({ className = "w-5 h-5 mr-2" }: { className?: string }) => (
+const XIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true" className={`fill-current ${className}`}>
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
   </svg>
@@ -97,28 +98,28 @@ Terima kasih.`;
 
   const getIcon = (name: string | undefined, defaultIcon: React.ReactNode) => {
     switch(name) {
-      case 'MessageCircle': return <MessageCircle className="w-5 h-5 mr-2" />;
-      case 'Mail': return <Mail className="w-5 h-5 mr-2" />;
-      case 'MapPin': return <MapPin className="w-5 h-5 mr-2" />;
-      case 'Building': return <Building className="w-5 h-5 mr-2" />;
-      case 'Search': return <Search className="w-5 h-5 mr-2" />;
-      case 'Briefcase': return <Briefcase className="w-5 h-5 mr-2" />;
-      case 'Users': return <Users className="w-5 h-5 mr-2" />;
-      case 'Smartphone': return <Smartphone className="w-5 h-5 mr-2" />;
-      case 'BookOpen': return <BookOpen className="w-5 h-5 mr-2" />;
-      case 'PenTool': return <PenTool className="w-5 h-5 mr-2" />;
-      case 'Layout': return <Layout className="w-5 h-5 mr-2" />;
-      case 'Target': return <Target className="w-5 h-5 mr-2" />;
-      case 'Link': return <LinkIcon className="w-5 h-5 mr-2" />;
-      case 'ArrowUpRight': return <ArrowUpRight className="w-5 h-5 ml-1.5" />;
-      case 'Facebook': return <Facebook className="w-5 h-5 mr-2" />;
-      case 'Instagram': return <Instagram className="w-5 h-5 mr-2" />;
-      case 'Twitter': return <XIcon className="w-5 h-5 mr-2" />;
-      case 'X': return <XIcon className="w-5 h-5 mr-2" />;
-      case 'Youtube': return <Youtube className="w-5 h-5 mr-2" />;
-      case 'Linkedin': return <Linkedin className="w-5 h-5 mr-2" />;
-      case 'MoveRight': return <MoveRight className="w-5 h-5 ml-1.5" />;
-      case 'ChevronRight': return <ChevronRight className="w-5 h-5 ml-1.5" />;
+      case 'MessageCircle': return <MessageCircle className="w-4 h-4" />;
+      case 'Mail': return <Mail className="w-4 h-4" />;
+      case 'MapPin': return <MapPin className="w-4 h-4" />;
+      case 'Building': return <Building className="w-4 h-4" />;
+      case 'Search': return <Search className="w-4 h-4" />;
+      case 'Briefcase': return <Briefcase className="w-4 h-4" />;
+      case 'Users': return <Users className="w-4 h-4" />;
+      case 'Smartphone': return <Smartphone className="w-4 h-4" />;
+      case 'BookOpen': return <BookOpen className="w-4 h-4" />;
+      case 'PenTool': return <PenTool className="w-4 h-4" />;
+      case 'Layout': return <Layout className="w-4 h-4" />;
+      case 'Target': return <Target className="w-4 h-4" />;
+      case 'Link': return <LinkIcon className="w-4 h-4" />;
+      case 'ArrowUpRight': return <ArrowUpRight className="w-4 h-4" />;
+      case 'Facebook': return <Facebook className="w-4 h-4" />;
+      case 'Instagram': return <Instagram className="w-4 h-4" />;
+      case 'Twitter': return <XIcon className="w-4 h-4" />;
+      case 'X': return <XIcon className="w-4 h-4" />;
+      case 'Youtube': return <Youtube className="w-4 h-4" />;
+      case 'Linkedin': return <Linkedin className="w-4 h-4" />;
+      case 'MoveRight': return <MoveRight className="w-4 h-4" />;
+      case 'ChevronRight': return <ChevronRight className="w-4 h-4" />;
       default: return defaultIcon;
     }
   };
@@ -166,7 +167,7 @@ Terima kasih.`;
   return (
     <section 
       id={isCombined ? undefined : 'contact'} 
-      className="py-16 md:py-20 lg:py-24 relative overflow-hidden bg-radial from-slate-50/30 via-white to-white"
+      className="py-12 md:py-16 relative overflow-hidden bg-radial from-slate-50/30 via-white to-white"
     >
       {/* Background Ornament Handler matching Hero */}
       {style === 'dots' && (
@@ -203,7 +204,7 @@ Terima kasih.`;
           whileInView="visible"
           viewport={{ once: false, margin: "-100px" }}
           variants={containerVariants}
-          className={`relative rounded-[20px] text-center overflow-hidden shadow-2xl p-10 sm:p-14 md:p-16 transition-colors duration-500 ${bgAccents[accent]}`}
+          className={`relative rounded-box text-center overflow-hidden px-6 py-10 md:py-14 transition-colors duration-500 ${bgAccents[accent]}`}
           id="cta-container"
         >
           {/* Ambient light blobs inside the container */}
@@ -211,12 +212,12 @@ Terima kasih.`;
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none select-none" />
 
           {/* Inner content */}
-          <div className="relative z-10 max-w-3xl mx-auto space-y-6">
+          <div className="relative z-10 max-w-3xl mx-auto space-y-3">
             
             {/* Tag/Badge */}
             <motion.div 
               variants={itemVariants}
-              className="inline-flex items-center px-4 py-1.5 rounded-[20px] text-xs font-semibold bg-white/10 text-white/90 tracking-wide font-sans"
+              className="site-eyebrow text-sky-300"
             >
               {ctaBadge}
             </motion.div>
@@ -224,7 +225,7 @@ Terima kasih.`;
             {/* Headline */}
             <motion.h2 
               variants={itemVariants}
-              className="font-sans font-extrabold text-white tracking-tight leading-tight text-2xl sm:text-3xl md:text-4xl"
+              className="font-sans font-extrabold text-white tracking-tight leading-tight text-section"
             >
               {ctaTitle}
             </motion.h2>
@@ -232,7 +233,7 @@ Terima kasih.`;
             {/* Subtext */}
             <motion.p 
               variants={itemVariants}
-              className="text-white/80 leading-relaxed max-w-2xl mx-auto font-medium text-sm sm:text-base"
+              className="text-white/80 leading-relaxed max-w-2xl mx-auto text-sm"
             >
               {ctaSub}
             </motion.p>
@@ -247,11 +248,11 @@ Terima kasih.`;
                 href={gmailUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`w-full sm:w-auto inline-flex items-center justify-center bg-white hover:bg-slate-50 font-bold rounded-[20px] shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 cursor-pointer px-6 py-3.5 text-sm ${textAccents[accent]}`}
+                className={`site-btn border-white bg-white hover:border-white hover:bg-blue-50 w-full sm:w-auto ${textAccents[accent]}`}
                 id="cta-email-btn"
               >
                 <span>{ctaEmail}</span>
-                {getIcon(settings['cta_email_icon'], <ArrowUpRight className="w-5 h-5 ml-1.5" />)}
+                {getIcon(settings['cta_email_icon'], <ArrowUpRight className="w-4 h-4" />)}
               </a>
 
               {/* WhatsApp Button */}
@@ -259,10 +260,10 @@ Terima kasih.`;
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center bg-white/12 hover:bg-white/22 border border-white/35 hover:border-white/50 text-white font-semibold rounded-[20px] shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-0.5 cursor-pointer px-6 py-3.5 text-sm backdrop-blur-sm"
+                className="site-btn border-white/40 bg-white/10 hover:border-white hover:bg-white/20 w-full sm:w-auto"
                 id="cta-whatsapp-btn"
               >
-                {getIcon(settings['cta_whatsapp_icon'] || settings['cta_wa_icon'], <MessageCircle className="w-5 h-5 mr-2" />)}
+                {getIcon(settings['cta_whatsapp_icon'] || settings['cta_wa_icon'], <MessageCircle className="w-4 h-4" />)}
                 <span>{ctaWa}</span>
               </a>
             </motion.div>

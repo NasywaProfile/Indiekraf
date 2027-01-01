@@ -18,7 +18,7 @@ import {
   X
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { useTheme } from '../context/ThemeContext';
+import PageHeader from './PageHeader';
 
 interface PortfolioPageProps {
   onBackToHome: () => void;
@@ -47,15 +47,8 @@ interface Project {
 
 export default function PortfolioPage({ onBackToHome, onScrollToContact, onPageProgress }: PortfolioPageProps) {
   const { language, settings } = useLanguage();
-  const { style } = useTheme();
 
-  const leftIcon = settings['portfolio_hero_image_left'] || '/icon-kiri.png';
-  const rightIcon = settings['portfolio_hero_image_right'] || '/icon-kanan.png';
 
-  const floatingIcons = [
-    { src: leftIcon, alt: 'Icon Kiri', className: 'top-[50%] -translate-y-[50%] left-[2%] lg:left-[5%]' },
-    { src: rightIcon, alt: 'Icon Kanan', className: 'top-[50%] -translate-y-[50%] right-[2%] lg:right-[5%]' },
-  ];
 
   const [activeFilter, setActiveFilter] = useState('all');
   const [activePopupProject, setActivePopupProject] = useState<Project | null>(null);
@@ -168,81 +161,15 @@ const filters = [
   }, [activePopupProject]);
 
   return (
-    <div className="w-full bg-[#f8fafc] min-h-screen">
-      {/* 1. Header Section */}
-      <section className="w-full pt-20 pb-16 bg-white relative overflow-hidden">
-        {style !== 'clean' && (
-          <div className="absolute inset-0 z-0 pointer-events-none hidden md:block" style={{ perspective: '1000px' }}>
-            {floatingIcons.map(({ src, alt, className }, index) => (
-              <motion.div
-                key={index}
-                animate={{
-                  y: [0, -20, 0],
-                  rotateX: [0, 10, 0],
-                  rotateY: [0, 15, 0],
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: index * 1.5
-                }}
-                className={`absolute w-24 h-24 lg:w-32 lg:h-32 flex items-center justify-center drop-shadow-[0_20px_20px_rgba(0,0,0,0.15)] ${className}`}
-              >
-                <img
-                  src={src}
-                  alt={alt}
-                  className="w-full h-full object-contain"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-              </motion.div>
-            ))}
-          </div>
-        )}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false }}
-          variants={containerVariants}
-          className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10"
-        >
-
-          {/* Pill Badge */}
-          <motion.div
-            variants={itemVariants}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase bg-blue-50 text-[#0A2472] border border-blue-100 mb-8"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0A2472] animate-pulse" />
-            <span>{ct.badge}</span>
-          </motion.div>
-
-          {/* Main Title */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-4xl md:text-5xl lg:text-6xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-[1.1] mb-6"
-          >
-            {ct.title}<br />
-            <span className="text-[#1e3a8a]">{ct.titleHighlight}</span>
-          </motion.h1>
-
-          {/* Subtitle */}
-          <motion.p
-            variants={itemVariants}
-            className="text-sm md:text-base text-slate-500 max-w-3xl mx-auto leading-relaxed font-medium"
-          >
-            {ct.subtitle}
-          </motion.p>
-        </motion.div>
-      </section>
+    <div className="w-full bg-tint min-h-screen">
+      <PageHeader badge={ct.badge} title={ct.title} highlight={ct.titleHighlight} subtitle={ct.subtitle} />
 
       {/* 2. Filters & Grid Section */}
-      <section className="w-full py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="w-full py-12 md:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Projects Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project, idx) => (
                 <motion.div
                   key={project.id}
@@ -250,8 +177,8 @@ const filters = [
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.5, delay: (idx % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                  className="bg-white rounded-[10px] overflow-hidden border border-slate-100 shadow-sm hover:shadow-2xl transition-shadow duration-500 group flex flex-col h-full cursor-pointer"
+                  whileHover={{ y: -4, transition: { duration: 0.3 } }}
+                  className="site-card overflow-hidden group flex flex-col h-full cursor-pointer"
                   onClick={() => {
                     if (project.action_type === 'popup' || !project.link_url) {
                       setActivePopupProject(project);
@@ -260,36 +187,27 @@ const filters = [
                     }
                   }}
                 >
-                  {/* Card Header */}
-                  <div className={`p-8 text-white relative h-48 flex flex-col justify-end group-hover:bg-[#071d5a] transition-colors duration-500 overflow-hidden ${!project.image_url ? 'bg-[#0A2472]' : ''}`}>
-                    {project.image_url && (
-                      <>
-                        <img src={project.image_url} alt="" className="absolute inset-0 w-full h-full object-cover z-0" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0A2472]/90 to-transparent z-0 group-hover:from-[#0A2472]/95 transition-colors duration-500" />
-                      </>
+                  {/* Gambar karya tampil utuh, tanpa lapisan warna */}
+                  <div className="aspect-video overflow-hidden bg-slate-100 border-b border-slate-100">
+                    {project.image_url ? (
+                      <img loading="lazy" decoding="async" src={project.image_url} alt="" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                    ) : (
+                      <div className="w-full h-full bg-[#0A2472]" />
                     )}
-
-                    {!project.image_url && (
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl group-hover:bg-white/10 transition-colors duration-500" />
-                    )}
-
-                    <div className="space-y-1 relative z-10">
-                      <span className="text-sm font-bold text-white/80 tracking-wide">
-                        {language === 'id' ? project.client : (project.client_en || project.client)}
-                      </span>
-                      <h3 className="text-xl font-sans font-extrabold leading-tight">
-                        {language === 'id' ? (project.title || project.title_en) : (project.title_en || project.title)}
-                      </h3>
-                    </div>
                   </div>
 
-                  {/* Card Body (White) */}
-                  <div className="p-8 flex-1 flex flex-col">
+                  <div className="p-6 flex-1 flex flex-col">
                     <div className="flex-1">
-                      <p className="text-[11px] font-extrabold text-[#0A2472] uppercase tracking-wider mb-2">
+                      <p className="text-xs font-semibold text-blue-600">
                         {language === 'id' ? project.category : (project.category_en || project.category)}
                       </p>
-                      <p className="text-xs text-slate-500 leading-relaxed font-medium">
+                      <h3 className="mt-1.5 text-sub font-bold text-[#0A2472] leading-snug">
+                        {language === 'id' ? (project.title || project.title_en) : (project.title_en || project.title)}
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-slate-600">
+                        {language === 'id' ? project.client : (project.client_en || project.client)}
+                      </p>
+                      <p className="mt-3 text-sm text-slate-600 leading-relaxed">
                         {language === 'id' ? (project.description || project.description_en) : (project.description_en || project.description)}
                       </p>
                     </div>
@@ -300,7 +218,7 @@ const filters = [
                           e.stopPropagation();
                           setActivePopupProject(project);
                         }}
-                        className="mt-8 w-full py-3 bg-[#f1f5ff] text-[#4338ca] text-xs font-extrabold rounded-[10px] hover:bg-[#2563eb] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn active:scale-95 cursor-pointer"
+                        className="mt-4 -mx-1 px-1 py-1 self-start inline-flex items-center gap-1.5 text-sm font-bold text-[#0A2472] hover:text-blue-600 transition-colors duration-200 group/btn cursor-pointer"
                       >
                         <span>{language === 'id' ? (project.btn_text_id || 'Lihat Gambar') : (project.btn_text_en || 'View Image')}</span>
                         <Search className="w-4 h-4 transition-transform duration-300 group-hover/btn:scale-110" />
@@ -311,7 +229,7 @@ const filters = [
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="mt-8 w-full py-3 bg-[#f1f5ff] text-[#4338ca] text-xs font-extrabold rounded-[10px] hover:bg-[#2563eb] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn active:scale-95"
+                        className="mt-4 -mx-1 px-1 py-1 self-start inline-flex items-center gap-1.5 text-sm font-bold text-[#0A2472] hover:text-blue-600 transition-colors duration-200 group/btn"
                       >
                         <span>{language === 'id' ? (project.btn_text_id || ct.viewDetail) : (project.btn_text_en || ct.viewDetail)}</span>
                         <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -326,7 +244,7 @@ const filters = [
                             onPageProgress();
                           }
                         }}
-                        className="mt-8 w-full py-3 bg-[#f1f5ff] text-[#4338ca] text-xs font-extrabold rounded-[10px] hover:bg-[#2563eb] hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn active:scale-95 cursor-pointer"
+                        className="mt-4 -mx-1 px-1 py-1 self-start inline-flex items-center gap-1.5 text-sm font-bold text-[#0A2472] hover:text-blue-600 transition-colors duration-200 group/btn cursor-pointer"
                       >
                         <span>{language === 'id' ? (project.btn_text_id || ct.viewDetail) : (project.btn_text_en || ct.viewDetail)}</span>
                         <ChevronRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -346,22 +264,22 @@ const filters = [
           onClick={() => setActivePopupProject(null)}
         >
           <div
-            className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full flex flex-col max-h-[88vh] relative border border-white/20 overflow-hidden z-[100000]"
+            className="bg-white rounded-box shadow-2xl max-w-3xl w-full flex flex-col max-h-[88vh] relative border border-white/20 overflow-hidden z-[100000]"
             onClick={e => e.stopPropagation()}
           >
             {/* Modal Header */}
             <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80 shrink-0">
               <div className="pr-4">
-                <span className="text-[9px] font-extrabold text-[#0A2472] uppercase tracking-widest bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
+                <span className="text-xs font-semibold text-blue-600">
                   {language === 'id' ? activePopupProject.category : (activePopupProject.category_en || activePopupProject.category)}
                 </span>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#0A2472] mt-0.5 line-clamp-1">
+                <h3 className="text-sub font-bold text-[#0A2472] mt-0.5 line-clamp-1">
                   {language === 'id' ? (activePopupProject.title || activePopupProject.title_en) : (activePopupProject.title_en || activePopupProject.title)}
                 </h3>
               </div>
               <button
                 onClick={() => setActivePopupProject(null)}
-                className="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors shrink-0 cursor-pointer"
+                className="p-1.5 sm:p-2 rounded-box bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-800 transition-colors shrink-0 cursor-pointer"
                 title="Tutup Modal"
               >
                 <X className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -370,10 +288,10 @@ const filters = [
 
             {/* Modal Image Area */}
             <div className="p-3 sm:p-4 bg-slate-950 flex items-center justify-center flex-1 min-h-[220px] overflow-hidden">
-              <img
+              <img loading="lazy" decoding="async"
                 src={activePopupProject.popup_image_url || activePopupProject.image_url || activePopupProject.image || '/gambar.jpg'}
                 alt={activePopupProject.title}
-                className="max-h-[48vh] sm:max-h-[54vh] w-auto max-w-full object-contain rounded-lg shadow-2xl block"
+                className="max-h-[48vh] sm:max-h-[54vh] w-auto max-w-full object-contain rounded-box shadow-2xl block"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   if (target.src !== window.location.origin + '/gambar.jpg') {
@@ -385,7 +303,7 @@ const filters = [
 
             {/* Modal Footer Description */}
             <div className="px-4 py-3 sm:px-5 sm:py-4 bg-white border-t border-slate-100 shrink-0">
-              <p className="text-xs text-slate-600 leading-relaxed font-medium line-clamp-3">
+              <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                 {language === 'id' ? (activePopupProject.description || activePopupProject.description_en) : (activePopupProject.description_en || activePopupProject.description)}
               </p>
               {activePopupProject.link_url && (
@@ -394,7 +312,7 @@ const filters = [
                     href={activePopupProject.link_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0A2472] text-white text-xs font-bold rounded-xl hover:bg-blue-900 transition-all shadow-md active:scale-95"
+                    className="site-btn"
                   >
                     <span>{language === 'id' ? 'Buka Link Proyek' : 'Visit Project Link'}</span>
                     <ExternalLink className="w-3.5 h-3.5" />

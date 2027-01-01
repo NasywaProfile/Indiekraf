@@ -1,25 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { 
-  MapPin, 
-  Mail, 
-  Clock, 
-  Instagram, 
-  Linkedin, 
-  Send, 
-  ArrowUpRight, 
-  MessageSquare,
-  Sparkles,
-  ChevronDown,
-  ExternalLink,
-  ArrowRight,
-  Building,
-  Home,
-  Inbox,
-  Calendar,
-  Watch
-} from 'lucide-react';
+import { MapPin, Mail, Clock, Send, ArrowUpRight, MessageSquare, Sparkles, ChevronDown, ExternalLink, ArrowRight, Building, Home, Inbox, Calendar, Watch } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import PageHeader from './PageHeader';
 
 
 export const ContactPage: React.FC = () => {
@@ -50,8 +33,6 @@ export const ContactPage: React.FC = () => {
       emailLabel: settings['contact_email_label_id'] || 'EMAIL UTAMA',
       hoursLabel: settings['contact_hours_label_id'] || 'WAKTU OPERASIONAL',
       hoursValue: settings['contact_hours_val_id'] || 'Senin - Jumat 08:30 WIB - 17:00 WIB',
-      socialLabel: 'MEDIA SOSIAL KAMI',
-      socialSub: 'Ikuti perkembangan ekosistem industri kreatif terbaru setiap harinya.',
       formBadge: settings['contact_form_badge_id'] || 'KONSULTASI',
       formTitle: settings['contact_form_title_id'] || 'Tulis Kebutuhan Proyek Kreatif Anda',
       formSub: settings['contact_form_sub_id'] || 'Isi brief singkat di bawah ini, dan koordinator dari pilar layanan terkait akan merespons dalam kurang dari 4 jam kerja.',
@@ -83,8 +64,6 @@ export const ContactPage: React.FC = () => {
       emailLabel: settings['contact_email_label_en'] || 'MAIN EMAIL',
       hoursLabel: settings['contact_hours_label_en'] || 'OPERATIONAL HOURS',
       hoursValue: settings['contact_hours_val_en'] || 'Monday – Friday, 08:30–17:00 WIB (Western Indonesia Time)',
-      socialLabel: 'OUR SOCIAL MEDIA',
-      socialSub: 'Follow the latest developments of the creative industry ecosystem every day.',
       formBadge: settings['contact_form_badge_en'] || 'CONSULTATION',
       formTitle: settings['contact_form_title_en'] || 'Write Your Creative Project Needs',
       formSub: settings['contact_form_sub_en'] || 'Fill in the brief below, and a specialist coordinator from the relevant service pillar will respond in less than 4 working hours.',
@@ -211,8 +190,6 @@ export const ContactPage: React.FC = () => {
     ? (settings['contact_hero_subtitle_en'] || current.subtitle)
     : (settings['contact_hero_subtitle_id'] || settings['contact_hero_subtitle'] || current.subtitle);
 
-  const contactIconLeft = settings['contact_hero_image_left'] || settings['contact_icon_left'] || settings['contact_hero_icon_left'] || '/icon-kiri.png';
-  const contactIconRight = settings['contact_hero_image_right'] || settings['contact_icon_right'] || settings['contact_hero_icon_right'] || '/icon-kanan.png';
 
   const repLabel = isEn ? (settings['contact_rep_label_en'] || "REPRESENTATIVE HUB") : (settings['contact_rep_label_id'] || "REPRESENTATIVE HUB");
   const repTitle = isEn ? (settings['contact_rep_title_en'] || current.repTitle) : (settings['contact_rep_title_id'] || current.repTitle);
@@ -233,8 +210,6 @@ export const ContactPage: React.FC = () => {
   const formTitle = isEn ? (settings['contact_form_title_en'] || current.formTitle) : (settings['contact_form_title_id'] || current.formTitle);
   const formSub = isEn ? (settings['contact_form_sub_en'] || current.formSub) : (settings['contact_form_sub_id'] || current.formSub);
   
-  const socialLabel = isEn ? (settings['contact_social_label_en'] || current.socialLabel) : (settings['contact_social_label_id'] || current.socialLabel);
-  const socialSub = isEn ? (settings['contact_social_sub_en'] || current.socialSub) : (settings['contact_social_sub_id'] || current.socialSub);
 
   const mapsImage = settings['contact_maps_image'] || "/maps.png";
   const formLabelName = isEn ? (settings['contact_form_label_name_en'] || current.labelName) : (settings['contact_form_label_name_id'] || current.labelName);
@@ -249,104 +224,25 @@ export const ContactPage: React.FC = () => {
 
   const getIcon = (name: string | undefined, defaultIcon: React.ReactNode, type: 'office' | 'email' | 'hours') => {
     switch(name) {
-      case 'Building': return <Building className="w-6 h-6 text-blue-600" />;
-      case 'Home': return <Home className="w-6 h-6 text-blue-600" />;
-      case 'MapPin': return <MapPin className="w-6 h-6 text-blue-600" />;
-      case 'Mail': return <Mail className="w-5 h-5 text-blue-600" />;
-      case 'Send': return <Send className="w-5 h-5 text-blue-600" />;
-      case 'Inbox': return <Inbox className="w-5 h-5 text-blue-600" />;
-      case 'Clock': return <Clock className="w-5 h-5 text-orange-600" />;
-      case 'Calendar': return <Calendar className="w-5 h-5 text-orange-600" />;
-      case 'Watch': return <Watch className="w-5 h-5 text-orange-600" />;
+      case 'Building': return <Building className="w-5 h-5" />;
+      case 'Home': return <Home className="w-5 h-5" />;
+      case 'MapPin': return <MapPin className="w-5 h-5" />;
+      case 'Mail': return <Mail className="w-5 h-5" />;
+      case 'Send': return <Send className="w-5 h-5" />;
+      case 'Inbox': return <Inbox className="w-5 h-5" />;
+      case 'Clock': return <Clock className="w-5 h-5" />;
+      case 'Calendar': return <Calendar className="w-5 h-5" />;
+      case 'Watch': return <Watch className="w-5 h-5" />;
       default: return defaultIcon;
     }
   };
 
   return (
-    <div className="w-full bg-[#f8fafc] min-h-screen overflow-x-hidden font-sans">
-      {/* 1. Header Section */}
-      <section 
-        className="relative pt-24 pb-16 lg:pt-32 lg:pb-24 flex flex-col justify-center items-center overflow-hidden bg-white"
-      >
-        {/* Floating Icons */}
-        <div className="absolute inset-0 z-10 pointer-events-none hidden md:block" style={{ perspective: '1000px' }}>
-          {[
-            { src: contactIconLeft, alt: 'Icon Kiri', className: 'top-[35%] left-[5%] lg:left-[10%]' },
-            { src: contactIconRight, alt: 'Icon Kanan', className: 'top-[30%] right-[5%] lg:right-[10%]' }
-          ].map(({ src, alt, className }, index) => (
-            <motion.div
-              key={index}
-              animate={index === 1 ? {
-                y: [0, -20, 0],
-                rotateX: [0, -10, 0],
-                rotateY: [0, -15, 0],
-                rotateZ: [0, -8, 0],
-              } : {
-                y: [0, -20, 0],
-                rotateX: [0, 10, 0],
-                rotateY: [0, 15, 0],
-                rotateZ: [0, 5, 0],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-                delay: index * 1.5
-              }}
-              className={`absolute w-24 h-24 lg:w-32 lg:h-32 flex items-center justify-center drop-shadow-[0_20px_20px_rgba(0,0,0,0.15)] ${className}`}
-            >
-              <img 
-                src={src} 
-                alt={alt} 
-                className="w-full h-full object-contain"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
-              />
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Main Copy Wrapper */}
-        <motion.div 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false }}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.1 } }
-          }}
-          className="flex-1 flex flex-col justify-center items-center max-w-5xl mx-auto px-4 sm:px-6 relative z-20 text-center"
-        >
-          {/* Badge */}
-          <motion.div
-            variants={itemVariants}
-            className="inline-flex items-center space-x-2 px-3 py-1 rounded-full mb-6 text-xs font-bold border transition-colors duration-300 bg-[#0A2472]/5 border-[#0A2472]/15 text-[#0A2472]"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0A2472] animate-pulse" />
-            <span className="tracking-widest uppercase">{contactBadge}</span>
-          </motion.div>
-
-          {/* Headline */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-sans font-black text-[#0A2472] tracking-tight leading-[1.15] max-w-4xl mx-auto"
-          >
-            {contactTitle}
-          </motion.h1>
-
-          {/* Subheading */}
-          <motion.p
-            variants={itemVariants}
-            className="mt-6 text-sm md:text-base text-slate-500 max-w-2xl mx-auto leading-relaxed font-medium opacity-90"
-          >
-            {contactSubtitle}
-          </motion.p>
-        </motion.div>
-      </section>
+    <div className="w-full bg-tint min-h-screen overflow-x-clip font-sans">
+      <PageHeader badge={contactBadge} title={contactTitle} subtitle={contactSubtitle} />
 
       {/* 2. Main Content Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
         
         {/* Left Side: Info Channels */}
         <motion.div 
@@ -354,21 +250,22 @@ export const ContactPage: React.FC = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="space-y-8 flex flex-col justify-between h-full"
+          className="space-y-6 flex flex-col h-full"
+          id="contact-info"
         >
           <div className="space-y-2">
-            <p className="text-[10px] font-black tracking-widest text-blue-600 uppercase">{repLabel}</p>
-            <h2 className="text-2xl md:text-3xl font-extrabold text-[#0A2472] tracking-tight">{repTitle}</h2>
-            <p className="text-sm text-slate-500 leading-relaxed">{repSubtitle}</p>
+            <p className="site-eyebrow">{repLabel}</p>
+            <h2 className="text-section font-extrabold text-[#0A2472] tracking-tight">{repTitle}</h2>
+            <p className="text-sm text-slate-600 leading-relaxed">{repSubtitle}</p>
           </div>
 
           {/* Cards */}
-          <div className="space-y-4">
+          <div className="flex flex-1 flex-col gap-6">
             {/* Office Card with Map */}
-            <motion.div variants={itemVariants} className="bg-white p-2 rounded-[10px] border border-[#0A2472]/30 shadow-sm hover:shadow-md transition-shadow overflow-hidden group">
+            <motion.div variants={itemVariants} className="site-card flex flex-1 flex-col overflow-hidden">
               {/* Map Section */}
-              <div className="w-full h-48 rounded-[10px] overflow-hidden mb-4 relative bg-slate-100">
-                <img src={mapsImage} alt="Telkom AI Center Malang Map" className="w-full h-full object-cover" />
+              <div className="w-full min-h-48 flex-1 overflow-hidden relative bg-slate-100">
+                <img src={mapsImage} alt="Telkom AI Center Malang Map" className="absolute inset-0 w-full h-full object-cover" />
                 
                 {/* Floating Directions Label */}
                 <div className="absolute bottom-3 right-3 z-10">
@@ -376,7 +273,7 @@ export const ContactPage: React.FC = () => {
                     href={mapsEmbed}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 px-4 py-2 bg-white rounded-[10px] shadow-lg text-[10px] font-black text-[#0A2472] uppercase tracking-wider hover:bg-slate-50 transition-colors"
+                    className="site-chip"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     {current.directions}
@@ -384,17 +281,17 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-2">
+              <div className="p-6">
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-blue-50 rounded-[10px] flex items-center justify-center shrink-0">
-                    {getIcon(settings['contact_office_icon'], <MapPin className="w-6 h-6 text-blue-600" />, 'office')}
+                  <div className="site-icon">
+                    {getIcon(settings['contact_office_icon'], <MapPin className="w-5 h-5" />, 'office')}
                   </div>
                   <div className="space-y-1">
                     <div>
-                      <p className="text-[9px] font-black text-blue-500 tracking-widest uppercase mb-0.5">{officeLabel}</p>
-                      <h3 className="font-bold text-[#0A2472]">{officeName}</h3>
+                      <p className="site-eyebrow mb-0.5">{officeLabel}</p>
+                      <h3 className="text-sub font-bold text-[#0A2472]">{officeName}</h3>
                     </div>
-                    <p className="text-xs text-slate-500 leading-relaxed font-medium">
+                    <p className="text-sm text-slate-600 leading-relaxed">
                       {officeAddr}
                     </p>
                   </div>
@@ -402,30 +299,30 @@ export const ContactPage: React.FC = () => {
               </div>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {/* Email Card */}
-              <motion.div variants={itemVariants} className="bg-white p-6 rounded-[10px] border border-[#0A2472]/30 shadow-sm">
-                <div className="w-10 h-10 bg-blue-50 rounded-[10px] flex items-center justify-center mb-4">
-                  {getIcon(settings['contact_email_icon'], <Mail className="w-5 h-5 text-blue-600" />, 'email')}
+              <motion.div variants={itemVariants} className="site-card p-6">
+                <div className="site-icon mb-4">
+                  {getIcon(settings['contact_email_icon'], <Mail className="w-5 h-5" />, 'email')}
                 </div>
-                <p className="text-[9px] font-black text-slate-400 tracking-widest uppercase mb-1">{emailLabel}</p>
+                <p className="site-eyebrow mb-1">{emailLabel}</p>
                 <a
                   href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailVal)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-bold text-[#0A2472] hover:text-blue-600 transition-colors inline-block"
+                  className="text-sm font-bold text-[#0A2472] hover:text-blue-600 transition-colors inline-block break-all"
                 >
                   {emailVal}
                 </a>
               </motion.div>
 
               {/* Hours Card */}
-              <motion.div variants={itemVariants} className="bg-white p-6 rounded-[10px] border border-[#0A2472]/30 shadow-sm">
-                <div className="w-10 h-10 bg-orange-50 rounded-[10px] flex items-center justify-center mb-4">
-                  {getIcon(settings['contact_hours_icon'], <Clock className="w-5 h-5 text-orange-600" />, 'hours')}
+              <motion.div variants={itemVariants} className="site-card p-6">
+                <div className="site-icon mb-4">
+                  {getIcon(settings['contact_hours_icon'], <Clock className="w-5 h-5" />, 'hours')}
                 </div>
-                <p className="text-[9px] font-black text-slate-400 tracking-widest uppercase mb-1">{hoursLabel}</p>
-                <p className="text-[10px] font-bold text-[#0A2472] leading-tight">
+                <p className="site-eyebrow mb-1">{hoursLabel}</p>
+                <p className="text-sm font-bold text-[#0A2472] leading-snug">
                   {hoursVal}
                 </p>
               </motion.div>
@@ -440,16 +337,17 @@ export const ContactPage: React.FC = () => {
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="bg-white p-6 md:p-10 rounded-[10px] border border-[#0A2472]/30 shadow-xl shadow-blue-900/5 flex flex-col justify-center h-full"
+          className="site-card p-6 md:p-8 h-full"
+          id="contact-form"
         >
-          <div className="mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[10px] bg-blue-50 text-blue-600 text-[10px] font-black tracking-widest mb-4">
+          <div className="mb-6">
+            <div className="site-eyebrow mb-2">
               {formBadge}
             </div>
-            <h2 className="text-2xl md:text-3xl font-extrabold text-[#0A2472] tracking-tight mb-3">
+            <h2 className="text-section font-extrabold text-[#0A2472] tracking-tight mb-3">
               {formTitle}
             </h2>
-            <p className="text-sm text-slate-500 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               {formSub}
             </p>
           </div>
@@ -457,49 +355,49 @@ export const ContactPage: React.FC = () => {
           <form onSubmit={handleContactSubmit} className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-[#0A2472] tracking-widest">{formLabelName}</label>
+                <label className="block text-xs font-bold text-[#0A2472]">{formLabelName}</label>
                 <input 
                   type="text" 
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={formPlaceholderName}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-[10px] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all font-medium"
+                  className="site-input"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-[#0A2472] tracking-widest">{formLabelEmail}</label>
+                <label className="block text-xs font-bold text-[#0A2472]">{formLabelEmail}</label>
                 <input 
                   type="email" 
                   required
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder={formPlaceholderEmail}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-[10px] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all font-medium"
+                  className="site-input"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-black text-[#0A2472] tracking-widest">{formLabelWa}</label>
+                <label className="block text-xs font-bold text-[#0A2472]">{formLabelWa}</label>
                 <input 
                   type="text" 
                   required
                   value={whatsapp}
                   onChange={(e) => setWhatsapp(e.target.value)}
                   placeholder={formPlaceholderWa}
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-[10px] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all font-medium"
+                  className="site-input"
                 />
               </div>
               <div className="space-y-2 relative">
-                <label className="text-[10px] font-black text-[#0A2472] tracking-widest">{formLabelService}</label>
+                <label className="block text-xs font-bold text-[#0A2472]">{formLabelService}</label>
                 <div className="relative">
                   <select 
                     required
                     value={selectedService}
                     onChange={(e) => setSelectedService(e.target.value)}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-[10px] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all font-medium appearance-none cursor-pointer"
+                    className="site-input appearance-none cursor-pointer"
                   >
                     <option value="" disabled>{isEn ? 'Select service...' : 'Pilih layanan...'}</option>
                     {services.map((s, i) => (
@@ -512,20 +410,20 @@ export const ContactPage: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black text-[#0A2472] tracking-widest">{formLabelDetail}</label>
+              <label className="block text-xs font-bold text-[#0A2472]">{formLabelDetail}</label>
               <textarea 
                 rows={3}
                 required
                 value={details}
                 onChange={(e) => setDetails(e.target.value)}
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-[10px] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 transition-all font-medium resize-none"
+                className="site-input resize-none"
               />
             </div>
 
             <button 
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-[10px] font-black text-sm tracking-wide shadow-xl shadow-blue-600/30 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50"
+              className="site-btn w-full"
             >
               {isSubmitting ? (
                 <>
@@ -540,28 +438,6 @@ export const ContactPage: React.FC = () => {
               )}
             </button>
           </form>
-        </motion.div>
-      </section>
-
-      {/* Social Media Card - Full Width */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 pb-16">
-        <motion.div variants={itemVariants} initial="hidden" whileInView="visible" viewport={{ once: true }} className="bg-[#0A2472] p-8 rounded-[10px] border border-[#0A2472]/30 shadow-sm">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <p className="text-[10px] font-black tracking-widest text-white/70 uppercase mb-1">{socialLabel}</p>
-              <p className="text-sm text-white/90 font-medium">{socialSub}</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <a href="https://instagram.com/indiekraf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 rounded-[10px] text-sm font-bold text-white transition-colors border border-white/10">
-                <Instagram className="w-4 h-4" />
-                @indiekraf
-              </a>
-              <a href="https://linkedin.com/company/indiekraf" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-6 py-3 bg-white/10 hover:bg-white/20 rounded-[10px] text-sm font-bold text-white transition-colors border border-white/10">
-                <Linkedin className="w-4 h-4" />
-                Indiekraf
-              </a>
-            </div>
-          </div>
         </motion.div>
       </section>
 

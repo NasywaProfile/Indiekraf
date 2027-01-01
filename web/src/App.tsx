@@ -18,10 +18,14 @@ import AboutPage from './components/AboutPage';
 import ServicesPage from './components/ServicesPage';
 import PortfolioPage from './components/PortfolioPage';
 import BlogPage from './components/BlogPage';
+import ResearchPage from './components/ResearchPage';
 import { ContactPage } from './components/ContactPage';
 import PageOnProgress from './components/PageOnProgress';
+import SiteLink from './components/SiteLink';
+import { PAGE_PATHS, PageKey, pageFromId, parsePath, updateHead, updateHeadForPage } from './routes';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { isPreview } from './preview';
 
 // Error Boundary to prevent blank screen on runtime errors
 class ErrorBoundary extends React.Component<
@@ -87,57 +91,45 @@ export default function App() {
 function AppContent() {
   const [isPortfolioOpen, setIsPortfolioOpen] = useState(false);
   const [isBlogOpen, setIsBlogOpen] = useState(false);
-  const [isInitialLoading, setIsInitialLoading] = useState(true);
-  const [isRevealed, setIsRevealed] = useState(false);
+  const [isInitialLoading, setIsInitialLoading] = useState(!isPreview);
+  const [isRevealed, setIsRevealed] = useState(isPreview);
   const [isAnimationComplete, setIsAnimationComplete] = useState(false);
-  const [currentPage, setCurrentPage] = useState<'home' | 'pricing' | 'about' | 'services' | 'portfolio' | 'blog' | 'contact' | 'progress'>('home');
-  const { t } = useLanguage();
+  const [initial] = useState(() => parsePath(window.location.pathname));
+  const [currentPage, setCurrentPage] = useState<PageKey | 'progress' | 'notfound'>(initial.page);
+  const [articleId, setArticleId] = useState<string | null>(initial.articleId);
+  const { t, language } = useLanguage();
+
+  const goToPage = (page: PageKey) => {
+    if (window.location.pathname !== PAGE_PATHS[page] || window.location.hash || window.location.search) {
+      window.history.pushState(null, '', PAGE_PATHS[page]);
+    }
+    setArticleId(null);
+    setCurrentPage(page);
+    updateHeadForPage(page);
+    // Halaman Riset membaca ?id= dari alamat, jadi beri tahu kalau alamatnya berubah.
+    if (page === 'research') window.dispatchEvent(new PopStateEvent('popstate'));
+  };
+
+  const openArticle = (post: { id: string; path?: string; title: string; description: string }) => {
+    if (!post.path) return;
+    window.history.pushState(null, '', post.path);
+    setArticleId(post.id);
+    setCurrentPage('blog');
+    updateHead(post.path, post.title, post.description);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleScrollTo = (rawId: string) => {
     const id = (rawId || '').replace('#', '').trim().toLowerCase();
-    if (id === 'portfolio') {
-      setCurrentPage('portfolio');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    if (id === 'blog') {
-      setCurrentPage('blog');
+    const page = pageFromId(id);
+    if (page) {
+      goToPage(page);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
-    if (id === 'pricing' || id === 'pricelist') {
-      setCurrentPage('pricing');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    if (id === 'services' || id === 'service' || id === 'layanan') {
-      setCurrentPage('services');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    if (id === 'about' || id === 'tentang') {
-      setCurrentPage('about');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    if (id === 'home' || id === 'beranda') {
-      setCurrentPage('home');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    if (id === 'contact' || id === 'hubungi') {
-      setCurrentPage('contact');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    if (currentPage !== 'home') {
-      setCurrentPage('home');
+    if (window.location.pathname !== '/') {
+      goToPage('home');
       setTimeout(() => {
         const element = document.getElementById(id);
         if (element) {
@@ -147,8 +139,7 @@ function AppContent() {
       return;
     }
 
-    const targetId = id === 'contact' ? 'contact' : id;
-    const element = document.getElementById(targetId);
+    const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -164,6 +155,18 @@ function AppContent() {
       document.body.style.overflow = '';
     };
   }, [isInitialLoading]);
+
+  // Tombol kembali/maju peramban
+  React.useEffect(() => {
+    const handlePopState = () => {
+      const next = parsePath(window.location.pathname);
+      setCurrentPage(next.page);
+      setArticleId(next.articleId);
+      if (next.page !== 'notfound' && !next.articleId) updateHeadForPage(next.page);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   React.useEffect(() => {
     const handleHashScroll = () => {
@@ -269,11 +272,21 @@ function AppContent() {
             </>
           ) : currentPage === 'blog' ? (
             <>
-              <BlogPage 
+              <BlogPage
+                articleId={articleId}
+                onOpenArticle={openArticle}
+                onBackToList={() => handleScrollTo('blog')}
                 onBackToHome={() => handleScrollTo('home')} 
                 onScrollToContact={() => handleScrollTo('contact')} 
               />
               {/* Section 7: Let's Work Together (CTA) */}
+              <div id="contact" className="relative z-30 bg-white">
+                <CTA isCombined={false} />
+              </div>
+            </>
+          ) : currentPage === 'research' ? (
+            <>
+              <ResearchPage />
               <div id="contact" className="relative z-30 bg-white">
                 <CTA isCombined={false} />
               </div>
@@ -293,11 +306,23 @@ function AppContent() {
           ) : currentPage === 'contact' ? (
             <>
               <ContactPage />
-              {/* Section 7: Let's Work Together (CTA) */}
-              <div id="contact-cta" className="relative z-30 bg-white">
-                <CTA isCombined={false} />
-              </div>
             </>
+          ) : currentPage === 'notfound' ? (
+            <section className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-24 bg-white">
+              <h1 className="text-page font-sans font-extrabold text-[#0A2472] mb-4">
+                {language === 'id' ? 'Halaman tidak ditemukan' : 'Page not found'}
+              </h1>
+              <p className="text-sm text-slate-600 mb-8">
+                {language === 'id' ? 'Alamat yang Anda buka tidak tersedia atau sudah dipindahkan.' : 'The address you opened is unavailable or has moved.'}
+              </p>
+              <SiteLink
+                to="home"
+                onNavigate={() => handleScrollTo('home')}
+                className="site-btn"
+              >
+                {language === 'id' ? 'Kembali ke Beranda' : 'Back to Home'}
+              </SiteLink>
+            </section>
           ) : currentPage === 'progress' ? (
             <PageOnProgress onBackToPortfolio={() => setCurrentPage('portfolio')} />
           ) : (

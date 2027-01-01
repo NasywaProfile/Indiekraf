@@ -43,17 +43,17 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', duration: 0.5 }}
-            className="relative bg-white w-full max-w-5xl rounded-[10px] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] z-10 border border-slate-100"
+            className="relative bg-white w-full max-w-5xl rounded-box shadow-2xl overflow-hidden flex flex-col max-h-[90vh] z-10 border border-slate-100"
             id="modal-content-wrapper"
           >
             {/* Header */}
             <div className="flex justify-between items-center px-6 py-4 md:px-8 md:py-5 border-b border-slate-100 shrink-0 bg-white" id="modal-header">
-              <h3 className="font-sans font-extrabold text-[#0A2472] text-lg sm:text-xl">
+              <h3 className="font-sans font-bold text-[#0A2472] text-sub">
                 {title}
               </h3>
               <button
                 onClick={onClose}
-                className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-[10px] transition-all duration-200 cursor-pointer"
+                className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-box transition-all duration-200 cursor-pointer"
                 id="modal-close-btn"
               >
                 <X className="w-5 h-5 sm:w-6 h-6" />

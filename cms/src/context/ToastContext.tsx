@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
 import ToastContainer, { ToastMessage, ConfirmDialogOptions } from '../components/ToastContainer';
 
 interface ToastContextType {
@@ -26,12 +26,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     setToasts(prev => prev.filter(t => t.id !== id));
   }, []);
 
-  const toast = {
+  const toast = useMemo(() => ({
     success: (message: string, title?: string) => addToast('success', message, title || 'Berhasil'),
     error: (message: string, title?: string) => addToast('error', message, title || 'Gagal'),
     warning: (message: string, title?: string) => addToast('warning', message, title || 'Peringatan'),
     info: (message: string, title?: string) => addToast('info', message, title || 'Informasi'),
-  };
+  }), [addToast]);
 
   const confirmDialog = useCallback((options: ConfirmDialogOptions) => {
     setConfirmConfig(options);

@@ -12,13 +12,13 @@ class PressReleaseController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => 'nullable|string',
-            'subtitle' => 'nullable|string',
-            'article' => 'nullable|string',
-            'imageUrl' => 'nullable|string',
-            'name' => 'nullable|string',
-            'email' => 'nullable|email',
-            'details' => 'nullable|string',
+            'title' => 'nullable|string|max:300',
+            'subtitle' => 'nullable|string|max:500',
+            'article' => 'nullable|string|max:50000',
+            'imageUrl' => 'nullable|string|max:500',
+            'name' => 'nullable|string|max:200',
+            'email' => 'nullable|email|max:254',
+            'details' => 'nullable|string|max:10000',
         ]);
 
         $destinationSetting = SiteSetting::where('key', 'email_destination_press_release')->first();

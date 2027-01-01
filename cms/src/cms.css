@@ -1,0 +1,135 @@
+/* Tampilan CMS. Ukuran dasar 16px supaya nyaman dibaca; website memakai 14px. */
+@layer theme, base, components, utilities;
+
+html {
+  font-size: 16px;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  background-color: #f5f7fb;
+}
+
+@layer components {
+  .cms-card {
+    background: #fff;
+    border: 1px solid #dfe5f0;
+    border-radius: var(--radius-box);
+  }
+
+  .cms-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .cms-help {
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #586579;
+  }
+
+  .cms-input {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #0f172a;
+    background: #fff;
+    border: 1px solid #b8c3d6;
+    border-radius: 10px;
+  }
+  textarea.cms-input {
+    field-sizing: content;
+    max-height: 32rem;
+  }
+  .cms-input::placeholder {
+    color: #7b889c;
+  }
+  .cms-input:hover {
+    border-color: #8fa0bd;
+  }
+  .cms-input:focus-visible {
+    border-color: #1d4ed8;
+    outline: 3px solid rgb(29 78 216 / 0.18);
+  }
+
+  .cms-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    color: #0a2472;
+    background: #fff;
+    border: 1px solid #b8c3d6;
+    border-radius: 10px;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .cms-btn:hover {
+    background: #eef3fd;
+    border-color: #8fa0bd;
+  }
+  .cms-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .cms-btn-main {
+    color: #fff;
+    background: #0a2472;
+    border-color: #0a2472;
+  }
+  .cms-btn-main:hover {
+    background: #123396;
+    border-color: #123396;
+  }
+  .cms-btn-danger {
+    color: #b91c1c;
+    border-color: #f0c4c4;
+  }
+  .cms-btn-danger:hover {
+    background: #fef2f2;
+    border-color: #e39a9a;
+  }
+
+  .cms-icon-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: #475569;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.15s;
+  }
+  .cms-icon-btn:hover {
+    color: #0a2472;
+    background: #e8eefb;
+  }
+  .cms-icon-btn:disabled {
+    cursor: default;
+    opacity: 0.3;
+  }
+}
+
+/* Penanda fokus yang sama di semua tombol, tautan, dan saklar. */
+#admin-root :is(button, a, summary, [role='switch'], [role='tab']):focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
+#admin-root .cms-dark :is(button, a):focus-visible {
+  outline-color: #fff;
+  outline-offset: -3px;
+}

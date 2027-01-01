@@ -82,13 +82,13 @@ export default function Portfolio({ isModal = false }: PortfolioProps) {
       {/* Header */}
       {!isModal && (
         <div className="text-center max-w-3xl mx-auto mb-16" id="portfolio-header">
-          <div className="inline-flex items-center px-3 py-1 rounded-[10px] text-xs font-bold bg-[#0A2472]/5 text-[#0A2472] tracking-wider uppercase font-mono mb-4">
+          <div className="inline-flex items-center px-3 py-1 rounded-box text-xs font-bold bg-[#0A2472]/5 text-[#0A2472] tracking-wider uppercase font-mono mb-4">
             {t('portfolio.badge')}
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
+          <h2 className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
             {t('portfolio.title')}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-500 leading-relaxed font-medium">
+          <p className="mt-4 text-sm text-slate-600 leading-relaxed">
             {t('portfolio.subtitle')}
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function Portfolio({ isModal = false }: PortfolioProps) {
               rel="noopener noreferrer"
               onClick={handleClick}
               whileHover={{ y: -6 }}
-              className="block bg-slate-50 rounded-[10px] overflow-hidden border border-slate-100 group shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer"
+              className="block bg-slate-50 rounded-box overflow-hidden border border-slate-100 group shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer"
               id={`portfolio-project-${i}`}
             >
               {/* Image box */}
@@ -134,7 +134,7 @@ export default function Portfolio({ isModal = false }: PortfolioProps) {
                 </div>
                 {/* Floating Tag */}
                 {(project.tag || project.tag_en) && (
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-[10px] text-xs font-bold text-[#0A2472] shadow-sm uppercase">
+                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-box text-xs font-bold text-[#0A2472] shadow-sm uppercase">
                     {language === 'id' ? project.tag : (project.tag_en || project.tag)}
                   </div>
                 )}
@@ -145,7 +145,7 @@ export default function Portfolio({ isModal = false }: PortfolioProps) {
                 <p className="text-xs font-bold tracking-widest text-[#0A2472] uppercase font-mono mb-2">
                   {language === 'id' ? project.category : (project.category_en || project.category)}
                 </p>
-                <h3 className="text-sm sm:text-base md:text-lg font-sans font-bold text-[#0A2472] group-hover:text-[#0A2472] transition-colors line-clamp-1">
+                <h3 className="text-sub font-sans font-bold text-[#0A2472] group-hover:text-[#0A2472] transition-colors line-clamp-1">
                   {language === 'id' ? project.title : (project.title_en || project.title)}
                 </h3>
               </div>
@@ -161,21 +161,21 @@ export default function Portfolio({ isModal = false }: PortfolioProps) {
           onClick={() => setActivePopupProject(null)}
         >
           <div
-            className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full flex flex-col max-h-[88vh] relative border border-white/20 overflow-hidden z-[100000]"
+            className="bg-white rounded-box shadow-2xl max-w-3xl w-full flex flex-col max-h-[88vh] relative border border-white/20 overflow-hidden z-[100000]"
             onClick={e => e.stopPropagation()}
           >
             <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50/80 shrink-0">
               <div className="pr-4">
-                <span className="text-[9px] font-extrabold text-[#0A2472] uppercase tracking-widest bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
+                <span className="text-xs font-bold text-[#0A2472] uppercase tracking-widest bg-blue-50 px-2 py-0.5 rounded border border-blue-100">
                   {language === 'id' ? activePopupProject.category : (activePopupProject.category_en || activePopupProject.category)}
                 </span>
-                <h3 className="text-sm sm:text-base font-extrabold text-[#0A2472] mt-0.5 line-clamp-1">
+                <h3 className="text-sub font-bold text-[#0A2472] mt-0.5 line-clamp-1">
                   {language === 'id' ? (activePopupProject.title || activePopupProject.title_en) : (activePopupProject.title_en || activePopupProject.title)}
                 </h3>
               </div>
               <button
                 onClick={() => setActivePopupProject(null)}
-                className="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors shrink-0 cursor-pointer"
+                className="p-1.5 sm:p-2 rounded-box bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-800 transition-colors shrink-0 cursor-pointer"
                 title="Tutup Modal"
               >
                 <X className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -185,7 +185,7 @@ export default function Portfolio({ isModal = false }: PortfolioProps) {
               <img
                 src={activePopupProject.popup_image_url || activePopupProject.image_url || activePopupProject.image || '/gambar.jpg'}
                 alt={activePopupProject.title}
-                className="max-h-[48vh] sm:max-h-[54vh] w-auto max-w-full object-contain rounded-lg shadow-2xl block"
+                className="max-h-[48vh] sm:max-h-[54vh] w-auto max-w-full object-contain rounded-box shadow-2xl block"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
                   if (target.src !== window.location.origin + '/gambar.jpg') {
@@ -195,7 +195,7 @@ export default function Portfolio({ isModal = false }: PortfolioProps) {
               />
             </div>
             <div className="px-4 py-3 sm:px-5 sm:py-4 bg-white border-t border-slate-100 shrink-0">
-              <p className="text-xs text-slate-600 leading-relaxed font-medium line-clamp-3">
+              <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                 {language === 'id' ? (activePopupProject.description || activePopupProject.description_en) : (activePopupProject.description_en || activePopupProject.description)}
               </p>
               {activePopupProject.link_url && (
@@ -204,7 +204,7 @@ export default function Portfolio({ isModal = false }: PortfolioProps) {
                     href={activePopupProject.link_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0A2472] text-white text-xs font-bold rounded-xl hover:bg-blue-900 transition-all shadow-md active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0A2472] text-white text-xs font-bold rounded-box hover:bg-blue-900 transition-all shadow-md active:scale-95"
                   >
                     <span>{language === 'id' ? 'Buka Link Proyek' : 'Visit Project Link'}</span>
                     <ExternalLink className="w-3.5 h-3.5" />

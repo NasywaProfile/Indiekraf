@@ -4,13 +4,15 @@ import { useLanguageOptional } from '../context/LanguageContext';
 interface LogoProps {
   className?: string;
   size?: number;
+  /** Versi putih untuk latar gelap. */
+  onDark?: boolean;
 }
 
-export default function Logo({ className = '', size = 28 }: LogoProps) {
+export default function Logo({ className = '', size = 28, onDark = false }: LogoProps) {
   const [hasError, setHasError] = useState(false);
   const langContext = useLanguageOptional();
   const settings = langContext?.settings || {};
-  const customLogoUrl = settings['site_logo_url'] || '/logo.png';
+  const customLogoUrl = onDark ? '/logo-full-white.png' : settings['site_logo_url'] || '/logo-full.png';
 
   React.useEffect(() => {
     setHasError(false);
@@ -21,9 +23,8 @@ export default function Logo({ className = '', size = 28 }: LogoProps) {
       <img
         src={customLogoUrl}
         alt="Indiekraf Logo"
-        style={{ height: `${size}px`, width: 'auto' }}
         onError={() => setHasError(true)}
-        className={`${className} object-contain max-h-7 h-7`}
+        className={`${className} object-contain`}
         referrerPolicy="no-referrer"
         id="logo-image"
       />

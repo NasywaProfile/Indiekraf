@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import PlanCard from './PlanCard';
+import PageHeader from './PageHeader';
+import { motion } from 'motion/react';
 import { 
-  Check, 
   ArrowRight, 
   ArrowLeft, 
   Star, 
@@ -14,9 +15,10 @@ import {
   Globe,
   MessageSquare,
   Megaphone,
-  Layout
+  Layout,
+  Target
 } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
+import { siteIcon } from '../icons';
 import { useLanguage } from '../context/LanguageContext';
 
 interface PricingPageProps {
@@ -679,42 +681,41 @@ interface PricingSectionProps {
 
 function PricingSection({ section, language, onScrollToContact }: PricingSectionProps) {
   const IconComponent = section.icon;
-
   return (
     <div
       key={section.id}
-      className="py-6 md:py-8 w-full flex flex-col justify-start relative overflow-visible"
+      className="w-full flex flex-col justify-start relative overflow-visible"
       id={`pricing-section-${section.id}`}
     >
       <div className="w-full relative z-10">
         {/* Section Header: Extremely sleek, modern left-aligned heading with no heavy border lines */}
         <div 
-          className="flex flex-col md:flex-row md:items-center justify-between mb-8 pb-3 gap-4" 
+          className="flex flex-col md:flex-row md:items-center justify-between mb-2 gap-4" 
           id={`pricing-header-${section.id}`}
         >
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-[10px] bg-white border border-[#0A2472]/10 flex items-center justify-center text-[#0A2472] shrink-0 shadow-3xs hover:rotate-6 transition-transform duration-300">
-              <IconComponent className="w-5.5 h-5.5" />
+            <div className="site-icon">
+              <IconComponent className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#2563EB] block mb-0.5">
-                {language === 'id' ? section.subtitle : section.subtitle_en}
+              <span className="site-eyebrow block">
+                {language === 'id' ? section.subtitle : section.subtitle_en || section.subtitle}
               </span>
-              <h2 className="text-xl sm:text-2xl font-sans font-extrabold text-[#0A2472] tracking-tight">
-                {language === 'id' ? section.title : section.title_en}
+              <h2 className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight">
+                {language === 'id' ? section.title : section.title_en || section.title}
               </h2>
             </div>
           </div>
         </div>
 
         {/* 4-Column Card Grid with beautiful spacing */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 pt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
           {section.plans.map((plan, planIdx) => {
             const isBestValue = plan.badge === 'BEST VALUE' || plan.badge === 'POPULER' || plan.badge === 'PREMIUM' || (plan as any).is_best_value;
             const badgeStr = plan.badge || 'STARTER';
-            const rawBullets = language === 'id' ? plan.bullets : plan.bullets_en;
+            const rawBullets = language !== 'id' && plan.bullets_en?.length ? plan.bullets_en : plan.bullets;
             const bulletsList = Array.isArray(rawBullets) ? rawBullets : [];
-            const rawSubtitle = language === 'id' ? plan.subtitle : plan.subtitle_en;
+            const rawSubtitle = language === 'id' ? plan.subtitle : plan.subtitle_en || plan.subtitle;
 
             const itemsToRender = bulletsList.length > 0
               ? bulletsList
@@ -723,121 +724,21 @@ function PricingSection({ section, language, onScrollToContact }: PricingSection
             const showSubtitleAbove = bulletsList.length > 0 && Boolean(rawSubtitle);
 
             return (
-              <motion.div
+              <PlanCard
                 key={plan.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, margin: "-50px" }}
-                transition={{ duration: 0.45, delay: planIdx * 0.05, ease: "easeOut" }}
-                whileHover={isBestValue 
-                  ? { y: -6, scale: 1.015, boxShadow: '0 20px 35px -5px rgba(10,36,114,.30)' }
-                  : { y: -5, scale: 1.015, boxShadow: '0 15px 30px -5px rgba(10,36,114,.12)' }
-                }
-                className={isBestValue 
-                  ? "bg-gradient-to-b from-[#0A2472] via-[#0E2F8D] to-[#081B57] text-white rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-xl relative z-10 border-2 border-blue-400/60 h-full hover:z-20 overflow-hidden group" 
-                  : "bg-white text-[#0A2472] rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-sm border border-slate-200/90 relative h-full hover:shadow-xl hover:border-[#0A2472]/30 hover:z-20 group"
-                }
-                id={`pricing-card-${plan.id}`}
-              >
-                {/* Visual Accent/Glow inside Best Value card */}
-                {isBestValue && (
-                  <>
-                    <div className="absolute -top-16 -right-16 w-44 h-44 bg-blue-400/20 rounded-full blur-3xl pointer-events-none group-hover:bg-blue-400/35 transition-all duration-500" />
-                    <div className="absolute top-3.5 right-3.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow-sm z-20">
-                      {badgeStr}
-                    </div>
-                  </>
-                )}
-
-                {/* Price Display */}
-                <div className="text-center mt-1 mb-2">
-                  <span className={`inline-block px-2.5 py-0.5 rounded-full text-[9px] uppercase font-extrabold tracking-widest mb-1.5 ${isBestValue ? 'bg-white/10 text-white/80' : 'bg-blue-50 text-blue-700'}`}>
-                    {language === 'id' ? 'MULAI DARI' : 'STARTING FROM'}
-                  </span>
-                  <div className="flex items-baseline justify-center mt-1 gap-1 flex-wrap">
-                    {(() => {
-                      const rawPrice = language === 'id' ? plan.price : plan.price_en;
-                      const slashIdx = rawPrice.indexOf('/');
-                      if (slashIdx === -1) {
-                        return (
-                          <span className={`text-2xl sm:text-3xl font-sans font-black tracking-tight ${isBestValue ? 'text-white' : 'text-[#0A2472]'}`}>
-                            {rawPrice}
-                          </span>
-                        );
-                      }
-                      const amount = rawPrice.slice(0, slashIdx).trim();
-                      const unit = rawPrice.slice(slashIdx).trim(); // e.g. "/ Post"
-                      return (
-                        <>
-                          <span className={`text-2xl sm:text-3xl font-sans font-black tracking-tight ${isBestValue ? 'text-white' : 'text-[#0A2472]'}`}>
-                            {amount}
-                          </span>
-                          <span className={`text-[11px] font-semibold ml-0.5 ${isBestValue ? 'text-white/75' : 'text-slate-400'}`}>
-                            {unit}
-                          </span>
-                        </>
-                      );
-                    })()}
-                  </div>
-                </div>
-
-                {/* Title */}
-                <div className="text-center mb-4">
-                  <h3 className={`text-sm sm:text-base font-sans font-extrabold tracking-tight leading-snug ${isBestValue ? 'text-white' : 'text-[#0A2472]'}`}>
-                    {language === 'id' ? plan.name : plan.name_en}
-                  </h3>
-                  {showSubtitleAbove && (
-                    <p className={`mt-1 text-xs font-medium leading-relaxed ${isBestValue ? 'text-white/80' : 'text-slate-500'}`}>
-                      {rawSubtitle}
-                    </p>
-                  )}
-                </div>
-
-                {/* Main Action Button */}
-                {plan.btn_link ? (
-                  <a
-                    href={plan.btn_link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`block w-full py-2.5 px-4 rounded-xl text-xs font-extrabold tracking-wide text-center transition-all duration-300 cursor-pointer shadow-md ${
-                      isBestValue
-                        ? 'bg-white text-[#0A2472] hover:bg-blue-50 hover:shadow-lg active:scale-[0.98]'
-                        : 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white hover:from-[#1D4ED8] hover:to-[#1E40AF] hover:shadow-lg shadow-blue-500/20 active:scale-[0.98]'
-                    }`}
-                    id={`price-btn-${plan.id}`}
-                  >
-                    {language === 'id' ? (plan.btn_text_id || 'Hubungi Kami') : (plan.btn_text_en || 'Contact Us')}
-                  </a>
-                ) : (
-                  <button
-                    onClick={onScrollToContact}
-                    className={`w-full py-2.5 px-4 rounded-xl text-xs font-extrabold tracking-wide text-center transition-all duration-300 cursor-pointer shadow-md ${
-                      isBestValue
-                        ? 'bg-white text-[#0A2472] hover:bg-blue-50 hover:shadow-lg active:scale-[0.98]'
-                        : 'bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] text-white hover:from-[#1D4ED8] hover:to-[#1E40AF] hover:shadow-lg shadow-blue-500/20 active:scale-[0.98]'
-                    }`}
-                    id={`price-btn-${plan.id}`}
-                  >
-                    {language === 'id' ? (plan.btn_text_id || 'Hubungi Kami') : (plan.btn_text_en || 'Contact Us')}
-                  </button>
-                )}
-
-                {/* Divider & Feature list */}
-                {itemsToRender.length > 0 && (
-                  <ul className={`mt-4 pt-4 border-t space-y-2 text-left flex-1 ${isBestValue ? 'border-white/15' : 'border-slate-100'}`}>
-                    {itemsToRender.map((bullet, idx) => (
-                      <li key={idx} className="flex items-start text-xs font-medium leading-relaxed">
-                        <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mr-2 mt-0.5 ${isBestValue ? 'bg-white/15 text-blue-200' : 'bg-blue-50 text-[#2563EB]'}`}>
-                          <Check className="w-2.5 h-2.5 stroke-[3]" />
-                        </div>
-                        <span className={isBestValue ? 'text-white/90' : 'text-slate-600'}>
-                          {bullet}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </motion.div>
+                id={plan.id}
+                index={planIdx}
+                isEn={language !== 'id'}
+                name={(language === 'id' ? plan.name : plan.name_en) || plan.name || ''}
+                subtitle={showSubtitleAbove ? rawSubtitle : ''}
+                price={(language === 'id' ? plan.price : plan.price_en) || plan.price || ''}
+                bullets={itemsToRender}
+                badge={badgeStr}
+                highlighted={Boolean(isBestValue)}
+                buttonText={language === 'id' ? ((plan as any).btn_text_id || 'Hubungi Kami') : ((plan as any).btn_text_en || 'Contact Us')}
+                href={(plan as any).btn_link || undefined}
+                onClick={onScrollToContact}
+              />
             );
           })}
         </div>
@@ -882,7 +783,7 @@ export default function PricingPage({ onBackToHome, onScrollToContact }: Pricing
       if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
         dynamicCategories = parsed.map((cat: any) => ({
           ...cat,
-          icon: (LucideIcons as any)[cat.icon] || LucideIcons.Target,
+          icon: siteIcon(cat.icon, Target),
           plans: []
         }));
       }
@@ -950,133 +851,37 @@ export default function PricingPage({ onBackToHome, onScrollToContact }: Pricing
 
   return (
     <div className="bg-white min-h-screen relative overflow-visible" id="pricing-page-root">
-      {/* Header block with #EEF3FF background */}
-      <div className="bg-[#EEF3FF] py-12 md:py-16 relative overflow-hidden" id="pricing-header-banner">
-        {/* Background soft ambient graphics */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
-          <div className="absolute top-0 left-1/4 w-[700px] h-[700px] bg-blue-100/20 rounded-full blur-3xl pointer-events-none" />
+      <PageHeader
+        badge={settings[`pricing_page_badge_${language === 'id' ? 'id' : 'en'}`]}
+        title={language === 'id' ? (settings['pricing_hero_title_id'] || 'Pilih paket bangun lebih cerdas') : (settings['pricing_hero_title_en'] || 'Pick a plan build smarter')}
+        subtitle={language === 'id'
+          ? (settings['pricing_hero_desc_id'] || 'Pilih paket yang sesuai dengan visi Anda, dirancang untuk solo founder, tim yang berkembang pesat, dan agensi SaaS modern.')
+          : (settings['pricing_hero_desc_en'] || 'Choose a plan that scales with your vision built for solo founders, fast growing teams and modern SaaS agencies.')}
+      >
+        <div className="flex flex-wrap justify-center gap-2" id="pricing-category-container">
+          {displayCategories.map((catName) => {
+            const catObj = dynamicCategories.find(c => c.categoryName === catName);
+            const label = catName === 'Semua'
+              ? (language === 'id' ? 'Semua' : 'All')
+              : (language === 'id' ? catName : (catObj?.categoryName_en || catName));
+
+            return (
+              <button
+                key={catName}
+                type="button"
+                onClick={() => handleCategoryClick(catName)}
+                aria-pressed={selectedCategory === catName}
+                className="site-chip"
+                id={`pricing-filter-${catName.toLowerCase().replace(' ', '-')}`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
+      </PageHeader>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Title & Subtitle Left-Aligned in Top-Left Corner with sleek word-by-word elegant reveal animation */}
-          <div className="text-left max-w-4xl mb-8" key={language}>
-            <motion.h1 
-              variants={{
-                hidden: { opacity: 0 },
-                visible: {
-                  opacity: 1,
-                  transition: {
-                    staggerChildren: 0.06,
-                    delayChildren: 0.1,
-                  }
-                }
-              }}
-              initial="hidden"
-              animate="visible"
-              className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-tight mb-3 leading-tight text-[#0A2472] flex flex-wrap"
-              id="pricing-hero-title"
-            >
-              {(language === 'id' ? (settings['pricing_hero_title_id'] || 'Pilih paket bangun lebih cerdas') : (settings['pricing_hero_title_en'] || 'Pick a plan build smarter')).split(" ").map((word, index) => (
-                <motion.span
-                  key={index}
-                  variants={{
-                    hidden: { opacity: 0, y: 12 },
-                    visible: { 
-                      opacity: 1, 
-                      y: 0, 
-                      transition: { 
-                        duration: 0.6, 
-                        ease: [0.16, 1, 0.3, 1] 
-                      } 
-                    }
-                  }}
-                  className="inline-block mr-2 sm:mr-3"
-                >
-                  {word}
-                </motion.span>
-              ))}
-            </motion.h1>
-
-            <motion.p
-              variants={{
-                hidden: { opacity: 0 },
-                visible: {
-                  opacity: 1,
-                  transition: {
-                    staggerChildren: 0.02,
-                    delayChildren: 0.4,
-                  }
-                }
-              }}
-              initial="hidden"
-              animate="visible"
-              className="text-slate-500 text-xs sm:text-sm md:text-base font-sans font-medium leading-relaxed max-w-2xl flex flex-wrap"
-            >
-              {(language === 'id' 
-                ? (settings['pricing_hero_desc_id'] || 'Pilih paket yang sesuai dengan visi Anda, dirancang untuk solo founder, tim yang berkembang pesat, dan agensi SaaS modern.') 
-                : (settings['pricing_hero_desc_en'] || 'Choose a plan that scales with your vision built for solo founders, fast growing teams and modern SaaS agencies.')
-              ).split(" ").map((word, index) => (
-                <motion.span
-                  key={index}
-                  variants={{
-                    hidden: { opacity: 0, y: 8 },
-                    visible: { 
-                      opacity: 1, 
-                      y: 0, 
-                      transition: { 
-                        duration: 0.5, 
-                        ease: [0.16, 1, 0.3, 1] 
-                      } 
-                    }
-                  }}
-                  className="inline-block mr-1.5"
-                >
-                  {word}
-                </motion.span>
-              ))}
-            </motion.p>
-          </div>
-
-          {/* Category Filter Buttons directly below the Title, Left-Aligned */}
-          <div className="text-left" id="pricing-category-container">
-            <div 
-              className="flex flex-wrap items-center justify-start gap-2" 
-              id="pricing-category-scroll"
-            >
-              {displayCategories.map((catName) => {
-                const isActive = selectedCategory === catName;
-                
-                let label = catName;
-                if (catName === 'Semua') {
-                  label = language === 'id' ? 'Semua' : 'All';
-                } else {
-                  // Find category object to check translation
-                  const catObj = dynamicCategories.find(c => c.categoryName === catName);
-                  label = (language === 'id' ? catName : (catObj?.categoryName_en || catName));
-                }
-                
-                return (
-                  <button
-                    key={catName}
-                    onClick={() => handleCategoryClick(catName)}
-                    className={`px-4 py-2 rounded-[10px] text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 cursor-pointer border ${
-                      isActive
-                        ? 'bg-[#0A2472] text-white border-[#0A2472] shadow-sm shadow-[#0A2472]/20 scale-[1.02] z-10'
-                        : 'bg-white text-slate-700 hover:text-[#0A2472] border-slate-200 hover:border-[#0A2472]/30 hover:bg-slate-50'
-                    }`}
-                    id={`pricing-filter-${catName.toLowerCase().replace(' ', '-')}`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Pricing list body with bg-white */}
-      <div className="bg-white py-12 md:py-16" id="pricing-list-wrapper">
+      <div className="bg-tint py-12 md:py-16" id="pricing-list-wrapper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Pricing List Container unified in the same layout with clean fade and layout shift animations */}
           <motion.div 
@@ -1084,7 +889,7 @@ export default function PricingPage({ onBackToHome, onScrollToContact }: Pricing
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            className="space-y-12 md:space-y-16" 
+            className="space-y-10 md:space-y-12" 
             id="pricing-categories-stack"
           >
             {filteredSections.map((section) => (

@@ -13,11 +13,11 @@ class ContactController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string',
-            'email' => 'required|email',
-            'whatsapp' => 'required|string',
-            'service' => 'required|string',
-            'details' => 'required|string',
+            'name' => 'required|string|max:200',
+            'email' => 'required|email|max:254',
+            'whatsapp' => 'required|string|max:50',
+            'service' => 'required|string|max:200',
+            'details' => 'required|string|max:10000',
         ]);
 
         $destinationSetting = SiteSetting::where('key', 'email_destination_contact')->first();

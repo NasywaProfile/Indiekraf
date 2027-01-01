@@ -9,19 +9,6 @@ export interface AdminUser {
   name: string;
 }
 
-export type AdminPage = 
-  | 'dashboard'
-  | 'home'
-  | 'about'
-  | 'services'
-  | 'pricing'
-  | 'portfolio'
-  | 'blog'
-  | 'contact'
-  | 'navbar'
-  | 'cta_footer'
-  | 'email_settings';
-
 export default function AdminApp() {
   return (
     <ToastProvider>
@@ -33,7 +20,6 @@ export default function AdminApp() {
 function AdminContent() {
   const [user, setUser] = useState<AdminUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState<AdminPage>('navbar');
 
   // Check existing token on mount
   useEffect(() => {
@@ -98,13 +84,6 @@ function AdminContent() {
     return <LoginPage onLogin={handleLogin} />;
   }
 
-  return (
-    <DashboardLayout
-      user={user}
-      currentPage={currentPage}
-      onNavigate={setCurrentPage}
-      onLogout={handleLogout}
-    />
-  );
+  return <DashboardLayout user={user} onLogout={handleLogout} />;
 }
 

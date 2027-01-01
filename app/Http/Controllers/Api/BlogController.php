@@ -26,7 +26,7 @@ class BlogController extends Controller
 
     public function show($id)
     {
-        $post = BlogPost::find($id);
+        $post = BlogPost::where('is_published', true)->find($id);
         if (!$post) {
             return response()->json(['error' => 'Post not found'], 404);
         }

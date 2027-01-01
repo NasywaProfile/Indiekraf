@@ -112,4 +112,16 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    | Admin CMS. Username & password hanya dipakai seeder saat membuat akun
+    | pertama. Master key dipakai sampai diganti lewat CMS. Jangan beri nilai
+    | bawaan di sini: repo ini publik.
+    */
+
+    'admin' => [
+        'username' => env('ADMIN_USERNAME', 'indiekraf'),
+        'password' => env('ADMIN_PASSWORD'),
+        'master_key' => env('ADMIN_MASTER_KEY'),
+    ],
+
 ];

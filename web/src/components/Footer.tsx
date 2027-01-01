@@ -1,7 +1,10 @@
 import React from 'react';
-import { Facebook, Instagram, Twitter, Youtube, Linkedin, MessageCircle, Mail, MapPin, Building, Search, Briefcase, Users, Smartphone, BookOpen, PenTool, Layout, Target, Link as LinkIcon, ArrowUpRight, MoveRight, ChevronRight } from 'lucide-react';
+import { MessageCircle, Mail, MapPin, Building, Search, Briefcase, Users, Smartphone, BookOpen, PenTool, Layout, Target, Link as LinkIcon, ArrowUpRight, MoveRight, ChevronRight } from 'lucide-react';
+import { Facebook, Instagram, Youtube, Linkedin } from './SocialIcons';
 import Logo from './Logo';
+import SiteLink from './SiteLink';
 import { useLanguage } from '../context/LanguageContext';
+import { readList } from '../content';
 
 interface FooterProps {
   onScrollTo: (id: string) => void;
@@ -65,50 +68,19 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
   const footerCopyright = language === 'id' ? (settings['footer_copyright_id'] || 'Hak Cipta Dilindungi.') : (settings['footer_copyright_en'] || 'All rights reserved.');
   const footerLocation = language === 'id' ? (settings['footer_location_id'] || 'Malang, Jawa Timur, Indonesia') : (settings['footer_location_en'] || 'Malang, East Java, Indonesia');
 
-  let layananLinks = [
-    { label: 'Indiekraf Media', url: 'media' },
-    { label: 'Indiekraf Studio', url: 'studio' },
-    { label: 'Indiekraf Academy', url: 'academy' },
-    { label: 'Insight Center', url: 'insight' },
-  ];
-
-  try {
-    if (settings['footer_layanan_links']) {
-      const parsed = JSON.parse(settings['footer_layanan_links']);
-      if (Array.isArray(parsed)) {
-        layananLinks = parsed.map((item: any) => ({
-          label: language === 'id' ? item.label_id : item.label_en,
-          url: item.url
-        }));
-      }
-    }
-  } catch (e) { console.error(e); }
-
-  let quickLinks = [
-    { label: t('nav.about'), url: 'about' },
-    { label: t('nav.pricing'), url: 'pricing' },
-    { label: t('nav.portfolio'), url: 'portfolio' },
-    { label: t('nav.contact'), url: 'contact' },
-  ];
-
-  try {
-    if (settings['footer_quick_links']) {
-      const parsed = JSON.parse(settings['footer_quick_links']);
-      if (Array.isArray(parsed)) {
-        quickLinks = parsed.map((item: any) => ({
-          label: language === 'id' ? item.label_id : item.label_en,
-          url: item.url
-        }));
-      }
-    }
-  } catch (e) { console.error(e); }
+  const links = (key: string) => readList(settings, key).map((item) => ({
+    label: (language === 'id' ? item.label_id : item.label_en) || item.label_id,
+    url: item.url || 'home',
+  }));
+  const layananLinks = links('footer_layanan_links');
+  const quickLinks = links('footer_quick_links');
 
   const footerContactEmail = settings['footer_contact_email'] || 'fikar@indiekraf.com';
   const footerContactWa = settings['footer_contact_wa'] || '+62 823-3757-6338';
   const footerContactWeb = settings['footer_contact_web'] || 'www.indiekraf.com';
 
   return (
-    <footer id="footer" className="relative overflow-hidden bg-white border-t border-slate-200/60 pt-16 pb-8 md:pt-20 md:pb-10 lg:pt-24 lg:pb-12 text-[#0A2472]">
+    <footer id="footer" className="relative overflow-hidden bg-white border-t border-slate-200/60 pt-12 pb-8 md:pt-14 text-[#0A2472]">
       
       {/* Background Ambient Glows */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none select-none z-0">
@@ -123,18 +95,20 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
           
           {/* Column 1: Brand details */}
           <div className="md:col-span-4 lg:col-span-4 flex flex-col items-start space-y-4 max-w-sm" id="footer-col-brand">
-            <div 
-              onClick={() => onScrollTo('home')} 
+            <SiteLink
+              to="home"
+              onNavigate={() => onScrollTo('home')}
+              aria-label="Indiekraf"
               className="flex items-center cursor-pointer group inline-flex font-sans"
             >
               {settings['footer_logo'] ? (
-                <img src={settings['footer_logo']} alt="Footer Logo" className="h-7 w-auto object-contain shrink-0 hover:scale-105 transition-transform" />
+                <img src={settings['footer_logo']} alt="Footer Logo" className="h-11 w-auto object-contain shrink-0 hover:scale-105 transition-transform" />
               ) : (
-                <Logo size={26} className="shrink-0 max-h-7 h-7 w-auto hover:scale-105 transition-transform" />
+                <Logo size={26} className="shrink-0 h-11 w-auto hover:scale-105 transition-transform" />
               )}
-            </div>
+            </SiteLink>
 
-            <p className="text-sm leading-relaxed text-slate-500 font-medium text-left">
+            <p className="text-sm leading-relaxed text-slate-600 text-left">
               {footerDesc}
             </p>
 
@@ -146,7 +120,7 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-[10px] bg-white hover:bg-[#0A2472] border border-slate-200/60 flex items-center justify-center text-slate-500 hover:text-white transition-all duration-300 shadow-sm"
+                  className="w-8 h-8 rounded-box bg-white hover:bg-[#0A2472] border border-[#0A2472]/18 flex items-center justify-center text-[#0A2472] hover:text-white transition-colors duration-200"
                   aria-label={label}
                   id={`footer-social-${label.toLowerCase()}`}
                 >
@@ -163,10 +137,10 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
             
             {/* Column 2: Layanan */}
             <div className="flex flex-col items-start space-y-4" id="footer-col-layanan">
-              <h4 className="text-[#0A2472] text-sm font-bold tracking-wider font-sans">
+              <h4 className="text-[#0A2472] text-sm font-bold">
                 {titleLayanan}
               </h4>
-              <ul className="space-y-2.5 text-sm font-medium text-slate-500 text-left">
+              <ul className="space-y-2.5 text-sm font-medium text-slate-600 text-left">
                 {layananLinks.map((link, i) => (
                   <li key={i}>
                     {link.url.startsWith('http') ? (
@@ -179,12 +153,13 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
                         {link.label}
                       </a>
                     ) : (
-                      <button
-                        onClick={() => onScrollTo(link.url)}
+                      <SiteLink
+                        to={link.url}
+                        onNavigate={() => onScrollTo(link.url)}
                         className="hover:text-blue-600 hover:translate-x-1 transition-all cursor-pointer text-left inline-flex"
                       >
                         {link.label}
-                      </button>
+                      </SiteLink>
                     )}
                   </li>
                 ))}
@@ -193,10 +168,10 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
 
             {/* Column 3: Quick Links */}
             <div className="flex flex-col items-start space-y-4" id="footer-col-links">
-              <h4 className="text-[#0A2472] text-sm font-bold tracking-wider font-sans">
+              <h4 className="text-[#0A2472] text-sm font-bold">
                 {titleLinks}
               </h4>
-              <ul className="space-y-2.5 text-sm font-medium text-slate-500 text-left">
+              <ul className="space-y-2.5 text-sm font-medium text-slate-600 text-left">
                 {quickLinks.map((link, i) => (
                   <li key={i}>
                     {link.url.startsWith('http') ? (
@@ -209,12 +184,13 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
                         {link.label}
                       </a>
                     ) : (
-                      <button
-                        onClick={() => onScrollTo(link.url)}
+                      <SiteLink
+                        to={link.url}
+                        onNavigate={() => onScrollTo(link.url)}
                         className="hover:text-blue-600 hover:translate-x-1 transition-all cursor-pointer text-left inline-flex"
                       >
                         {link.label}
-                      </button>
+                      </SiteLink>
                     )}
                   </li>
                 ))}
@@ -223,25 +199,25 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
 
             {/* Column 4: Contact info */}
             <div className="flex flex-col items-start space-y-4" id="footer-col-contact">
-              <h4 className="text-[#0A2472] text-sm font-bold tracking-wider font-sans">
+              <h4 className="text-[#0A2472] text-sm font-bold">
                 {titleContact}
               </h4>
-              <ul className="space-y-2.5 text-sm font-medium text-slate-500 text-left">
+              <ul className="space-y-2.5 text-sm font-medium text-slate-600 text-left">
                 <li>
                   <a
                     href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(footerContactEmail)}&su=${encodeURIComponent('[Konsultasi Jasa / Project Request] - [Tuliskan Nama Anda / Perusahaan]')}&body=${encodeURIComponent("Halo Tim Indiekraf,\n\nSaya ingin berkonsultasi mengenai kebutuhan / jasa berikut:\n\nTuliskan kebutuhanmu / jasa yang diinginkan:\n(Contoh: Pembuatan Website / Digital Marketing / Branding / Sertifikasi BNSP / dll)\n\nDetail Singkat Project:\n- Nama Anda / Instansi: [Tuliskan nama / instansi di sini]\n- Deskripsi Kebutuhan: [Tuliskan rincian kebutuhanmu di sini]\n- Target Waktu / Catatan: [Tuliskan tenggat waktu jika ada]\n\nMohon informasi lebih lanjut terkait estimasi biaya dan konsultasi tahap berikutnya.\n\nTerima kasih.")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-slate-500 hover:text-blue-600 transition-colors"
+                    className="text-slate-600 hover:text-blue-600 transition-colors"
                   >
                     Email: {footerContactEmail}
                   </a>
                 </li>
                 <li>
-                  <span className="text-slate-500">WhatsApp: {footerContactWa}</span>
+                  <span className="text-slate-600">WhatsApp: {footerContactWa}</span>
                 </li>
                 <li>
-                  <span className="text-slate-500">Website: {footerContactWeb}</span>
+                  <span className="text-slate-600">Website: {footerContactWeb}</span>
                 </li>
               </ul>
 
@@ -250,10 +226,10 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
                   href={settings['footer_wa_url'] || 'https://api.whatsapp.com/send/?phone=6282337576338&text&type=phone_number&app_absent=0'}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-6 py-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold rounded-xl transition-all duration-300 shadow-lg shadow-green-500/20 hover:shadow-green-500/30 hover:-translate-y-0.5"
+                  className="site-btn"
                   id="footer-whatsapp-btn"
                 >
-                  {getIcon(settings['footer_wa_icon'], <MessageCircle className="w-4 h-4 mr-2" />)}
+                  {getIcon(settings['footer_wa_icon'], <MessageCircle className="w-4 h-4" />)}
                   {language === 'id' ? (settings['footer_wa_id'] || 'Chat WhatsApp') : (settings['footer_wa_en'] || 'Chat WhatsApp')}
                 </a>
               </div>
@@ -264,7 +240,7 @@ export default function Footer({ onScrollTo, isCombined = false }: FooterProps) 
         </div>
 
         {/* Footers bottom separator & copyrights */}
-        <div className="border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold mt-12 pt-6 text-slate-400" id="footer-bottom-row">
+        <div className="border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold mt-12 pt-6 text-slate-600" id="footer-bottom-row">
           <p>© {currentYear} {footerCopyright}</p>
           <div className="flex items-center">
             <span>{footerLocation}</span>
