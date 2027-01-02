@@ -246,7 +246,7 @@ export default function BlogPage({ articleId, onOpenArticle, onBackToList, onBac
         const body = encodeURIComponent(`Halo Tim Indiekraf,\n\nSaya mendaftar untuk berlangganan Insight Terkurasi Indiekraf.\nEmail Saya: ${email}\n\nTerima kasih.`);
         window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${subject}&body=${body}`, '_blank');
 
-        alert(isEn ? 'Subscription submitted and Gmail compose window opened!' : 'Pendaftaran berhasil dikirim dan halaman Gmail telah dibuka!');
+        alert(isEn ? 'Gmail has opened. Press Send in Gmail to finish subscribing.' : 'Gmail sudah dibuka. Tekan Kirim di Gmail untuk menyelesaikan pendaftaran.');
         setEmail('');
       })
       .catch(() => {
@@ -311,7 +311,7 @@ export default function BlogPage({ articleId, onOpenArticle, onBackToList, onBac
       
       window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${subject}&body=${body}`, '_blank');
 
-      alert(isEn ? 'Press release submitted and Gmail compose window opened!' : 'Rilis pers berhasil dikirim dan halaman Gmail telah dibuka!');
+      alert(isEn ? 'Gmail has opened. Attach your photo, then press Send in Gmail so we receive your press release.' : 'Gmail sudah dibuka. Lampirkan fotonya, lalu tekan Kirim di Gmail supaya rilis pers Anda sampai.');
       setPressTitle('');
       setPressSubtitle('');
       setPressArticle('');

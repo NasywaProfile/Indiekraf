@@ -29,7 +29,7 @@ class PricingController extends Controller
 
     public function show($id)
     {
-        $plan = PricingPlan::find($id);
+        $plan = PricingPlan::where('is_active', true)->find($id);
         if (!$plan) {
             return response()->json(['error' => 'Pricing plan not found'], 404);
         }

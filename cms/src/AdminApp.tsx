@@ -68,6 +68,12 @@ function AdminContent() {
   };
 
   const handleLogout = () => {
+    // Batalkan juga di server; kalau gagal, token tetap dihapus dari peramban ini.
+    fetch('/api/auth/logout', {
+      method: 'POST',
+      keepalive: true,
+      headers: { Accept: 'application/json', Authorization: `Bearer ${localStorage.getItem('cms_token')}` },
+    }).catch(() => {});
     localStorage.removeItem('cms_token');
     setUser(null);
   };

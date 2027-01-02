@@ -47,6 +47,14 @@ class AuthController extends Controller
         ]);
     }
 
+    /** Batalkan token yang sedang dipakai, supaya tidak bisa dipakai lagi setelah keluar. */
+    public function logout(Request $request)
+    {
+        $request->user()->tokens()->where('id', $request->user()->currentAccessToken()->id)->delete();
+
+        return response()->json(['success' => true]);
+    }
+
     public function getProfile(Request $request)
     {
         // Jangan pernah mengirim password atau master key dari sini.

@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
+// Nama berkas tidak boleh memuat garis miring: di Windows "..\" bisa keluar dari folder unggahan.
+$fileName = '[^/\\\\]+';
+
 // Serve uploads directly
 Route::get('/uploads/{file}', function ($file) {
     $path = public_path('uploads/' . $file);
@@ -21,7 +24,7 @@ Route::get('/uploads/{file}', function ($file) {
         return response()->file($path);
     }
     abort(404);
-});
+})->where('file', $fileName);
 Route::get('/storage/uploads/{file}', function ($file) {
     $path = public_path('uploads/' . $file);
     if (!File::exists($path)) {
@@ -31,7 +34,7 @@ Route::get('/storage/uploads/{file}', function ($file) {
         return response()->file($path);
     }
     abort(404);
-});
+})->where('file', $fileName);
 
 // Serve compiled Vite assets in dist/assets
 Route::get('/assets/{file}', function ($file) {
@@ -46,7 +49,7 @@ Route::get('/assets/{file}', function ($file) {
         return response()->file($path, ['Content-Type' => $mime]);
     }
     abort(404);
-});
+})->where('file', $fileName);
 
 // Serve CMS Admin SPA (/cms and /admin)
 $serveCms = function () {

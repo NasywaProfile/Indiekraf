@@ -36,7 +36,7 @@ class AdminSecurityTest extends TestCase
     public static function adminRoutes(): array
     {
         $routes = [
-            ['POST', '/api/auth/verify'], ['GET', '/api/auth/profile'],
+            ['POST', '/api/auth/verify'], ['POST', '/api/auth/logout'], ['GET', '/api/auth/profile'],
             ['POST', '/api/auth/update-email'], ['POST', '/api/auth/update-password'],
             ['POST', '/api/auth/update-account-direct'], ['POST', '/api/auth/update-master-key'],
             ['PUT', '/api/settings'], ['PUT', '/api/settings/hero_title_id'], ['POST', '/api/upload'],
@@ -231,6 +231,51 @@ class AdminSecurityTest extends TestCase
         }
         foreach (['newsletter', 'contact', 'press-release'] as $form) {
             $this->postJson("/api/$form", ['email' => 'uji@example.com'])->assertStatus(429);
+        }
+    }
+
+    public function test_upload_urls_cannot_leave_the_folder(): void
+    {
+        foreach (['/uploads/', '/storage/uploads/', '/assets/'] as $base) {
+            foreach (['..%5C..%5Ccomposer.json', '..%2F..%2Fcomposer.json', '..%5C..%2Fcomposer.json'] as $file) {
+                $this->get($base . $file)->assertNotFound();
+            }
+        }
+    }
+
+    public function test_logout_revokes_token_and_sessions_expire(): void
+    {
+        $this->admin();
+        $first = $this->login()->json('token');
+        $second = $this->login()->json('token');
+
+        $this->withToken($first)->postJson('/api/auth/logout')->assertOk();
+        $this->app['auth']->forgetGuards();
+        $this->withToken($first)->getJson('/api/auth/profile')->assertStatus(401);
+        $this->app['auth']->forgetGuards();
+        $this->withToken($second)->getJson('/api/auth/profile')->assertOk();
+
+        $this->travel(8)->days();
+        $this->app['auth']->forgetGuards();
+        $this->withToken($second)->getJson('/api/auth/profile')->assertStatus(401);
+    }
+
+    public function test_inactive_items_are_hidden(): void
+    {
+        $token = $this->admin()->createToken('t')->plainTextToken;
+        $items = ['portfolio' => ['title' => 'a'], 'pricing' => ['name' => 'a', 'slug' => 'a', 'category' => 'a'], 'services' => ['title' => 'a', 'slug' => 'a']];
+        foreach ($items as $name => $data) {
+            $id = $this->withToken($token)->postJson("/api/$name", $data + ['is_active' => true])->assertOk()->json('id');
+            $this->getJson("/api/$name/$id")->assertOk();
+            $this->withToken($token)->putJson("/api/$name/$id", $data + ['is_active' => false])->assertOk();
+            $this->getJson("/api/$name/$id")->assertNotFound();
+        }
+    }
+
+    public function test_security_headers_are_sent(): void
+    {
+        foreach (['/', '/cms', '/api/settings'] as $url) {
+            $this->get($url)->assertHeader('X-Frame-Options', 'SAMEORIGIN')->assertHeader('X-Content-Type-Options', 'nosniff');
         }
     }
 }

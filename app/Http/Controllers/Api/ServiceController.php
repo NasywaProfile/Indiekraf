@@ -29,7 +29,7 @@ class ServiceController extends Controller
 
     public function show($id)
     {
-        $service = Service::find($id);
+        $service = Service::where('is_active', true)->find($id);
         if (!$service) {
             return response()->json(['error' => 'Service not found'], 404);
         }

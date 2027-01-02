@@ -50,7 +50,8 @@ return [
     |
     */
 
-    'expiration' => null,
+    // Login CMS berlaku 7 hari, setelah itu harus masuk lagi.
+    'expiration' => 60 * 24 * 7,
 
     /*
     |--------------------------------------------------------------------------

@@ -114,7 +114,7 @@ export const ContactPage: React.FC = () => {
         }),
       }).catch(() => {});
 
-      alert(language === 'id' ? 'Formulir brief kolaborasi berhasil dikirim dan tab Gmail telah dibuka!' : 'Collaboration brief submitted and Gmail tab opened!');
+      alert(language === 'id' ? 'Tab Gmail sudah dibuka. Tekan Kirim di Gmail supaya pesan Anda sampai ke tim Indiekraf.' : 'A Gmail tab has opened. Press Send in Gmail so your message reaches the Indiekraf team.');
       setName('');
       setClientEmail('');
       setWhatsapp('');

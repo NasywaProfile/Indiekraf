@@ -52,6 +52,7 @@ Route::post('/press-release/upload', [UploadController::class, 'storePublic'])
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/auth/verify', [AuthController::class, 'verify']);
+    Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/auth/profile', [AuthController::class, 'getProfile']);
     Route::post('/auth/update-email', [AuthController::class, 'updateEmail']);
     Route::post('/auth/update-password', [AuthController::class, 'updatePassword']);

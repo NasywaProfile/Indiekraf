@@ -29,7 +29,7 @@ class PortfolioController extends Controller
 
     public function show($id)
     {
-        $item = PortfolioItem::find($id);
+        $item = PortfolioItem::where('is_active', true)->find($id);
         if (!$item) {
             return response()->json(['error' => 'Portfolio item not found'], 404);
         }
