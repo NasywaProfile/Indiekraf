@@ -89,7 +89,7 @@ export default function Navbar({ onScrollTo, currentPage }: NavbarProps) {
             className="flex items-center cursor-pointer group py-1"
             id="nav-logo"
           >
-            <Logo size={28} className="shrink-0 h-10 w-auto hover:scale-105 transition-transform" />
+            <Logo size={28} className="shrink-0 h-8 w-auto hover:scale-105 transition-transform" />
           </SiteLink>
 
           {/* Desktop Nav Items */}

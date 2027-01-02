@@ -103,7 +103,7 @@ export default function Loader({ onComplete, onStartReveal }: LoaderProps) {
                       delay: 0.05 
                     }}
                   >
-                    <Logo size={40} className="h-14 w-auto max-w-[80vw]" />
+                    <Logo size={34} className="h-10 w-auto max-w-[80vw]" />
                   </motion.div>
                 </div>
 

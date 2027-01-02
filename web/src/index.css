@@ -244,6 +244,31 @@ input:-webkit-autofill:active {
       radial-gradient(38% 62% at 86% 0%, rgb(37 99 235 / 0.07), transparent 100%),
       #fff;
   }
+  /* Hero biru tua dengan bentuk dari logo di dua sudut */
+  .site-hero-dark {
+    position: relative;
+    overflow: hidden;
+    background-color: #0a2472;
+  }
+  .site-hero-dark::before,
+  .site-hero-dark::after {
+    content: "";
+    position: absolute;
+    width: clamp(96px, 15vw, 210px);
+    aspect-ratio: 1;
+    border-radius: 0 50%;
+    background-color: #16389c;
+    pointer-events: none;
+  }
+  .site-hero-dark::before { left: 0; bottom: 0; }
+  .site-hero-dark::after { right: 0; top: 0; }
+  .site-hero-dark .site-chip:not([aria-pressed="true"]) {
+    background-color: #1d3a8f;
+    border-color: rgb(255 255 255 / 0.35);
+    color: #fff;
+  }
+  .site-hero-dark .site-chip:hover { border-color: #fff; }
+  .site-hero-dark .site-chip[aria-pressed="true"] { background-color: #fff; border-color: #fff; color: #0a2472; }
   .site-badge {
     display: inline-flex;
     align-items: center;

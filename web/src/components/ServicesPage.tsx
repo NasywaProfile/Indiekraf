@@ -123,13 +123,14 @@ export default function ServicesPage(_props: ServicesPageProps) {
 
   return (
     <div className="w-full bg-white relative">
-      {/* 1. Judul halaman dan tombol menuju tiap layanan */}
+      {/* 1. Judul halaman dan kartu menuju tiap layanan */}
       <PageHeader
         badge={settings[`services_hero_badge_${lang}`]}
         title={settings[`services_hero_title_${lang}`]}
         highlight={settings[`services_hero_titleHighlight_${lang}`]}
         subtitle={settings[`services_hero_subtitle_${lang}`]}
       >
+        <div className="mt-2 grid w-full max-w-5xl grid-cols-2 gap-3 sm:gap-4 lg:auto-cols-fr lg:grid-flow-col lg:grid-cols-none">
         {services.map((service) => {
           const Icon = siteIcon(service.icon, Layers);
           return (
@@ -137,13 +138,26 @@ export default function ServicesPage(_props: ServicesPageProps) {
               key={service.id}
               type="button"
               onClick={() => document.getElementById(`layanan-${service.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" })}
-              className="site-chip"
+              className="site-card flex cursor-pointer flex-col overflow-hidden text-left"
             >
-              <Icon className="w-4 h-4 text-blue-600" />
-              <span>{lang === "id" ? service.title : service.title_en}</span>
+              <img
+                src={service.image_url || "/gambar.jpg"}
+                alt=""
+                referrerPolicy="no-referrer"
+                className="h-24 w-full object-cover sm:h-32"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (!img.src.endsWith("/gambar.jpg")) img.src = "/gambar.jpg";
+                }}
+              />
+              <span className="flex flex-1 items-center gap-2.5 p-3 text-sm font-bold text-[#0A2472] sm:p-4">
+                <Icon className="h-5 w-5 shrink-0 text-blue-600" />
+                {lang === "id" ? service.title : service.title_en}
+              </span>
             </button>
           );
         })}
+        </div>
       </PageHeader>
 
       {/* 2. Isi tiap layanan */}

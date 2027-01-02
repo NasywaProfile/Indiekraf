@@ -98,6 +98,7 @@ export default function BlogPage({ articleId, onOpenArticle, onBackToList, onBac
   const { language, settings } = useLanguage();
   const [email, setEmail] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
+  const [category, setCategory] = useState('');
   const [isLoaded, setIsLoaded] = useState(false);
   
   // Press Release Form States
@@ -214,7 +215,12 @@ export default function BlogPage({ articleId, onOpenArticle, onBackToList, onBac
 
   const selectedPost = articleId && isLoaded ? posts.find(post => post.id === articleId && post.path) ?? null : null;
 
+  // Topik di hero diambil dari kategori artikel, mulai dari artikel terbaru.
+  const categoryOf = (post: BlogPost) => ((isEn && post.category_en) || post.category || '').trim();
+  const categories = [...new Map(posts.map(post => [categoryOf(post).toLowerCase(), categoryOf(post)])).values()].filter(Boolean).slice(0, 6);
+
   const filteredPosts = posts.filter(post => {
+    if (category && categories.includes(category) && categoryOf(post).toLowerCase() !== category.toLowerCase()) return false;
     const matchesSearch =
       post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       post.description.toLowerCase().includes(searchQuery.toLowerCase());
@@ -448,7 +454,7 @@ export default function BlogPage({ articleId, onOpenArticle, onBackToList, onBac
 
   return (
     <div className="w-full bg-white min-h-screen">
-      <PageHeader badge={settings[`blog_page_badge_${isEn ? 'en' : 'id'}`]} title={ct.title} subtitle={ct.subtitle}>
+      <PageHeader dark badge={settings[`blog_page_badge_${isEn ? 'en' : 'id'}`]} title={ct.title} subtitle={ct.subtitle}>
         <div className="relative w-full max-w-xl">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600 pointer-events-none" />
           <input
@@ -457,8 +463,21 @@ export default function BlogPage({ articleId, onOpenArticle, onBackToList, onBac
             placeholder={ct.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="site-input pl-11"
+            className="site-input py-3.5 pl-11"
           />
+        </div>
+        <div className="mt-2 flex w-full flex-wrap justify-center gap-2">
+          {categories.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={category === name}
+              onClick={() => setCategory(category === name ? '' : name)}
+              className="site-chip"
+            >
+              {name}
+            </button>
+          ))}
         </div>
       </PageHeader>
 

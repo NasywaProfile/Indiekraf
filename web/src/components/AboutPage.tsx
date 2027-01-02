@@ -1,36 +1,6 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { 
-  Eye, 
-  Compass, 
-  Check, 
-  FileText, 
-  Lightbulb, 
-  Users, 
-  Zap, 
-  Building, 
-  Network, 
-  GraduationCap, 
-  Heart, 
-  Mail, 
-  ArrowUpRight, 
-  Briefcase,
-  ShieldCheck,
-  CheckCircle2,
-  Calendar,
-  Cpu,
-  Award,
-  Presentation,
-  MapPin,
-  Sparkles,
-  ArrowRight,
-  ArrowLeft,
-  Globe,
-  Target,
-  Rocket,
-  Flag,
-  Star
-} from 'lucide-react';
+import { motion } from 'motion/react';
+import { Check, Users, Zap, Building, Mail, Briefcase, CheckCircle2, Calendar, MapPin } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { readList } from '../content';
 import { siteIcon } from '../icons';
@@ -285,10 +255,6 @@ export default function AboutPage({ onBackToHome, onScrollToContact }: AboutPage
   const visionIcon = settings?.['about_vision_icon'] ?? 'eye';
   const missionIcon = settings?.['about_mission_icon'] ?? 'compass';
 
-  const renderPurposeIcon = () => {
-    return renderIcon(purposeLinkIcon, "w-4 h-4 text-[#0A2472]/60 shrink-0");
-  };
-
   const renderIcon = (iconName: string, className: string) => {
     const Icon = siteIcon(iconName, CheckCircle2);
     return <Icon className={className} />;
@@ -304,19 +270,28 @@ export default function AboutPage({ onBackToHome, onScrollToContact }: AboutPage
     }
   };
 
-  const staggerSettings = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
+  // Bagian muncul sekali saat digulir. Isi daftar dari CMS jangan diberi animasi satu per satu:
+  // baris yang baru dimuat setelah bagian tampil akan tetap tersembunyi.
+  const reveal = {
+    initial: 'hidden',
+    whileInView: 'visible',
+    viewport: { once: true, amount: 0.15 },
+    variants: { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }
   };
 
-  // JIKA INGIN MENGGANTI FOTO HERO SECARA MANUAL:
-  // 1. Upload file foto Anda (misal: "about-hero.jpg") ke dalam folder '/public/' lewat file explorer di sebelah kiri.
-  // 2. Ubah nilai di bawah ini dari URL Unsplash menjadi: "/about-hero.jpg"
-  const heroPhoto = settings['about_hero_image'] || "/gambar.jpg";
+  // Semua bagian memakai lebar dan garis tepi yang sama.
+  const wrapClass = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full';
+
+  const sectionHead = (tag: React.ReactNode, title: string, desc: string, center = true) => (
+    <motion.div variants={subtleFadeUp} className={`max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
+      {tag && <div className="site-eyebrow mb-1.5">{tag}</div>}
+      <h2 className="text-section font-extrabold text-[#0A2472] tracking-tight text-balance">{title}</h2>
+      {desc && <p className="mt-2 text-sm text-slate-600 leading-relaxed text-pretty">{desc}</p>}
+    </motion.div>
+  );
+
+  const heroPhotos: string[] = readList(settings, 'about_hero_photos').slice(0, 5);
+  const middle = (heroPhotos.length - 1) / 2;
 
   return (
     <motion.div 
@@ -332,6 +307,26 @@ export default function AboutPage({ onBackToHome, onScrollToContact }: AboutPage
         title={currentT.heroTitle}
         highlight={currentT.heroTitleHighlight}
         subtitle={currentT.heroDesc}
+        below={
+          <div id="about-photo" className="mx-auto mt-10 flex max-w-[1600px] items-end justify-center gap-2 px-4 sm:gap-4 sm:px-6">
+            {heroPhotos.map((photo, i) => (
+              <img
+                key={photo + i}
+                src={photo}
+                alt={language === 'id' ? 'Kegiatan Indiekraf' : 'Indiekraf activity'}
+                referrerPolicy="no-referrer"
+                // Foto di tengah paling tinggi; di HP hanya tiga foto pertama yang tampil.
+                className={`min-w-0 flex-1 rounded-t-box object-cover ${i > 2 ? 'hidden sm:block' : ''} ${
+                  heroPhotos.length === 1 ? 'h-44 max-w-5xl sm:h-72' : Math.abs(i - middle) < 1 ? 'h-36 sm:h-52 lg:h-64' : 'h-28 sm:h-44 lg:h-52'
+                }`}
+                onError={e => {
+                  const img = e.currentTarget;
+                  if (!img.src.endsWith('/gambar.jpg')) img.src = '/gambar.jpg';
+                }}
+              />
+            ))}
+          </div>
+        }
       >
         <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-[#0A2472]">
           {[
@@ -348,444 +343,195 @@ export default function AboutPage({ onBackToHome, onScrollToContact }: AboutPage
         </ul>
       </PageHeader>
 
-      {/* 2. LEADERSHIP & PURPOSE - BALANCED & BORDERLESS CHAPTER */}
-      <section className="w-full relative bg-tint overflow-hidden py-12 md:py-16 flex flex-col justify-center" id="about-leaders-purpose">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="space-y-10 lg:space-y-12 w-full">
+      {/* 2. PIMPINAN: judul di kiri, orang di kanan */}
+      <section className="w-full bg-white py-14 md:py-20" id="about-leaders-purpose">
+        <motion.div id="about-leaders" {...reveal} className={`${wrapClass} grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16`}>
+          {sectionHead(leadershipTagText, leadershipTitleText, leadershipSubtitleText, false)}
 
-          {/* Foto utama dari CMS */}
-          <img
-            id="about-photo"
-            src={heroPhoto}
-            alt={language === 'id' ? 'Kegiatan Indiekraf' : 'Indiekraf activity'}
-            referrerPolicy="no-referrer"
-            className="site-card block w-full aspect-[16/9] md:aspect-[3/1] object-cover"
-            onError={e => {
-              (e.target as HTMLImageElement).src = '/gambar.jpg';
-            }}
-          />
-          
-          {/* LEFT: BOARD OF DIRECTORS */}
-          <motion.div 
-            id="about-leaders"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.15 }}
-            variants={staggerSettings}
-            className="space-y-6"
-          >
-            <motion.div variants={subtleFadeUp} className="space-y-1.5">
-              <span className="site-eyebrow block">
-                {leadershipTagText}
-              </span>
-              <h2 className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
-                {leadershipTitleText}
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
-                {leadershipSubtitleText}
-              </p>
-            </motion.div>
-
-            {/* Profiles - Clean Floating Cards mapped from leadershipList with exact row-aligned height */}
-            <div className={`grid gap-6 ${leadershipList.length > 1 ? 'md:grid-cols-2' : ''} ${leadershipList.length > 2 ? 'lg:grid-cols-3' : ''}`}>
-              {leadershipList.map((leader: any, index: number) => {
-                const role = language === 'id' ? (leader.role_id || leader.role_en || 'Leader') : (leader.role_en || leader.role_id || 'Leader');
-                const subtitle = language === 'id' ? (leader.subtitle_id || leader.subtitle_en || '') : (leader.subtitle_en || leader.subtitle_id || '');
-                // Jabatan yang sama tidak ditulis dua kali.
-                const showSubtitle = subtitle.trim() !== '' && subtitle.trim().toLowerCase() !== role.trim().toLowerCase();
-                return (
-                <motion.div 
-                  key={index}
-                  variants={subtleFadeUp}
-                  whileHover={{ y: -4 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                  className="site-card p-6 flex items-center gap-4 sm:gap-6 relative overflow-hidden group"
-                >
-                  {/* Foto */}
-                  <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-full p-[3px] bg-gradient-to-tr from-[#0A2472]/20 via-blue-400/30 to-[#38BDF8]/30 group-hover:from-[#0A2472] group-hover:to-[#38BDF8] transition-all duration-500 shrink-0 shadow-md">
-                    <div className="w-full h-full rounded-full overflow-hidden bg-slate-50 flex items-center justify-center text-[#0A2472] font-sans font-bold text-sub relative">
-                      <span className="bg-gradient-to-tr from-[#0A2472] to-blue-700 bg-clip-text text-transparent">{leader.initials || (leader.name ? leader.name.substring(0, 2).toUpperCase() : 'LD')}</span>
-                      {leader.image && (
-                        <img 
-                          src={leader.image} 
-                          alt={leader.name} 
-                          className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                          onError={(e) => {
-                            (e.target as HTMLElement).style.display = 'none';
-                          }}
-                        />
-                      )}
-                    </div>
+          <motion.div variants={subtleFadeUp} className={`grid gap-8 min-w-0 ${leadershipList.length > 1 ? 'md:grid-cols-2' : ''}`}>
+            {leadershipList.map((leader: any, index: number) => {
+              const role = language === 'id' ? (leader.role_id || leader.role_en || 'Leader') : (leader.role_en || leader.role_id || 'Leader');
+              const subtitle = language === 'id' ? (leader.subtitle_id || leader.subtitle_en || '') : (leader.subtitle_en || leader.subtitle_id || '');
+              // Jabatan yang sama tidak ditulis dua kali.
+              const showSubtitle = subtitle.trim() !== '' && subtitle.trim().toLowerCase() !== role.trim().toLowerCase();
+              return (
+                <div key={index} className="flex items-center gap-5 min-w-0">
+                  <div className="relative grid h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-box bg-blue-50 text-section font-bold text-[#0A2472] sm:h-32 sm:w-32">
+                    {leader.initials || (leader.name ? leader.name.substring(0, 2).toUpperCase() : 'LD')}
+                    {leader.image && (
+                      <img
+                        src={leader.image}
+                        alt={leader.name}
+                        className="absolute inset-0 h-full w-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLElement).style.display = 'none';
+                        }}
+                      />
+                    )}
                   </div>
 
-                  {/* Nama, jabatan, email */}
-                  <div className="min-w-0 flex-1 text-left">
-                    <h3 className="font-sans font-bold text-[#0A2472] text-sub leading-snug break-words group-hover:text-blue-900 transition-colors">
-                      {leader.name}
-                    </h3>
-                    <p className="mt-1 text-sm font-semibold text-blue-600 leading-snug">
-                      {role}
-                    </p>
-                    {showSubtitle && (
-                      <p className="mt-0.5 text-sm text-slate-600 font-medium leading-snug">
-                        {subtitle}
-                      </p>
-                    )}
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-sub font-bold text-[#0A2472] break-words">{leader.name}</h3>
+                    <p className="mt-1 text-sm font-semibold text-blue-600 leading-snug">{role}</p>
+                    {showSubtitle && <p className="mt-0.5 text-sm text-slate-600 leading-snug">{subtitle}</p>}
                     {leader.email && (
                       <a
                         href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(leader.email)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-flex items-center gap-2 max-w-full text-sm font-medium text-slate-600 hover:text-[#0A2472] hover:underline transition-colors duration-200"
+                        className="mt-3 inline-flex max-w-full items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#0A2472] hover:underline"
                       >
                         <Mail className="w-4 h-4 shrink-0" />
                         <span className="truncate">{leader.email}</span>
                       </a>
                     )}
                   </div>
-                </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
-
-          {/* RIGHT: PURPOSE (VISION & MISSION) */}
-          <motion.div 
-            id="about-purpose"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.15 }}
-            variants={staggerSettings}
-            className="space-y-6"
-          >
-            <motion.div variants={subtleFadeUp} className="space-y-1.5">
-              <span className="site-eyebrow block">
-                {currentT.purpose.tag}
-              </span>
-              <h2 className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
-                {currentT.purpose.title}
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
-                {currentT.purpose.subtitle}
-              </p>
-            </motion.div>
-
-            {/* Visi lalu Misi, masing-masing selebar halaman: judul di kiri, isi di kanan */}
-            <div className="space-y-6">
-              {/* Visi */}
-              <motion.div 
-                variants={subtleFadeUp}
-                whileHover={{ y: -4 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                className="site-card p-6 md:p-8 relative overflow-hidden group grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-4 lg:gap-10"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="site-icon">
-                    {renderIcon(visionIcon, "w-5 h-5")}
-                  </div>
-                  <div className="min-w-0">
-                    <span className="site-eyebrow block">
-                      {currentT.purpose.visi.tag}
-                    </span>
-                    <h3 className="mt-0.5 font-sans font-bold text-[#0A2472] text-sub leading-snug group-hover:text-blue-900 transition-colors">
-                      {visionTitleText}
-                    </h3>
-                  </div>
                 </div>
-
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {currentT.purpose.visi.desc}
-                </p>
-              </motion.div>
-
-              {/* Misi */}
-              <motion.div 
-                variants={subtleFadeUp}
-                whileHover={{ y: -4 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                className="site-card p-6 md:p-8 relative overflow-hidden group grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-4 lg:gap-10"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="site-icon">
-                    {renderIcon(missionIcon, "w-5 h-5")}
-                  </div>
-                  <div className="min-w-0">
-                    <span className="site-eyebrow block">
-                      {currentT.purpose.misi.tag}
-                    </span>
-                    <h3 className="mt-0.5 font-sans font-bold text-[#0A2472] text-sub leading-snug group-hover:text-blue-900 transition-colors">
-                      {missionTitleText}
-                    </h3>
-                  </div>
-                </div>
-
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
-                  {currentT.purpose.misi.bullets.map((bullet, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-600 leading-relaxed">
-                      <div className="w-5 h-5 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 mt-px text-blue-600">
-                        <Check className="w-3 h-3" />
-                      </div>
-                      <span className="min-w-0">{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-
-            </div>
-
-            <motion.div variants={subtleFadeUp}>
-              <a href={webUrl(purposeLinkUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A2472]/70 hover:text-[#0A2472] hover:underline transition-colors duration-200">
-                {renderPurposeIcon()}
-                {purposeLinkText}
-              </a>
-            </motion.div>
-          </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. LEGALITY SECTION - SIDE-BY-SIDE INTEGRATED DATASHEET */}
-      <section className="w-full relative bg-white py-12 md:py-16 flex flex-col justify-center" id="about-legal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, margin: "-120px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-8"
-          >
-            
-            {/* Left Narrative with Entrance Animation */}
-            <motion.div 
-              initial={{ opacity: 0, x: -30, filter: "blur(4px)" }}
-              whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-              viewport={{ once: false, margin: "-100px" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-6 lg:gap-12 lg:items-end"
-            >
-              <div className="space-y-2">
-                <div className="site-eyebrow flex items-center gap-1.5">
-                  {renderIcon(legalTagIcon, "w-3.5 h-3.5 text-blue-600")}
-                  {legalTagText}
-                </div>
-
-                <h2 className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
-                  {legalTitleText}
-                </h2>
-
-                <p className="text-sm text-slate-600 leading-relaxed max-w-lg">
-                  {legalDescText}
-                </p>
-              </div>
-
-              {/* Verified Security Card with Delayed Fade-in */}
-              <motion.div 
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-                className="site-card p-4 flex items-center gap-3"
-              >
-                <div className="site-icon">
-                  {renderIcon(legalAlertIcon, "w-4.5 h-4.5")}
-                </div>
-                <div className="space-y-0.5">
-                  <p className="text-sm text-slate-600 leading-relaxed">
-                    {legalAlertText}
-                  </p>
-                </div>
-              </motion.div>
-            </motion.div>
-
-            {/* Right Content - Structured Corporate Specifications Board with Entrance Animation */}
-            <motion.div 
-              initial={{ opacity: 0, x: 30, filter: "blur(4px)" }}
-              whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-              viewport={{ once: false, margin: "-100px" }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="flex"
-            >
-              <div className="site-card w-full p-6 md:p-8 flex flex-col justify-between relative overflow-hidden group">
-                <div className="relative z-10 space-y-6 w-full">
-                  {/* Board Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-5 border-b border-slate-200/80 gap-3">
-                    <div className="space-y-1">
-                      <h4 className="text-sub font-bold text-[#0A2472] font-sans">{legalLedgerName}</h4>
-                    </div>
-                  </div>
-
-                  {/* Grid of Credentials - 2 Columns Layout */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6">
-                    {legalItems.map((item, idx) => (
-                      <motion.div 
-                        key={idx}
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: false }}
-                        transition={{ delay: 0.1 * idx + 0.2, duration: 0.4 }}
-                        className={`space-y-1 min-w-0 ${idx === legalItems.length - 1 ? `${legalItems.length % 2 === 1 ? 'sm:col-span-2' : ''} ${['lg:col-span-4', 'lg:col-span-3', 'lg:col-span-2', 'lg:col-span-1'][idx % 4]}` : ''}`}
-                      >
-                        <div className="text-xs text-slate-600">
-                          {item.label}
-                        </div>
-                        <div className="text-sm text-[#0A2472] font-bold tracking-tight leading-snug break-words">
-                          {item.value}
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Board Footer */}
-                <div className="relative z-10 mt-6 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600 w-full">
-                  <span>{legalLedgerFooterLeft}</span>
-                  {legalLedgerFooterRight && (
-                    <span className="text-[#0A2472]/60 font-semibold flex items-center gap-1.5">
-                      {renderIcon(legalFooterIcon, "w-3.5 h-3.5 text-[#0A2472]/50")}
-                      {legalLedgerFooterRight}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-
-          </motion.div>
-        </div>
-      </section>
-
-      {/* 4. METHODOLOGY & APPROACH SECTION */}
-      <section className="w-full relative bg-tint py-12 md:py-16 flex flex-col justify-center" id="about-workflow">
-        <motion.div 
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, margin: "-120px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 w-full"
-        >
-          
-          {/* Header titles */}
-          <div className="text-left max-w-3xl space-y-3">
-            
-            <h2 className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
-              {language === 'id' 
-                ? (settings['about_approach_title_id'] ?? currentT.howWeWork.title) 
-                : (settings['about_approach_title_en'] ?? currentT.howWeWork.title)}
-            </h2>
- 
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {language === 'id' 
-                ? (settings['about_approach_subtitle_id'] ?? currentT.howWeWork.subtitle) 
-                : (settings['about_approach_subtitle_en'] ?? currentT.howWeWork.subtitle)}
-            </p>
-          </div>
- 
-          {/* 4 Steps - Borderless Minimal Grid Card with smooth scale-ups */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, margin: "-120px" }}
-            variants={staggerSettings}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {currentT.howWeWork.steps.map((step, idx) => {
-              const stepNum = idx + 1;
-              const StepIcon = siteIcon(settings[`about_approach_${stepNum}_icon`], Lightbulb);
-              
-              const stepTitle = language === 'id' 
-                ? (settings[`about_approach_${stepNum}_title_id`] ?? step.title) 
-                : (settings[`about_approach_${stepNum}_title_en`] ?? step.title);
-              const stepDesc = language === 'id' 
-                ? (settings[`about_approach_${stepNum}_desc_id`] ?? step.desc) 
-                : (settings[`about_approach_${stepNum}_desc_en`] ?? step.desc);
- 
-              return (
-                <motion.div
-                  key={idx}
-                  variants={subtleFadeUp}
-                  whileHover={{ y: -4, transition: { duration: 0.3 } }}
-                  className="site-card p-6 flex flex-col space-y-4"
-                >
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-bold text-slate-600">
-                      {step.num}
-                    </span>
-                    <div className="site-icon">
-                      <StepIcon className="w-5 h-5" />
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <h3 className="font-sans font-bold text-sub text-[#0A2472]">
-                      {stepTitle}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">
-                      {stepDesc}
-                    </p>
-                  </div>
-                </motion.div>
               );
             })}
           </motion.div>
-
         </motion.div>
       </section>
 
-      {/* 5. PARTNERS & CLIENTS SEGMENTS */}
-      <section className="w-full relative bg-tint pb-12 md:pb-16" id="about-clients">
-        <motion.div 
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, margin: "-120px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 w-full"
-        >
-          
-          {/* Header Row at the top */}
-          <div className="space-y-3 text-left max-w-3xl">
-            <h2 className="text-section font-sans font-extrabold text-[#0A2472] tracking-tight leading-tight">
-              {currentT.clientsServed.title}
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {currentT.clientsServed.subtitle}
-            </p>
+      {/* 3. VISI DAN MISI: satu panel, visi biru tua di kiri dan misi di kanan */}
+      <section className="w-full bg-tint py-14 md:py-20" id="about-purpose">
+        <motion.div {...reveal} className={`${wrapClass} space-y-8`}>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            {sectionHead(currentT.purpose.tag, currentT.purpose.title, currentT.purpose.subtitle, false)}
+            {purposeLinkText && (
+              <a href={webUrl(purposeLinkUrl)} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#0A2472] hover:underline">
+                {renderIcon(purposeLinkIcon, "w-4 h-4 shrink-0")}
+                {purposeLinkText}
+              </a>
+            )}
           </div>
 
-          {/* Clean split layout with 1:1 columns and aligned cards and image heights */}
-          <div className="grid grid-cols-1 gap-8 lg:gap-12 items-stretch">
-            
-            {/* Left lists cards */}
-            <motion.div 
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: false, margin: "-120px" }}
-              variants={staggerSettings}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6"
-              id="clients-segments-list"
-            >
-              {currentT.clientsServed.items.map((item, idx, items) => (
-                  <motion.div
-                    key={idx}
-                    variants={subtleFadeUp}
-                    whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                    className={`site-card p-6 flex items-start gap-4 ${items.length % 3 === 2 && idx >= items.length - 2 ? 'lg:col-span-3' : 'lg:col-span-2'}`}
-                  >
-                    <div className="site-icon">
-                      {renderIcon(item.iconName, "w-5 h-5")}
-                    </div>
-                    <div className="space-y-0.5">
-                      <h4 className="font-sans font-bold text-sub text-[#0A2472]">
-                        {item.title}
-                      </h4>
-                      <p className="text-sm leading-relaxed text-slate-600">
-                        {item.desc}
-                      </p>
+          <motion.div variants={subtleFadeUp} className="site-card grid overflow-hidden lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="flex flex-col bg-[#0A2472] p-6 text-white md:p-10">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-blue-200">
+                {renderIcon(visionIcon, "w-4 h-4 shrink-0")}
+                {currentT.purpose.visi.tag}
+              </div>
+              <h3 className="mt-2 text-section font-extrabold tracking-tight">{visionTitleText}</h3>
+              <p className="mt-4 text-sub leading-relaxed text-blue-100">{currentT.purpose.visi.desc}</p>
+              {/* Ikon logo Indiekraf versi putih, hanya saat panelnya tinggi */}
+              <svg aria-hidden="true" viewBox="32 54.5 136 90.5" fill="#fff" className="mt-auto hidden w-52 self-end pt-10 lg:block">
+                <path d="M32 76.5a22 22 0 0 1 22-22h22.5V123a22 22 0 0 1-22 22H32z" />
+                <path fillOpacity=".88" d="M77 76.5a22 22 0 0 1 22-22h22V123a22 22 0 0 1-22 22H77z" />
+                <path fillOpacity=".78" d="M121.500 76.500a22 22 0 0 1 22-22H168v24a22 22 0 0 1-22 22h-24.500z" />
+                <path fillOpacity=".6" d="M121.500 100.500H146a22 22 0 0 1 22 22V145h-24.500a22 22 0 0 1-22-22z" />
+              </svg>
+            </div>
+
+            <div className="p-6 md:p-10">
+              <div className="site-eyebrow flex items-center gap-2">
+                {renderIcon(missionIcon, "w-4 h-4 shrink-0")}
+                {currentT.purpose.misi.tag}
+              </div>
+              <h3 className="mt-2 text-section font-extrabold tracking-tight text-[#0A2472]">{missionTitleText}</h3>
+              <ul className="mt-3 divide-y divide-slate-200">
+                {currentT.purpose.misi.bullets.map((bullet, idx) => (
+                  <li key={idx} className="flex items-start gap-3 py-4 text-sm leading-relaxed text-slate-600 last:pb-0">
+                    <Check className="mt-1 w-4 h-4 shrink-0 text-blue-600" />
+                    <span className="min-w-0">{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </motion.div>
+      </section>
+
+      {/* 4. PENDEKATAN: satu panel dibagi empat */}
+      <section className="w-full bg-white py-14 md:py-20" id="about-workflow">
+        <motion.div {...reveal} className={wrapClass}>
+          {sectionHead(
+            null,
+            settings[`about_approach_title_${language}`] ?? currentT.howWeWork.title,
+            settings[`about_approach_subtitle_${language}`] ?? currentT.howWeWork.subtitle
+          )}
+
+          {/* Garis pemisah berasal dari celah 1px di atas latar abu-abu */}
+          <div className="mt-10 grid gap-px overflow-hidden rounded-box border border-[#dbe2ec] bg-[#dbe2ec] sm:grid-cols-2 lg:grid-cols-4">
+            {currentT.howWeWork.steps.map((step, idx) => {
+              const key = `about_approach_${idx + 1}`;
+              return (
+                <div key={idx} className="bg-white">
+                  <motion.div variants={subtleFadeUp} className="flex gap-4 p-5 sm:block sm:p-7">
+                    <div className="site-icon">{renderIcon(settings[`${key}_icon`] || 'lightbulb', "w-5 h-5")}</div>
+                    <div className="min-w-0">
+                      <h3 className="text-sub font-bold text-[#0A2472] sm:mt-5">{settings[`${key}_title_${language}`] ?? step.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{settings[`${key}_desc_${language}`] ?? step.desc}</p>
                     </div>
                   </motion.div>
-                ))}
-            </motion.div>
-
+                </div>
+              );
+            })}
           </div>
+        </motion.div>
+      </section>
 
+      {/* 5. SIAPA YANG DILAYANI: ikon berjajar di tengah, tanpa kotak */}
+      <section className="w-full bg-tint py-14 md:py-20" id="about-clients">
+        <motion.div {...reveal} className={wrapClass}>
+          {sectionHead(null, currentT.clientsServed.title, currentT.clientsServed.subtitle)}
+
+          <motion.ul variants={subtleFadeUp} className="mt-10 flex flex-wrap justify-center gap-y-7 sm:-mx-3 sm:gap-y-10" id="clients-segments-list">
+            {currentT.clientsServed.items.map((item, idx) => (
+              <li key={idx} className="flex w-full items-start gap-4 sm:w-1/3 sm:flex-col sm:items-center sm:gap-0 sm:px-3 sm:text-center lg:w-1/5">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#0A2472] text-white sm:h-14 sm:w-14">
+                  {renderIcon(item.iconName, "w-5 h-5")}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-sub font-bold text-[#0A2472] text-balance sm:mt-4">{item.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-slate-600 text-pretty">{item.desc}</p>
+                </div>
+              </li>
+            ))}
+          </motion.ul>
+        </motion.div>
+      </section>
+
+      {/* 6. LEGALITAS: keterangan di kiri, tabel data di kanan */}
+      <section className="w-full bg-white py-14 md:py-20" id="about-legal">
+        <motion.div {...reveal} className={`${wrapClass} grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16`}>
+          <motion.div variants={subtleFadeUp}>
+            <p className="site-eyebrow flex items-center gap-1.5">
+              {renderIcon(legalTagIcon, "w-3.5 h-3.5 shrink-0")}
+              {legalTagText}
+            </p>
+            <h2 className="mt-1.5 text-section font-extrabold text-[#0A2472] tracking-tight text-balance">{legalTitleText}</h2>
+            <p className="mt-3 max-w-xl text-sm text-slate-600 leading-relaxed">{legalDescText}</p>
+            {legalAlertText && (
+              <p className="mt-5 flex max-w-xl items-start gap-2.5 text-sm font-medium leading-relaxed text-[#0A2472]">
+                {renderIcon(legalAlertIcon, "mt-0.5 w-4 h-4 shrink-0 text-blue-600")}
+                <span className="min-w-0">{legalAlertText}</span>
+              </p>
+            )}
+          </motion.div>
+
+          <motion.div variants={subtleFadeUp} className="min-w-0 rounded-box bg-[#eff4fd] p-5 sm:p-8">
+            <h3 className="pb-3 text-sub font-bold text-[#0A2472]">{legalLedgerName}</h3>
+            <dl className="divide-y divide-[#d3deef] border-t border-[#d3deef]">
+              {legalItems.map((item, idx) => (
+                <div key={idx} className="grid gap-x-6 gap-y-0.5 py-3 text-sm sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                  <dt className="text-slate-600">{item.label}</dt>
+                  <dd className="font-semibold text-[#0A2472] break-words">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+            {(legalLedgerFooterLeft || legalLedgerFooterRight) && (
+              <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[#d3deef] pt-3 text-xs text-slate-600">
+                <span>{legalLedgerFooterLeft}</span>
+                {legalLedgerFooterRight && (
+                  <span className="flex items-center gap-1.5 font-semibold">
+                    {renderIcon(legalFooterIcon, "w-3.5 h-3.5 shrink-0")}
+                    {legalLedgerFooterRight}
+                  </span>
+                )}
+              </div>
+            )}
+          </motion.div>
         </motion.div>
       </section>
 

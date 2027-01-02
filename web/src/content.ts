@@ -746,6 +746,7 @@ export const LISTS: Record<string, any[]> = {
     { id: 'insight', title_id: 'Indiekraf Insight', title_en: 'Indiekraf Insight', category_id: 'Riset Data & Pasar', category_en: 'Data & Market Research', image: '/gambar.jpg', link: '#insight' },
   ],
   about_photos_list: ['/gambar.jpg'],
+  about_hero_photos: ['/gambar.jpg'],
   stats_list_data: [
     { id: 'visitor', value: '75.000+', labelId: 'Pengunjung Bulanan', labelEn: 'Monthly Visitors', iconName: 'Users' },
     { id: 'follower', value: '10.000+', labelId: 'Pengikut Media Sosial', labelEn: 'Social Media Followers', iconName: 'TrendingUp' },
@@ -933,6 +934,10 @@ export function fillContent(raw: Record<string, any> | null | undefined): Settin
   for (const [key, fallback] of Object.entries(LISTS)) {
     let list = parseList(data[key]);
     if (key === 'about_photos_list' && list.length === 0 && text(data.about_image)) list = [data.about_image];
+    // Sebelum diatur sendiri, hero Tentang Kami memakai foto utama dan foto bagian Tentang di Beranda.
+    if (key === 'about_hero_photos' && list.length === 0) {
+      list = [...new Set([text(data.about_hero_image), ...readList(out, 'about_photos_list')].filter(Boolean))];
+    }
     if (list.length === 0) list = fallback;
     if (key === 'navbar_menu_items') list = fillMenu(list);
     // Kode bahasa lama "eng" disamakan menjadi "en".

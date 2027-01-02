@@ -152,8 +152,8 @@ export const ABOUT: PageContent = {
       ],
     },
     {
-      id: 'foto', title: 'Foto utama', about: 'Foto lebar di bawah judul.', anchor: '#about-photo',
-      fields: [image('about_hero_image', 'Foto', { fallback: '/gambar.jpg', help: 'Paling bagus foto mendatar, lebar minimal 1600 piksel.' })],
+      id: 'foto', title: 'Deretan foto', about: 'Foto kegiatan di bawah judul.', anchor: '#about-photo',
+      fields: [{ kind: 'photos', id: 'about_hero_photos', label: 'Foto', help: 'Paling pas 4 atau 5 foto. Yang tampil paling banyak lima, di HP tiga foto pertama.' }],
     },
     {
       id: 'pimpinan', title: 'Pimpinan', about: 'Foto dan keterangan para pimpinan.', anchor: '#about-leaders',
@@ -188,26 +188,8 @@ export const ABOUT: PageContent = {
         text('about_mission_tag', 'Misi: tulisan kecil'),
         text('about_mission_title', 'Misi: judul'),
         { kind: 'lines', id: 'about_mission_id', en: 'about_mission_en', label: 'Misi: isi', help: 'Satu baris satu poin.' },
-        { kind: 'text', id: 'about_purpose_link_text', label: 'Tulisan tautan di bawah misi' },
+        { kind: 'text', id: 'about_purpose_link_text', label: 'Tulisan tautan di kanan judul' },
         { kind: 'web', id: 'about_purpose_link_url', label: 'Alamat tautannya' },
-      ],
-    },
-    {
-      id: 'legal', title: 'Legalitas perusahaan', about: 'Nomor akta, NPWP, NIB, dan lainnya.', anchor: '#about-legal',
-      fields: [
-        text('about_legal_tag', 'Tulisan kecil di atas judul'),
-        text('about_legal_title', 'Judul'),
-        long('about_legal_desc', 'Kalimat di bawah judul'),
-        long('about_legal_alert', 'Catatan di kotak kecil', { rows: 2 }),
-        text('about_legal_ledger_name', 'Nama perusahaan di kepala tabel'),
-        {
-          kind: 'list', id: 'about_legal_list', label: 'Baris tabel', noun: 'baris',
-          title: (r, lang) => `${(lang === 'en' && r.label_en) || r.label_id}: ${(lang === 'en' && r.value_en) || r.value_id}`,
-          create: () => ({ label_id: '', label_en: '', value_id: '', value_en: '' }),
-          fields: [pair('label_id', 'label_en', 'Nama data', { placeholder: 'contoh: Nomor NPWP' }), pair('value_id', 'value_en', 'Isinya')],
-        },
-        text('about_legal_ledger_footer_left', 'Tulisan kiri bawah tabel'),
-        text('about_legal_ledger_footer_right', 'Tulisan kanan bawah tabel', { help: 'Boleh kosong.' }),
       ],
     },
     {
@@ -223,7 +205,7 @@ export const ABOUT: PageContent = {
       ],
     },
     {
-      id: 'klien', title: 'Siapa yang dilayani', about: 'Jenis klien di bagian paling bawah.', anchor: '#about-clients',
+      id: 'klien', title: 'Siapa yang dilayani', about: 'Jenis klien Indiekraf.', anchor: '#about-clients',
       fields: [
         text('about_client_title', 'Judul'),
         long('about_client_subtitle', 'Kalimat di bawah judul'),
@@ -233,6 +215,24 @@ export const ABOUT: PageContent = {
           create: () => ({ title_id: '', title_en: '', desc_id: '', desc_en: '', iconName: 'Briefcase' }),
           fields: [pair('title_id', 'title_en', 'Nama'), longPair('desc_id', 'desc_en', 'Penjelasan', { rows: 2 }), icon('iconName')],
         },
+      ],
+    },
+    {
+      id: 'legal', title: 'Legalitas perusahaan', about: 'Nomor akta, NPWP, NIB, dan lainnya.', anchor: '#about-legal',
+      fields: [
+        text('about_legal_tag', 'Tulisan kecil di atas judul'),
+        text('about_legal_title', 'Judul'),
+        long('about_legal_desc', 'Kalimat di bawah judul'),
+        long('about_legal_alert', 'Catatan di bawah keterangan', { rows: 2 }),
+        text('about_legal_ledger_name', 'Nama perusahaan di kepala tabel'),
+        {
+          kind: 'list', id: 'about_legal_list', label: 'Baris tabel', noun: 'baris',
+          title: (r, lang) => `${(lang === 'en' && r.label_en) || r.label_id}: ${(lang === 'en' && r.value_en) || r.value_id}`,
+          create: () => ({ label_id: '', label_en: '', value_id: '', value_en: '' }),
+          fields: [pair('label_id', 'label_en', 'Nama data', { placeholder: 'contoh: Nomor NPWP' }), pair('value_id', 'value_en', 'Isinya')],
+        },
+        text('about_legal_ledger_footer_left', 'Tulisan kiri bawah tabel'),
+        text('about_legal_ledger_footer_right', 'Tulisan kanan bawah tabel', { help: 'Boleh kosong.' }),
       ],
     },
   ],
@@ -264,7 +264,7 @@ export const SERVICES: PageContent = {
           pair('subtitle_id', 'subtitle_en', 'Tulisan abu-abu di bawahnya'),
           longPair('description_id', 'description_en', 'Penjelasan', { rows: 4 }),
           icon('icon'),
-          image('image_url', 'Foto', { fallback: '/gambar.jpg', help: 'Fotonya tampil di Beranda.' }),
+          image('image_url', 'Foto', { fallback: '/gambar.jpg', help: 'Fotonya tampil di Beranda dan di atas halaman Layanan.' }),
           pair('img_tag_id', 'img_tag_en', 'Label di atas foto'),
           {
             kind: 'list', id: 'cards', label: 'Isi layanan', noun: 'isi layanan',
